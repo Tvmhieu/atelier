@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed-dim": "#e0c298", "surface-container-lowest": "#ffffff", "on-tertiary-container": "#868381", "primary-fixed": "#e5e2e1", "outline-variant": "#c4c7c7", "on-surface-variant": "#444748", "inverse-on-surface": "#f4f0ef", "on-primary": "#ffffff", "surface-container-highest": "#e5e2e1", "tertiary-fixed": "#e6e1df", "primary": "#000000", "surface": "#fdf8f8", "tertiary-fixed-dim": "#cac6c3", "on-error": "#ffffff", "on-surface": "#1c1b1b", "outline": "#747878", "inverse-surface": "#313030", "on-secondary": "#ffffff", "on-error-container": "#93000a", "inverse-primary": "#c8c6c5", "primary-fixed-dim": "#c8c6c5", "tertiary-container": "#1d1b1a", "on-secondary-fixed": "#281800", "on-background": "#1c1b1b", "surface-dim": "#ddd9d8", "on-tertiary-fixed": "#1d1b1a", "surface-tint": "#5f5e5e", "secondary-container": "#fedeb2", "on-tertiary-fixed-variant": "#484645", "on-tertiary": "#ffffff", "secondary-fixed": "#fedeb2", "surface-container-low": "#f7f3f2", "on-secondary-container": "#78603e", "error": "#ba1a1a", "error-container": "#ffdad6", "surface-bright": "#fdf8f8", "surface-container": "#f1edec", "on-primary-fixed": "#1c1b1b", "on-primary-fixed-variant": "#474646", "surface-container-high": "#ebe7e6", "on-secondary-fixed-variant": "#584323", "on-primary-container": "#858383", "surface-variant": "#e5e2e1", "background": "#fdf8f8", "primary-container": "#1c1b1b", "tertiary": "#000000", "secondary": "#725b38" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "margin": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "gutter-mobile": "0.75rem" }, "fontFamily": { "label-numeric": ["Montserrat"], "headline-lg": ["Montserrat"], "body-sm": ["Montserrat"], "display-hero": ["Montserrat"], "label-caps": ["Montserrat"], "body-md": ["Montserrat"], "headline-lg-mobile": ["Montserrat"], "body-lg": ["Montserrat"], "headline-md": ["Montserrat"], "headline-sm": ["Montserrat"], "display-hero-mobile": ["Montserrat"] }, "fontSize": { "label-numeric": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}], "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "500"}], "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.015em", "fontWeight": "400"}], "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400"}], "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.12em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "400"}], "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "0em", "fontWeight": "500"}], "body-lg": ["16px", {"lineHeight": "26px", "letterSpacing": "0.005em", "fontWeight": "400"}], "headline-md": ["26px", {"lineHeight": "34px", "letterSpacing": "0em", "fontWeight": "500"}], "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}], "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400"}] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-8"><div class="flex items-center gap-12"><a class="font-headline-md text-headline-md tracking-wider text-primary uppercase select-none" data-path="trang-chu" href="#">ATELIER</a><nav class="hidden lg:flex items-center gap-8" data-active-classes="text-primary font-semibold"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors tracking-widest" data-path="thoi-trang-nu" href="#">Nữ</a><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors tracking-widest" data-path="thoi-trang-nam" href="#">Nam</a><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors tracking-widest" data-path="bo-suu-tap-unisex" href="#">Unisex</a><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors tracking-widest" data-path="phu-kien-cao-cap" href="#">Phụ kiện</a><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors tracking-widest" data-path="sale-kho-luu-tru" href="#">Giảm giá</a><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors tracking-widest" data-path="lookbook-editorial" href="#">Lookbook</a></nav></div><div class="flex items-center gap-6"><div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 gap-3 max-w-xs w-64 shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span><input class="bg-transparent border-0 outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline w-full" placeholder="Tìm kiếm sản phẩm, chất liệu..." type="text"/></div><div class="flex items-center gap-4 text-on-surface"><a aria-label="Wishlist" class="text-on-surface hover:text-secondary transition-colors relative flex items-center justify-center" data-path="danh-sach-yeu-thich" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute -top-1.5 -right-2 bg-secondary text-surface text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-label-numeric">3</span></a><a aria-label="Giỏ hàng" class="text-on-surface hover:text-secondary transition-colors relative flex items-center justify-center" data-path="gio-hang" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-1.5 -right-2 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-label-numeric">2</span></a><a aria-label="Tài khoản" class="ml-2" data-path="tai-khoan-thanh-vien" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Progress Breadcrumbs Bar -->
+<div class="w-full bg-surface-container-low/70 py-6 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-secondary">Atelier Privé Concierge</span>
+<span class="text-outline text-xs">/</span>
+<span class="font-label-numeric text-label-numeric text-on-surface">Đơn Hàng Định Danh #ATL-98421</span>
+</div>
+<!-- Linear Stepper -->
+<nav aria-label="Tiến trình thanh toán" class="flex items-center gap-3 sm:gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center font-label-numeric text-[11px] text-on-surface">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider line-through opacity-70">1. Giỏ Hàng</span>
+</div>
+<span class="w-8 h-[1px] bg-outline-variant/60"></span>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary flex items-center justify-center font-label-numeric text-[11px] text-on-primary">2</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-primary font-semibold">Giao Hàng &amp; Thanh Toán</span>
+</div>
+<span class="w-8 h-[1px] bg-outline-variant/60"></span>
+<div class="flex items-center gap-2 text-outline">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-numeric text-[11px]">3</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Hoàn Tất</span>
+</div>
+</nav>
+</div>
+</div>
+<!-- Main Checkout Workspace -->
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-10 lg:py-16 w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+<!-- Left Column: Shipping & Payment Mechanics (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-10">
+<!-- Section 1: Customer Profile & VIP Badge -->
+<section class="bg-surface-container-lowest p-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+<div class="flex items-start justify-between gap-4 pb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary text-on-primary flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm">TK</span>
+</div>
+<div>
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Trần Khánh Linh</h2>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 font-label-caps text-[10px] tracking-widest uppercase">VIP Black Label</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">linh.tran@atelier.vn • +84 (0)90 382 9988</p>
+</div>
+</div>
+<button class="font-label-caps text-label-caps uppercase tracking-wider text-secondary hover:text-primary transition-colors flex items-center gap-1" type="button">
+<span>Đổi Tài Khoản</span>
+</button>
+</div>
+<!-- Saved Address Book Card -->
+<div class="bg-surface-container-low p-5 mt-2 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">near_me</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface">Địa Chỉ Giao Nhận Mặc Định</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="font-body-sm text-body-sm text-secondary hover:underline" type="button">Thay đổi</button>
+<span class="text-outline text-xs">|</span>
+<button class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" type="button">+ Thêm mới</button>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium leading-relaxed pl-6">
+              124 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
+            </p>
+<div class="flex items-center gap-4 pl-6 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">apartment</span> Tòa nhà Metropolitan, Tầng 12
+              </span>
+<span class="text-outline">•</span>
+<span class="text-secondary font-medium">Bảo vệ nhận thay: Cho phép</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Delivery Options -->
+<section class="bg-surface-container-lowest p-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="font-label-numeric text-label-numeric bg-primary text-on-primary w-6 h-6 flex items-center justify-center">1</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-wide uppercase">Phương Thức Giao Nhận</h3>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-widest">Dịch Vụ Salon Cao Cấp</span>
+</div>
+<div class="space-y-4" id="shippingMethodGroup">
+<!-- Option 1: Atelier Flash (Active) -->
+<label class="block relative p-5 bg-surface-container-low cursor-pointer transition-all duration-200">
+<input checked="" class="peer sr-only" name="shipping_method" type="radio" value="hỏa-tốc"/>
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-5 h-5 rounded-none bg-surface-container-lowest flex items-center justify-center mt-0.5 peer-checked:bg-primary">
+<div class="w-2.5 h-2.5 bg-primary"></div>
+</div>
+<div>
+<div class="flex items-center gap-3">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-wide">HỎA TỐC ATELIER 2H — GIAO PHỤC VỤ TẬN TAY</span>
+<span class="bg-secondary text-surface px-2 py-0.5 font-label-caps text-[9px] tracking-wider uppercase">Đặc Quyền VIP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Chuyên viên Concierge giao trang phục nguyên mắc áo bọc lụa chuyên dụng. Dự kiến tới trước <span class="font-medium text-on-surface">17:00 chiều nay</span>.
+                    </p>
+<div class="flex items-center gap-2 mt-2 font-body-sm text-[12px] text-secondary">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Hỗ trợ quý khách thử và kiểm tra form dáng trực tiếp trong 15 phút.</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-numeric text-label-numeric text-secondary uppercase font-semibold">Miễn Phí</span>
+<p class="font-body-sm text-[11px] text-outline line-through">150.000₫</p>
+</div>
+</div>
+</label>
+<!-- Option 2: Standard National -->
+<label class="block relative p-5 bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors cursor-pointer">
+<input class="peer sr-only" name="shipping_method" type="radio" value="tiêu-chuẩn"/>
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-5 h-5 rounded-none bg-surface-container-highest flex items-center justify-center mt-0.5">
+<div class="w-2.5 h-2.5 bg-transparent"></div>
+</div>
+<div>
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-wide">GIAO TIÊU CHUẨN ĐỒNG BỘ TOÀN QUỐC</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Vận chuyển bảo an qua ViettelPost Special Air / GHTK Premium. Niêm phong hộp quà Atelier Signature kèm thiệp ghi dấu. (Thời gian 2 – 3 ngày làm việc).
+                    </p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-numeric text-label-numeric text-secondary uppercase font-semibold">Miễn Phí</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Section 3: Secure Payment Gateways (VietQR Active) -->
+<section class="bg-surface-container-lowest p-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="font-label-numeric text-label-numeric bg-primary text-on-primary w-6 h-6 flex items-center justify-center">2</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-wide uppercase">Cổng Thanh Toán Bảo Mật</h3>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-caps text-[10px] tracking-wider uppercase">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span> 256-Bit SSL Secured
+            </div>
+</div>
+<div class="space-y-4" id="paymentOptionsAccordion">
+<!-- 1. VietQR / VNPay Dynamic QR (Primary Chosen) -->
+<div class="bg-surface-container-low p-6 transition-all">
+<label class="flex items-start justify-between cursor-pointer">
+<div class="flex items-center gap-3.5">
+<input checked="" class="w-4 h-4 accent-primary cursor-pointer" name="payment_method" type="radio" value="vietqr"/>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px]">qr_code_scanner</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold uppercase tracking-wider">Chuyển Khoản QR Tự Động (VietQR • VNPay)</span>
+</div>
+</div>
+<span class="bg-primary text-on-primary font-label-caps text-[9px] px-2 py-0.5 tracking-widest uppercase">Khuyên Dùng</span>
+</label>
+<!-- Dynamic QR Details Sandbox -->
+<div class="mt-6 pt-5 bg-surface-container-lowest p-6 shadow-sm">
+<div class="flex flex-col md:flex-row items-center gap-6">
+<!-- Simulated QR Container with SVG Mockup -->
+<div class="p-3 bg-surface-container-lowest shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex flex-col items-center shrink-0">
+<svg class="w-36 h-36 text-primary" fill="currentColor" viewbox="0 0 100 100">
+<!-- Simulated VietQR pattern -->
+<rect fill="currentColor" height="30" width="30" x="0" y="0"></rect>
+<rect fill="#ffffff" height="20" width="20" x="5" y="5"></rect>
+<rect fill="currentColor" height="10" width="10" x="10" y="10"></rect>
+<rect fill="currentColor" height="30" width="30" x="70" y="0"></rect>
+<rect fill="#ffffff" height="20" width="20" x="75" y="5"></rect>
+<rect fill="currentColor" height="10" width="10" x="80" y="10"></rect>
+<rect fill="currentColor" height="30" width="30" x="0" y="70"></rect>
+<rect fill="#ffffff" height="20" width="20" x="5" y="75"></rect>
+<rect fill="currentColor" height="10" width="10" x="10" y="80"></rect>
+<circle cx="50" cy="50" fill="#725b38" r="8"></circle>
+<rect fill="currentColor" height="22" width="6" x="42" y="10"></rect>
+<rect fill="currentColor" height="6" width="8" x="52" y="18"></rect>
+<rect fill="currentColor" height="8" width="16" x="38" y="75"></rect>
+<rect fill="currentColor" height="10" width="25" x="70" y="45"></rect>
+<rect fill="currentColor" height="6" width="10" x="45" y="88"></rect>
+<rect fill="currentColor" height="8" width="16" x="10" y="42"></rect>
+<rect fill="currentColor" height="12" width="12" x="78" y="70"></rect>
+</svg>
+<span class="font-label-caps text-[9px] uppercase tracking-widest text-outline mt-2">Mã Động VietQR 24/7</span>
+</div>
+<div class="space-y-2.5 flex-1 w-full">
+<div class="flex items-center justify-between pb-2">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Trạng thái cổng kết nối</span>
+<span class="flex items-center gap-1.5 font-label-numeric text-[12px] text-secondary font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> Sẵn sàng tạo phiên giao dịch
+                      </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                      Khi quý khách nhấn “Xác Nhận Đặt Hàng”, hệ thống sẽ mở pop-up mã QR kèm mã định danh đối soát giao dịch độc quyền. Không cần nhập số tài khoản hay nội dung chuyển khoản.
+                    </p>
+<div class="bg-surface-container-low p-3 flex items-center justify-between text-body-sm font-label-numeric">
+<span class="text-on-surface-variant">Phí xử lý giao dịch:</span>
+<span class="font-semibold text-primary">0₫ (Được bảo lãnh bởi Atelier)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. International Cards (Visa / Master / JCB) -->
+<div class="bg-surface-container-lowest p-5 hover:bg-surface-container-low/40 transition-colors">
+<label class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3.5">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="payment_method" type="radio" value="the-quoc-te"/>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[22px]">credit_card</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Thẻ Quốc Tế (Visa, MasterCard, JCB, AMEX)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-outline font-label-caps text-[10px]">
+<span>3D-SECURE 2.0</span>
+</div>
+</label>
+</div>
+<!-- 3. COD (Cash On Delivery) -->
+<div class="bg-surface-container-lowest p-5 hover:bg-surface-container-low/40 transition-colors">
+<label class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3.5">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="payment_method" type="radio" value="cod"/>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[22px]">payments</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Thanh Toán Tiền Mặt Khi Nhận Hàng (COD)</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kiểm tra &amp; thử đồ tại chỗ</span>
+</label>
+</div>
+<!-- 4. Digital Wallets (MoMo & Apple Pay) -->
+<div class="bg-surface-container-lowest p-5 hover:bg-surface-container-low/40 transition-colors">
+<label class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3.5">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="payment_method" type="radio" value="vi-dien-tu"/>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[22px]">account_balance_wallet</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Ví Điện Tử (MoMo / Apple Pay Touch-to-Pay)</span>
+</div>
+</div>
+<span class="font-label-caps text-[10px] text-outline uppercase tracking-wider">Xác thực sinh trắc học</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Section 4: Notes & Corporate VAT Invoice Accordion -->
+<section class="bg-surface-container-lowest p-8 shadow-[0_4px_24px_rgba(0,0,0,0.02)] space-y-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">edit_note</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-wide uppercase">Ghi Chú Đơn Hàng &amp; Hóa Đơn</h3>
+</div>
+<!-- Special Packaging Note -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider" for="order_notes">Yêu cầu đặc biệt cho chuyên viên giao vận</label>
+<textarea class="bg-surface-container-low p-4 font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none focus:bg-surface-container-lowest transition-colors resize-none" id="order_notes" placeholder="Ví dụ: Xin hãy giao trong khung giờ 15:30 - 17:00, quý khách gọi điện trước khi lên sảnh..." rows="2"></textarea>
+</div>
+<!-- VAT Invoice Toggle -->
+<div class="pt-2">
+<label class="flex items-center gap-3 cursor-pointer select-none" id="vatToggleLabel">
+<input class="w-4 h-4 accent-primary rounded-none cursor-pointer" id="vatCheckbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface font-medium">Yêu cầu xuất hóa đơn giá trị gia tăng (VAT Điện Tử Doanh Nghiệp)</span>
+</label>
+<!-- Expandable VAT Form -->
+<div class="hidden mt-6 pt-4 bg-surface-container-low p-6 space-y-4 transition-all duration-300" id="vatFormSection">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Mã Số Thuế (MST) *</label>
+<div class="flex items-center bg-surface-container-lowest px-4 py-2.5">
+<input class="bg-transparent text-on-surface font-label-numeric text-body-sm outline-none w-full" placeholder="0312345678" type="text"/>
+<button class="font-label-caps text-[10px] text-secondary uppercase tracking-widest shrink-0" type="button">Tra Cứu</button>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Tên Doanh Nghiệp Đăng Ký *</label>
+<input class="bg-surface-container-lowest px-4 py-2.5 text-on-surface font-body-sm text-body-sm outline-none" placeholder="CÔNG TY CỔ PHẦN TẬP ĐOÀN..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Địa Chỉ Trụ Sở Doanh Nghiệp *</label>
+<input class="bg-surface-container-lowest px-4 py-2.5 text-on-surface font-body-sm text-body-sm outline-none" placeholder="Số nhà, Phường, Quận, Tỉnh/Thành phố..." type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Email Nhận Hóa Đơn Điện Tử *</label>
+<input class="bg-surface-container-lowest px-4 py-2.5 text-on-surface font-body-sm text-body-sm outline-none" placeholder="accounting@company.vn" type="email"/>
+</div>
+</div>
+<p class="font-body-sm text-[11px] text-outline italic">Hóa đơn điện tử hợp lệ theo Thông tư 78/2021/TT-BTC sẽ được gửi trực tiếp tới email trong vòng 24h sau khi hoàn tất giao nhận.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary & Instant Checkout CTA (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-8 sticky top-28">
+<!-- Order Package Manifest -->
+<div class="bg-surface-container-lowest p-8 shadow-[0_12px_36px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-between pb-6">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-widest">Kiện Hàng Độc Bản</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wide mt-0.5">Chi Tiết Kiện Hàng (3)</h3>
+</div>
+<a class="font-label-caps text-label-caps uppercase text-outline hover:text-primary transition-colors tracking-wider" href="#">Chỉnh Sửa</a>
+</div>
+<!-- Product Item 1 -->
+<div class="py-5 flex gap-4">
+<div class="w-20 h-24 bg-surface-container shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A pristine bespoke tailored Italian wool overcoat in dark obsidian black styled on a mannequin in a minimalist editorial photography studio with gentle diffused rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCX5hNY8pH-G8J81FpAbWgoIyTXXViKt_QWHBYNfI-t50UNOwNpMiR5go3YO_mmoF8LgerM_UDKHSZeWLFX6gGleRPwKcSVIiCmSH2MsOhx_e2ZhaD4o5YgzZO4A0Pd96ot6C4Zx20A77PELL-a1cbeFQDO3Qdxz1LERMhG3Gj3rQddvb51wEjA6to01vAfCVFiyF-nbI4h4BqIQZLqO78MytpNo2764czoaysz8U"/>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-body-md text-body-md text-on-surface font-medium truncate">Áo Khoác Dáng Dài Lãnh Dạ Tuyết</h4>
+<span class="font-label-numeric text-label-numeric text-on-surface font-semibold shrink-0">5.450.000₫</span>
+</div>
+<p class="font-label-caps text-[10px] text-secondary tracking-wider uppercase mt-0.5">Atelier Signature Tailoring</p>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Màu: Đen Dạ • Size: 38 (M)</span>
+<span class="font-label-numeric">x1</span>
+</div>
+</div>
+</div>
+<!-- Product Item 2 -->
+<div class="py-5 flex gap-4">
+<div class="w-20 h-24 bg-surface-container shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Close up of a luxury off-white mulberry silk crepe pleated midi skirt with artisanal drape against a stone texture museum background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm-ta9cZgl4cs7gmy3m_HBuvPYDI3TxyKHCh4QLRQcK9B6XiRU1hBcVd7Rduc8bE8WisxYBxJ2xL_IoPpk1fbFLv4RBQAT-A1ca5ft9t6wzKV4gLTpj278ghtES8dAHVO7UaQvMdmciVqh37TdIhSprzRgZmBKXqm9ZiizGxqjL1Gj3g_u8DpDo3t2_WuCseOvbiGDO40_1QsrArdrb3SvWLjFYfWMxuK0kNiK6rE"/>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-body-md text-body-md text-on-surface font-medium truncate">Chân Váy Xếp Ly Lụa Tơ Tằm Mulberry</h4>
+<span class="font-label-numeric text-label-numeric text-on-surface font-semibold shrink-0">2.600.000₫</span>
+</div>
+<p class="font-label-caps text-[10px] text-secondary tracking-wider uppercase mt-0.5">Maison Artisanal Capsule</p>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Màu: Ngà Tự Nhiên • Size: 36 (S)</span>
+<span class="font-label-numeric">x1</span>
+</div>
+</div>
+</div>
+<!-- Product Item 3 -->
+<div class="py-5 flex gap-4">
+<div class="w-20 h-24 bg-surface-container shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Sculptural brass hairpin and mother of pearl delicate jewelry accessory displayed on a clean sand-colored marble pedestal with warm atmospheric illumination" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ZwLlPZ_rCJy5UhYTO6cYEnU_CBckb7-2s97ujWOyw5t3S9js2KjmGcU62Y9wk_n_uneb0pwpFZ_NBy1-kBkUIqJdymIP5173DnroXx16TlwLV_MeR3GOMArsANKUgfS3QMYj9rGTKg53eyTf8DPr6pVmxyuBZSLiJtDmYsQy3484jDntmb8WG2PGPFK2m4pUf8nJcZ41vnEpWzUS8AK94xzBVk7PgMQEThXn_EI"/>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-body-md text-body-md text-on-surface font-medium truncate">Cài Áo Kim Loại Đúc Thủ Công Monogram</h4>
+<span class="font-label-numeric text-label-numeric text-on-surface font-semibold shrink-0">1.200.000₫</span>
+</div>
+<p class="font-label-caps text-[10px] text-secondary tracking-wider uppercase mt-0.5">Phụ Kiện Điêu Khắc Đồng Brass</p>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Chất liệu: Champagne Brass</span>
+<span class="font-label-numeric">x1</span>
+</div>
+</div>
+</div>
+<!-- Voucher Section -->
+<div class="pt-6">
+<div class="flex items-center justify-between bg-surface-container-low p-3.5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">sell</span>
+<div class="flex flex-col">
+<span class="font-label-numeric text-[13px] text-on-surface font-semibold tracking-wider">ATELIER10</span>
+<span class="font-body-sm text-[11px] text-secondary font-medium">Giảm 10% đặc quyền Hội Viên VIP</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-[10px] text-secondary font-semibold uppercase">ĐÃ ÁP DỤNG</span>
+<button class="material-symbols-outlined text-outline text-[16px] hover:text-primary" type="button">close</button>
+</div>
+</div>
+</div>
+<!-- Pricing Breakdown Ledger -->
+<div class="pt-6 space-y-3 font-body-sm text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Tổng giá trị sản phẩm</span>
+<span class="font-label-numeric text-on-surface">9.250.000₫</span>
+</div>
+<div class="flex items-center justify-between text-secondary">
+<span class="flex items-center gap-1.5">
+<span>Ưu đãi thành viên VIP (10%)</span>
+<span class="material-symbols-outlined text-[14px]">stars</span>
+</span>
+<span class="font-label-numeric font-medium">-925.000₫</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Phí vận chuyển Hỏa tốc 2H</span>
+<div class="flex items-center gap-2">
+<span class="font-label-numeric text-outline line-through text-[11px]">150.000₫</span>
+<span class="font-label-numeric text-secondary font-semibold uppercase">0₫</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Bảo hiểm kiện hàng xa xỉ</span>
+<span class="font-label-numeric text-secondary font-semibold uppercase">Bao gồm</span>
+</div>
+<!-- Grand Total -->
+<div class="pt-5 mt-2 flex items-baseline justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">Tổng Thanh Toán</span>
+<p class="font-body-sm text-[11px] text-outline">Đã bao gồm thuế GTGT và phí dịch vụ</p>
+</div>
+<div class="text-right">
+<span class="font-display-hero text-headline-lg font-medium text-primary tracking-tight font-label-numeric">8.325.000₫</span>
+</div>
+</div>
+</div>
+<!-- CTA Action -->
+<div class="pt-8">
+<button class="w-full bg-primary hover:bg-secondary text-on-primary hover:text-surface transition-all duration-300 py-4 px-6 flex items-center justify-center gap-3 font-label-caps text-label-caps uppercase tracking-widest shadow-[0_8px_20px_rgba(0,0,0,0.12)]" id="confirmCheckoutBtn" type="button">
+<span>Xác Nhận Đặt Hàng &amp; Mở Mã QR Thanh Toán</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<p class="font-body-sm text-[11px] text-center text-outline mt-3">
+              Bằng việc xác nhận, quý khách đồng ý với <a class="underline hover:text-on-surface" href="#">Điều Khoản Mua Hàng &amp; Bảo Mật</a> của Atelier.
+            </p>
+</div>
+</div>
+<!-- Concierge Trust & Security Credentials -->
+<div class="bg-surface-container-low p-6 space-y-4">
+<div class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-secondary text-[24px]">support_agent</span>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Đường Dây Nóng Concierge VIP 24/7</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Cần hướng dẫn thanh toán doanh nghiệp hoặc đổi thời gian nhận?
+              </p>
+<a class="font-label-numeric text-label-numeric text-secondary font-semibold tracking-wider hover:underline mt-1 inline-block" href="tel:18006868">Hotline: 1800 6868 (Miễn Phí)</a>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 font-label-caps text-[10px] text-outline uppercase tracking-widest">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+<span>Bảo Hiểm Hàng Hóa 100%</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">sync</span>
+<span>Đổi Trả Tại Nhà 7 Ngày</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Embedded Client Behavior for VAT toggle & Checkout interaction -->
+<script>
+    (function() {
+      const vatCheckbox = document.getElementById('vatCheckbox');
+      const vatSection = document.getElementById('vatFormSection');
+      if (vatCheckbox && vatSection) {
+        vatCheckbox.addEventListener('change', function() {
+          if (this.checked) {
+            vatSection.classList.remove('hidden');
+          } else {
+            vatSection.classList.add('hidden');
+          }
+        });
+      }
+
+      const checkoutBtn = document.getElementById('confirmCheckoutBtn');
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', function() {
+          const originalText = checkoutBtn.innerHTML;
+          checkoutBtn.innerHTML = `
+            <span class="inline-block animate-spin material-symbols-outlined text-[18px]">progress_activity</span>
+            <span>ĐANG KHỞI TẠO PHIÊN THANH TOÁN VIETQR...</span>
+          `;
+          checkoutBtn.disabled = true;
+          checkoutBtn.classList.add('opacity-90');
+
+          setTimeout(function() {
+            checkoutBtn.innerHTML = `
+              <span class="material-symbols-outlined text-[20px] text-secondary-fixed">check_circle</span>
+              <span>ĐÃ TẠO MÃ QR THÀNH CÔNG &bull; QUÉT MÃ ĐỂ HOÀN TẤT</span>
+            `;
+            checkoutBtn.classList.remove('bg-primary');
+            checkoutBtn.classList.add('bg-tertiary-container');
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-16 shadow-[0_-1px_12px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-6 lg:px-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16"><div class="flex flex-col gap-4"><span class="font-headline-sm text-headline-sm text-primary tracking-wider uppercase">ATELIER</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Không gian giám tuyển thời trang thủ công đương đại và phong cách sống cao cấp, hướng tới sự tinh tuyển bền vững trong từng đường kim sợi vải.</p><div class="flex gap-4 pt-2 text-on-surface-variant"><span class="material-symbols-outlined text-[20px] hover:text-primary cursor-pointer transition-colors">public</span><span class="material-symbols-outlined text-[20px] hover:text-primary cursor-pointer transition-colors">photo_camera</span><span class="material-symbols-outlined text-[20px] hover:text-primary cursor-pointer transition-colors">mail</span></div></div><div class="flex flex-col gap-3"><h3 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest mb-2">Hệ Thống Showroom</h3><div class="space-y-4 font-body-sm text-body-sm text-on-surface-variant"><div><p class="font-medium text-on-surface">Atelier Hà Nội</p><p>48 Lý Thường Kiệt, Q. Hoàn Kiếm, Hà Nội</p><p class="text-outline font-label-numeric">024 3942 8899</p></div><div><p class="font-medium text-on-surface">Atelier TP. Hồ Chí Minh</p><p>151 Đồng Khởi, Bến Nghé, Quận 1, TP.HCM</p><p class="text-outline font-label-numeric">028 3822 5566</p></div></div></div><div class="flex flex-col gap-2"><h3 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest mb-3">Dịch Vụ Khách Hàng</h3><ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="chinh-sach-van-chuyen" href="#">Chính sách Vận chuyển &amp; Giao nhận VIP</a></li><li><a class="hover:text-primary transition-colors" data-path="chinh-sach-doi-tra" href="#">Chính sách Đổi trả &amp; Hoàn tiền</a></li><li><a class="hover:text-primary transition-colors" data-path="cham-soc-chat-lieu" href="#">Bảo dưỡng &amp; Phục hồi Chất liệu Cao cấp</a></li><li><a class="hover:text-primary transition-colors" data-path="dieu-khoan-dich-vu" href="#">Điều khoản Dịch vụ &amp; Quyền riêng tư</a></li><li><a class="hover:text-primary transition-colors" data-path="dat-lich-hen-showroom" href="#">Đặt lịch Tư vấn Riêng tại Salon</a></li></ul></div><div class="flex flex-col gap-4"><h3 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest">Đăng Ký Bản Tin Atelier</h3><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Nhận thông báo độc quyền về các bộ sưu tập giới hạn, ấn bản lookbook và dạ tiệc riêng tư.</p><form class="flex flex-col gap-2"><div class="flex items-center bg-surface-container-lowest px-3 py-2 shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><input class="bg-transparent border-0 outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline w-full" placeholder="Địa chỉ email quý khách" type="email"/><button class="material-symbols-outlined text-primary text-[20px] hover:text-secondary transition-colors" type="button">arrow_forward</button></div><span class="font-body-sm text-[11px] text-outline">Bằng việc đăng ký, quý khách đồng ý với Quy chế Riêng tư của Atelier.</span></form></div></div><div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-outline"><p>© 2025 Atelier Fashion Group. Bản quyền đã được đăng ký bảo hộ.</p><div class="flex items-center gap-6 font-label-caps text-[11px] uppercase tracking-wider"><a class="hover:text-on-surface transition-colors" data-path="chinh-sach-bao-mat" href="#">Bảo mật</a><a class="hover:text-on-surface transition-colors" data-path="dieu-khoan-phap-ly" href="#">Pháp lý</a><a class="hover:text-on-surface transition-colors" data-path="lien-he-bao-chi" href="#">Báo chí &amp; Quan hệ đối tác</a></div></div></div></footer></body></html>

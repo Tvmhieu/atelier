@@ -1,0 +1,23 @@
+{
+  "name": "atelier-haute-modern-fashion-ecommerce",
+  "version": "1.0.0",
+  "description": "Full-stack luxury fashion e-commerce platform built with React, Node.js, Express, and MongoDB based on Google Stitch design system",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed"
+  },
+  "keywords": [
+    "fashion",
+    "ecommerce",
+    "google-stitch",
+    "react",
+    "express",
+    "mongodb",
+    "luxury",
+    "tailoring"
+  ],
+  "author": "Atelier Senior Full-Stack Engineering Team",
+  "license": "ISC"
+}
