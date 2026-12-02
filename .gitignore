@@ -28,3 +28,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Design reference folder (local only)
+stitch_full_stack_fashion_e_commerce_platform (1)/

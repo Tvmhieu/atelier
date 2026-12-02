@@ -281,18 +281,18 @@ const HomePage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* 7-column staggered editorial image */}
             <div className="lg:col-span-7 relative">
-              <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-surface shadow-xl">
+              <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-surface shadow-xl rounded-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200"
                   alt="Atelier Craftsmanship and Atelier Studio"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="hidden sm:block absolute -bottom-6 -right-6 w-48 h-56 bg-surface-container-lowest p-3 shadow-2xl border border-surface-container-high">
+              <div className="hidden sm:block absolute -bottom-6 -right-6 w-48 h-56 bg-surface-container-lowest p-3 shadow-2xl border border-surface-container-high rounded-2xl">
                 <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehF3QUAzGzgPrXsLYEpyJCo05T9L_15PT792ud_nzQW8BMD0qOCN_cOhs0kr-nouSp5EDx1DsPqP0pk9e5nHfJ2dHOzuW81oC3pbnx0w0T9eSRIqMMg195TtmADih6zJIFsi2eDRw3Mbchrzm9yByC6Bb0KQXE4MtDYOwR0qnq9HcAchtW0Ix1zzoEbUz0BT59k7jqBSQ9XYCbeieC28T4ciU-AbXJPqixrn2msJ82PHtm417jGla"
+                  src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=600"
                   alt="Detail wool"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover rounded-xl"
                 />
               </div>
             </div>

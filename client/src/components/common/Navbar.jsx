@@ -231,7 +231,7 @@ const Navbar = () => {
       </div>
 
       {/* 2. Main Sticky Header */}
-      <header className="sticky top-0 left-0 right-0 z-40 bg-surface/98 backdrop-blur-md border-b border-surface-container transition-all">
+      <header className="sticky top-0 left-0 right-0 z-40 bg-white border-b border-surface-container shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Left: Mobile hamburger & Brand Logo */}
           <div className="flex items-center gap-3 sm:gap-6 flex-shrink-0">
@@ -248,11 +248,9 @@ const Navbar = () => {
 
             {/* Atelier Brand Logo */}
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
-              <img
-                src="https://lh3.googleusercontent.com/aida/AEtjO1XA602p_TOe2TTRcYOzjBwr-pzsoEmqmV07WNz4v8XnGfi7zUIRtFvVNJd-ehDnw55gfPJDwKD3Wsj0_kQ0HiZPzOQY8YHee47Mn_F2jgCGPTv0lBiHqRCQuofCSlUgZLxoyn3CgmWh0mmw3RDpPNQp-dtvOtjSMmJjXwQd0WIP_5z97dYcoa4aPecY7xTuj5wFgFX-JwSyu1KFOWG5VVVOpvfl7HW_jyoqaj-n0qvw8GBAIVSbqGnmSJw"
-                alt="Atelier Fashion Logo"
-                className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
-              />
+              <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm sm:text-base tracking-widest border border-[#C5A880]/40 shadow-sm transition-transform group-hover:scale-105">
+                A
+              </div>
               <div className="flex flex-col">
                 <span className="font-editorial-serif text-xl sm:text-2xl font-bold uppercase text-on-surface tracking-[0.2em] leading-none">
                   ATELIER

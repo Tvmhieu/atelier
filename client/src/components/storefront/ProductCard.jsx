@@ -38,14 +38,14 @@ const ProductCard = ({ product }) => {
 
   return (
     <div
-      className="group relative flex flex-col bg-surface-container-lowest border border-surface-container transition-shadow hover:shadow-md"
+      className="group relative flex flex-col bg-surface-container-lowest border border-surface-container rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* 4:5 Fixed Aspect Ratio Image Container */}
       <Link
         to={`/product/${product.slug || product._id}`}
-        className="relative block w-full aspect-[4/5] overflow-hidden bg-surface-container"
+        className="relative block w-full aspect-[4/5] overflow-hidden bg-surface-container rounded-t-2xl"
       >
         <img
           src={isHovered ? secondaryImage : primaryImage}
@@ -54,26 +54,26 @@ const ProductCard = ({ product }) => {
           loading="lazy"
         />
 
-        {/* Badges placed top-left strictly as in Stitch DESIGN.md */}
+        {/* Badges placed top-left */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
           {isOutOfStock ? (
-            <span className="border border-on-surface bg-surface-container-lowest/90 text-on-surface-variant px-2 py-0.5 text-[10px] font-label-caps uppercase tracking-wider">
+            <span className="border border-on-surface/20 bg-surface-container-lowest/90 text-on-surface-variant px-2.5 py-0.5 rounded-full text-[10px] font-label-caps uppercase tracking-wider">
               TẠM HẾT HÀNG
             </span>
           ) : (
             <>
               {product.isNewArrival && (
-                <span className="bg-primary text-on-primary px-2 py-0.5 text-[10px] font-label-caps uppercase tracking-wider">
+                <span className="bg-primary text-on-primary px-2.5 py-0.5 rounded-full text-[10px] font-label-caps uppercase tracking-wider">
                   BST MỚI
                 </span>
               )}
               {hasDiscount && (
-                <span className="bg-[#C5A880] text-primary px-2 py-0.5 text-[10px] font-label-caps uppercase font-bold tracking-wider">
+                <span className="bg-[#C5A880] text-primary px-2.5 py-0.5 rounded-full text-[10px] font-label-caps uppercase font-bold tracking-wider">
                   SALE
                 </span>
               )}
               {product.isBestSeller && !product.isNewArrival && (
-                <span className="bg-surface-container text-on-surface px-2 py-0.5 text-[10px] font-label-caps uppercase tracking-wider">
+                <span className="bg-surface-container text-on-surface px-2.5 py-0.5 rounded-full text-[10px] font-label-caps uppercase tracking-wider">
                   BÁN CHẠY
                 </span>
               )}
@@ -85,7 +85,7 @@ const ProductCard = ({ product }) => {
         {!isOutOfStock && product.variants && product.variants.length > 0 && (
           <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 space-y-1.5 translate-y-1 group-hover:translate-y-0">
             {/* Quick Size Chips */}
-            <div className="flex items-center justify-center gap-1 bg-surface-container-lowest/95 backdrop-blur-md py-1.5 px-2 border border-surface-container shadow-sm">
+            <div className="flex items-center justify-center gap-1 bg-surface-container-lowest/95 backdrop-blur-md py-1.5 px-2.5 border border-surface-container rounded-xl shadow-sm">
               <span className="text-[9px] font-label-caps text-outline uppercase mr-1">SIZE:</span>
               {Array.from(new Set(product.variants.map((v) => v.size))).map((size) => {
                 const isSelected = currentVariant?.size === size;
@@ -99,7 +99,7 @@ const ProductCard = ({ product }) => {
                       const matchIdx = product.variants.findIndex((v) => v.size === size);
                       if (matchIdx !== -1) setSelectedVariantIndex(matchIdx);
                     }}
-                    className={`min-w-[24px] h-[22px] px-1 text-[10px] font-label-numeric font-semibold transition-colors flex items-center justify-center ${
+                    className={`min-w-[24px] h-[22px] px-1.5 rounded-lg text-[10px] font-label-numeric font-semibold transition-colors flex items-center justify-center ${
                       isSelected
                         ? 'bg-primary text-on-primary'
                         : 'text-on-surface hover:bg-surface-container'
@@ -115,7 +115,7 @@ const ProductCard = ({ product }) => {
             <button
               onClick={handleQuickAdd}
               disabled={isAdding}
-              className="w-full py-2 bg-primary text-on-primary hover:bg-secondary font-label-caps text-[10px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md"
+              className="w-full py-2 bg-primary text-on-primary hover:bg-secondary rounded-xl font-label-caps text-[10px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md"
             >
               <span className="material-symbols-outlined text-[15px]">
                 {isAdding ? 'hourglass_top' : 'add_shopping_cart'}

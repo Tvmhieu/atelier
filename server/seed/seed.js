@@ -10,6 +10,10 @@ const Coupon = require('../models/Coupon');
 const Banner = require('../models/Banner');
 const InventoryLog = require('../models/InventoryLog');
 const Review = require('../models/Review');
+const PurchaseOrder = require('../models/PurchaseOrder');
+const DemandForecast = require('../models/DemandForecast');
+const ReplenishmentRecommendation = require('../models/ReplenishmentRecommendation');
+const ForecastRun = require('../models/ForecastRun');
 
 const seedData = async () => {
   const uri = process.env.MONGODB_URI;
@@ -30,7 +34,11 @@ const seedData = async () => {
       Coupon.deleteMany(),
       Banner.deleteMany(),
       InventoryLog.deleteMany(),
-      Review.deleteMany()
+      Review.deleteMany(),
+      PurchaseOrder.deleteMany(),
+      DemandForecast.deleteMany(),
+      ReplenishmentRecommendation.deleteMany(),
+      ForecastRun.deleteMany()
     ]);
 
     console.log('🌱 Đang tạo tài khoản quản trị và khách hàng mẫu...');
@@ -434,6 +442,249 @@ const seedData = async () => {
       totalSold: 31
     });
 
+    const extraProducts = await Product.insertMany([
+      {
+        name: 'Áo Khoác Trench Coat Cashmere Camel',
+        slug: 'ao-khoac-trench-coat-cashmere-camel',
+        category: catBlazer._id,
+        brand: 'Atelier Couture',
+        collectionName: 'BST Thu Đông 2026',
+        gender: 'women',
+        shortDescription: 'Trench coat dáng dài hai hàng khuy chất liệu len Cashmere pha lụa.',
+        description: 'Thiết kế dáng suông thanh lịch, đai thắt eo tôn dáng, phù hợp tiết trời se lạnh.',
+        price: 5400000,
+        originalPrice: 6200000,
+        images: [{ url: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800', alt: 'Trench Coat Camel', isPrimary: true }],
+        variants: [
+          { sku: 'TRC-CML-S', barcode: '8934007001', colorName: 'Vàng Lạc Đà', colorHex: '#C19A6B', size: 'S', costPrice: 2800000, price: 5400000, stock: 12, reservedStock: 1, leadTimeDays: 10 },
+          { sku: 'TRC-CML-M', barcode: '8934007002', colorName: 'Vàng Lạc Đà', colorHex: '#C19A6B', size: 'M', costPrice: 2800000, price: 5400000, stock: 4, reservedStock: 1, leadTimeDays: 10 },
+          { sku: 'TRC-CML-L', barcode: '8934007003', colorName: 'Vàng Lạc Đà', colorHex: '#C19A6B', size: 'L', costPrice: 2800000, price: 5400000, stock: 9, reservedStock: 0, leadTimeDays: 10 }
+        ],
+        tags: ['trench', 'coat', 'autumn', 'cashmere'],
+        isFeatured: true,
+        isNewArrival: true,
+        isBestSeller: true,
+        rating: 4.9,
+        reviewCount: 24,
+        totalSold: 42
+      },
+      {
+        name: 'Áo Blazer Nam Double-Breasted Charcoal',
+        slug: 'ao-blazer-nam-double-breasted-charcoal',
+        category: catBlazer._id,
+        brand: 'Atelier Homme',
+        collectionName: 'BST Tailored Men',
+        gender: 'men',
+        shortDescription: 'Blazer nam 6 khuy ve nhọn sắc sảo, chất liệu len Merino Ý.',
+        description: 'Phom dáng dựng vai chuẩn Savile Row, lót lụa cupro thoáng mát.',
+        price: 4850000,
+        originalPrice: 5300000,
+        images: [{ url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800', alt: 'Blazer Nam Charcoal', isPrimary: true }],
+        variants: [
+          { sku: 'BLZ-CHR-M', barcode: '8934008001', colorName: 'Xám Than', colorHex: '#36454F', size: 'M', costPrice: 2500000, price: 4850000, stock: 7, reservedStock: 1, leadTimeDays: 9 },
+          { sku: 'BLZ-CHR-L', barcode: '8934008002', colorName: 'Xám Than', colorHex: '#36454F', size: 'L', costPrice: 2500000, price: 4850000, stock: 26, reservedStock: 0, leadTimeDays: 9 }
+        ],
+        tags: ['blazer', 'men', 'suit', 'charcoal'],
+        isFeatured: true,
+        isNewArrival: false,
+        isBestSeller: true,
+        rating: 4.8,
+        reviewCount: 18,
+        totalSold: 34
+      },
+      {
+        name: 'Đầm Lụa Slip Dress Champagne Satin',
+        slug: 'dam-lua-slip-dress-champagne-satin',
+        category: catDress._id,
+        brand: 'Atelier Couture',
+        collectionName: 'BST Evening Silk',
+        gender: 'women',
+        shortDescription: 'Đầm hai dây cắt xéo bias-cut ôm nhẹ đường cong tự nhiên.',
+        description: 'Lụa satin ánh ngọc trai sang trọng cho những buổi tiệc tối.',
+        price: 3600000,
+        originalPrice: 4100000,
+        images: [{ url: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800', alt: 'Đầm Lụa Champagne', isPrimary: true }],
+        variants: [
+          { sku: 'DRS-CHM-S', barcode: '8934009001', colorName: 'Vàng Champagne', colorHex: '#F7E7CE', size: 'S', costPrice: 1750000, price: 3600000, stock: 5, reservedStock: 2, leadTimeDays: 7 },
+          { sku: 'DRS-CHM-M', barcode: '8934009002', colorName: 'Vàng Champagne', colorHex: '#F7E7CE', size: 'M', costPrice: 1750000, price: 3600000, stock: 14, reservedStock: 1, leadTimeDays: 7 }
+        ],
+        tags: ['dress', 'silk', 'evening', 'champagne'],
+        isFeatured: true,
+        isNewArrival: true,
+        isBestSeller: false,
+        rating: 4.9,
+        reviewCount: 16,
+        totalSold: 29
+      },
+      {
+        name: 'Váy Midi Xếp Ly Lụa Emerald',
+        slug: 'vay-midi-xep-ly-lua-emerald',
+        category: catDress._id,
+        brand: 'Atelier Couture',
+        collectionName: 'BST Thu Đông 2026',
+        gender: 'women',
+        shortDescription: 'Đầm midi xếp ly tăm nhỏ chuyển động uyển chuyển theo từng bước chân.',
+        description: 'Sắc xanh ngọc lục bảo tôn da, cổ V thanh thoát kèm đai lụa cùng tông.',
+        price: 3950000,
+        originalPrice: 4400000,
+        images: [{ url: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=800', alt: 'Váy Midi Emerald', isPrimary: true }],
+        variants: [
+          { sku: 'DRS-EMR-S', barcode: '8934010001', colorName: 'Xanh Ngọc', colorHex: '#046307', size: 'S', costPrice: 1950000, price: 3950000, stock: 18, reservedStock: 0, leadTimeDays: 8 },
+          { sku: 'DRS-EMR-M', barcode: '8934010002', colorName: 'Xanh Ngọc', colorHex: '#046307', size: 'M', costPrice: 1950000, price: 3950000, stock: 3, reservedStock: 1, leadTimeDays: 8 }
+        ],
+        tags: ['dress', 'midi', 'autumn', 'emerald'],
+        isFeatured: false,
+        isNewArrival: true,
+        isBestSeller: true,
+        rating: 4.8,
+        reviewCount: 12,
+        totalSold: 27
+      },
+      {
+        name: 'Quần Tây Ống Suông Wool Navy',
+        slug: 'quan-tay-ong-suong-wool-navy',
+        category: catTrouser._id,
+        brand: 'Atelier Homme',
+        collectionName: 'BST Office Signature',
+        gender: 'unisex',
+        shortDescription: 'Quần tây cạp cao ống suông chất liệu len lạnh chống nhăn.',
+        description: 'Đường ly ủi chết giữ phom cả ngày dài làm việc.',
+        price: 2250000,
+        originalPrice: 2550000,
+        images: [{ url: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800', alt: 'Quần Tây Wool Navy', isPrimary: true }],
+        variants: [
+          { sku: 'PNT-NVY-M', barcode: '8934011001', colorName: 'Xanh Navy', colorHex: '#1B263B', size: 'M', costPrice: 1050000, price: 2250000, stock: 11, reservedStock: 2, leadTimeDays: 6 },
+          { sku: 'PNT-NVY-L', barcode: '8934011002', colorName: 'Xanh Navy', colorHex: '#1B263B', size: 'L', costPrice: 1050000, price: 2250000, stock: 28, reservedStock: 0, leadTimeDays: 6 }
+        ],
+        tags: ['trouser', 'wool', 'navy', 'office'],
+        isFeatured: true,
+        isNewArrival: false,
+        isBestSeller: true,
+        rating: 4.7,
+        reviewCount: 21,
+        totalSold: 46
+      },
+      {
+        name: 'Quần Culottes Lanh Ý Sand Beige',
+        slug: 'quan-culottes-lanh-y-sand-beige',
+        category: catTrouser._id,
+        brand: 'Atelier Couture',
+        collectionName: 'BST Resort 2026',
+        gender: 'women',
+        shortDescription: 'Quần lửng ống rộng chất liệu Linen Ý dệt thô cao cấp.',
+        description: 'Thoáng mát, nhẹ nhàng, dễ phối cùng áo sơ mi hoặc blazer.',
+        price: 1950000,
+        originalPrice: 2200000,
+        images: [{ url: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800', alt: 'Quần Culottes Sand', isPrimary: true }],
+        variants: [
+          { sku: 'PNT-SND-S', barcode: '8934012001', colorName: 'Be Cát', colorHex: '#D6C7B2', size: 'S', costPrice: 920000, price: 1950000, stock: 25, reservedStock: 0, leadTimeDays: 7 },
+          { sku: 'PNT-SND-M', barcode: '8934012002', colorName: 'Be Cát', colorHex: '#D6C7B2', size: 'M', costPrice: 920000, price: 1950000, stock: 6, reservedStock: 1, leadTimeDays: 7 }
+        ],
+        tags: ['culottes', 'linen', 'beige'],
+        isFeatured: false,
+        isNewArrival: true,
+        isBestSeller: false,
+        rating: 4.6,
+        reviewCount: 11,
+        totalSold: 19
+      },
+      {
+        name: 'Áo Sơ Mi Lụa Cổ Nơ Ivory Silk',
+        slug: 'ao-so-mi-lua-co-no-ivory-silk',
+        category: catShirt._id,
+        brand: 'Atelier Couture',
+        collectionName: 'BST Parisian Office',
+        gender: 'women',
+        shortDescription: 'Sơ mi lụa tơ tằm cổ thắt nơ mềm mại, khuy xà cừ tự nhiên.',
+        description: 'Tạo điểm nhấn thanh lịch cho set đồ công sở hoặc dạo phố cuối tuần.',
+        price: 2150000,
+        originalPrice: 2450000,
+        images: [{ url: 'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?q=80&w=800', alt: 'Sơ Mi Lụa Cổ Nơ', isPrimary: true }],
+        variants: [
+          { sku: 'SHT-IVR-S', barcode: '8934013001', colorName: 'Trắng Ngà', colorHex: '#FFFFF0', size: 'S', costPrice: 980000, price: 2150000, stock: 2, reservedStock: 1, leadTimeDays: 6 },
+          { sku: 'SHT-IVR-M', barcode: '8934013002', colorName: 'Trắng Ngà', colorHex: '#FFFFF0', size: 'M', costPrice: 980000, price: 2150000, stock: 15, reservedStock: 0, leadTimeDays: 6 }
+        ],
+        tags: ['shirt', 'silk', 'ivory', 'office'],
+        isFeatured: true,
+        isNewArrival: true,
+        isBestSeller: true,
+        rating: 4.9,
+        reviewCount: 28,
+        totalSold: 53
+      },
+      {
+        name: 'Áo Sơ Mi Nam Poplin Xanh Sky',
+        slug: 'ao-so-mi-nam-poplin-xanh-sky',
+        category: catShirt._id,
+        brand: 'Atelier Homme',
+        collectionName: 'BST Tailored Men',
+        gender: 'men',
+        shortDescription: 'Sơ mi nam cổ bẻ cổ điển dệt từ sợi bông Ai Cập 120/2.',
+        description: 'Bề mặt vải mịn lì, ít nhăn, giữ phom cổ áo đứng suốt ngày dài.',
+        price: 1750000,
+        originalPrice: 1950000,
+        images: [{ url: 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?q=80&w=800', alt: 'Sơ Mi Nam Sky', isPrimary: true }],
+        variants: [
+          { sku: 'SHT-SKY-M', barcode: '8934014001', colorName: 'Xanh Nhạt', colorHex: '#B6D0E2', size: 'M', costPrice: 780000, price: 1750000, stock: 19, reservedStock: 1, leadTimeDays: 5 },
+          { sku: 'SHT-SKY-L', barcode: '8934014002', colorName: 'Xanh Nhạt', colorHex: '#B6D0E2', size: 'L', costPrice: 780000, price: 1750000, stock: 24, reservedStock: 0, leadTimeDays: 5 }
+        ],
+        tags: ['shirt', 'men', 'poplin', 'sky'],
+        isFeatured: false,
+        isNewArrival: false,
+        isBestSeller: true,
+        rating: 4.8,
+        reviewCount: 17,
+        totalSold: 39
+      },
+      {
+        name: 'Túi Xách Da Bê Mini Atelier Tote',
+        slug: 'tui-xach-da-be-mini-atelier-tote',
+        category: catAccessories._id,
+        brand: 'Atelier Leather',
+        collectionName: 'BST Signature',
+        gender: 'women',
+        shortDescription: 'Túi tote da bê nguyên tấm phom đứng, quai xách khâu tay tỉ mỉ.',
+        description: 'Ngăn chứa rộng rãi cho điện thoại, ví và đồ trang điểm thiết yếu.',
+        price: 3450000,
+        originalPrice: 3900000,
+        images: [{ url: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800', alt: 'Túi Tote Da Bê', isPrimary: true }],
+        variants: [
+          { sku: 'BAG-BLK-FREE', barcode: '8934015001', colorName: 'Đen Tuyền', colorHex: '#1C1917', size: 'FreeSize', costPrice: 1650000, price: 3450000, stock: 4, reservedStock: 1, leadTimeDays: 12 },
+          { sku: 'BAG-TAN-FREE', barcode: '8934015002', colorName: 'Nâu Bò', colorHex: '#8B5A2B', size: 'FreeSize', costPrice: 1650000, price: 3450000, stock: 11, reservedStock: 0, leadTimeDays: 12 }
+        ],
+        tags: ['bag', 'leather', 'tote', 'accessories'],
+        isFeatured: true,
+        isNewArrival: true,
+        isBestSeller: true,
+        rating: 5.0,
+        reviewCount: 22,
+        totalSold: 33
+      },
+      {
+        name: 'Khăn Lụa Vuông Họa Tiết Parisian Scarf',
+        slug: 'khan-lua-vuong-hoa-tiet-parisian-scarf',
+        category: catAccessories._id,
+        brand: 'Atelier Couture',
+        collectionName: 'BST Signature',
+        gender: 'women',
+        shortDescription: 'Khăn lụa Twill 100% tơ tằm viền cuộn tay thủ công 90x90cm.',
+        description: 'Phụ kiện hoàn hảo để quàng cổ, buộc túi xách hoặc làm băng đô.',
+        price: 1150000,
+        originalPrice: 1350000,
+        images: [{ url: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=800', alt: 'Khăn Lụa Parisian', isPrimary: true }],
+        variants: [
+          { sku: 'SCF-GLD-FREE', barcode: '8934016001', colorName: 'Vàng Kem', colorHex: '#E6D5B8', size: 'FreeSize', costPrice: 480000, price: 1150000, stock: 30, reservedStock: 0, leadTimeDays: 5 }
+        ],
+        tags: ['scarf', 'silk', 'accessories', 'gift'],
+        isFeatured: false,
+        isNewArrival: true,
+        isBestSeller: false,
+        rating: 4.8,
+        reviewCount: 14,
+        totalSold: 25
+      }
+    ]);
+
     console.log('🌱 Đang tạo Banners trang chủ...');
     await Banner.create([
       {
@@ -725,6 +976,128 @@ const seedData = async () => {
         }
       }
     ]);
+
+    console.log('🌱 Đang sinh dữ liệu lịch sử 120 ngày cho AI Dự báo nhu cầu...');
+    const seededProducts = [productBlazer, productTrouser, productDress, productShirt, productBelt, ...extraProducts];
+    const historicalOrders = [];
+    const nowMs = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+    let histCounter = 1000;
+
+    // Thiết lập nhu cầu nền theo từng nhóm sản phẩm/SKU để chuỗi thời gian có tính quy luật
+    const skuBaseDemand = {
+      'BLZ-BLK-M': 1.20,
+      'BLZ-BLK-S': 0.80,
+      'BLZ-BLK-L': 0.55,
+      'TRC-CML-M': 0.95,
+      'TRC-CML-S': 0.65,
+      'BLZ-CHR-M': 0.85,
+      'BLZ-CHR-L': 0.15, // tồn lâu
+      'DRS-RED-M': 0.90,
+      'DRS-CHM-S': 0.85,
+      'DRS-EMR-M': 0.75,
+      'PNT-WHT-L': 0.70,
+      'PNT-NVY-M': 0.95,
+      'PNT-NVY-L': 0.12, // tồn lâu
+      'PNT-SND-S': 0.14, // tồn lâu
+      'SHT-WHT-M': 0.95,
+      'SHT-IVR-S': 1.05,
+      'SHT-SKY-M': 0.80,
+      'BAG-BLK-FREE': 0.90,
+      'BLT-BRS-FREE': 0.55,
+      'SCF-GLD-FREE': 0.45
+    };
+
+    for (let daysAgo = 120; daysAgo >= 1; daysAgo--) {
+      const orderDate = new Date(nowMs - daysAgo * dayMs);
+      const dayOfWeek = orderDate.getDay(); // 0 = CN, 6 = T7
+      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+      const trendFactor = 1 + ((120 - daysAgo) / 120) * 0.25; // Tăng trưởng nhẹ gần đây
+      const promoFactor = (daysAgo % 30 <= 3) ? 1.45 : 1.0; // Đợt sale đầu/cuối tháng
+
+      for (const prod of seededProducts) {
+        for (const variant of prod.variants) {
+          const base = skuBaseDemand[variant.sku] || 0.5;
+          const weekendBoost = isWeekend ? 1.35 : 1.0;
+          const expected = base * trendFactor * promoFactor * weekendBoost;
+          // Sinh số lượng bán ngẫu nhiên quanh kỳ vọng
+          const noise = ((daysAgo * 7 + variant.sku.charCodeAt(0)) % 10) / 10;
+          const qty = noise < expected * 0.65 ? (noise < expected * 0.25 ? 2 : 1) : 0;
+
+          if (qty > 0) {
+            histCounter++;
+            const isCancelled = (histCounter % 29 === 0);
+            const subtotal = variant.price * qty;
+            historicalOrders.push({
+              orderNumber: `#HIST-${histCounter}`,
+              user: customerLinh._id,
+              customerInfo: {
+                fullName: 'Khách hàng Lịch sử',
+                email: 'linh.tran@gmail.com',
+                phone: '0912345678',
+                address: {
+                  street: '88 Đồng Khởi',
+                  ward: 'Bến Nghé',
+                  district: 'Quận 1',
+                  city: 'TP. Hồ Chí Minh'
+                }
+              },
+              items: [{
+                product: prod._id,
+                sku: variant.sku,
+                name: prod.name,
+                image: prod.images[0]?.url || '',
+                colorName: variant.colorName,
+                size: variant.size,
+                quantity: qty,
+                unitPrice: variant.price,
+                subtotal
+              }],
+              subtotal,
+              shippingFee: 0,
+              discountAmount: promoFactor > 1 ? Math.round(subtotal * 0.1) : 0,
+              totalAmount: promoFactor > 1 ? Math.round(subtotal * 0.9) : subtotal,
+              paymentMethod: histCounter % 2 === 0 ? 'vnpay' : 'cod',
+              paymentStatus: isCancelled ? 'failed' : 'paid',
+              orderStatus: isCancelled ? 'cancelled' : 'completed',
+              createdAt: orderDate,
+              updatedAt: orderDate
+            });
+          }
+        }
+      }
+    }
+
+    if (historicalOrders.length > 0) {
+      await Order.insertMany(historicalOrders);
+    }
+
+    await PurchaseOrder.create([
+      {
+        poNumber: 'PO-2026-001',
+        supplierName: 'Xưởng May Cao Cấp Sài Gòn Silk',
+        supplierContact: '0908889999',
+        items: [
+          {
+            product: productBlazer._id,
+            sku: productBlazer.variants[0]?.sku || 'BLZ-BLK-S',
+            productName: productBlazer.name,
+            colorName: productBlazer.variants[0]?.colorName || 'Đen',
+            size: productBlazer.variants[0]?.size || 'S',
+            quantity: 20,
+            unitCost: productBlazer.variants[0]?.costPrice || 1800000,
+            subtotal: (productBlazer.variants[0]?.costPrice || 1800000) * 20
+          }
+        ],
+        totalCost: (productBlazer.variants[0]?.costPrice || 1800000) * 20,
+        expectedDeliveryDate: new Date(nowMs + 5 * dayMs),
+        status: 'ordered',
+        note: 'Đơn nhập bổ sung định kỳ BST Thu Đông',
+        createdBy: 'Atelier Administrator'
+      }
+    ]);
+
+    console.log(`✅ Đã sinh ${historicalOrders.length} đơn hàng lịch sử (120 ngày) & phiếu nhập mẫu.`);
 
     console.log('\n=============================================================');
     console.log('🎉 SEED DỮ LIỆU THÀNH CÔNG VÀO DATABASE!');

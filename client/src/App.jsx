@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Outlet } from 'react-router-dom';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
@@ -15,20 +15,21 @@ import AuthPage from './pages/storefront/AuthPage';
 import AccountPage from './pages/storefront/AccountPage';
 import { PolicyPage, ContactPage, NotFoundPage } from './pages/storefront/StaticPages';
 
-// Admin Back-Office
-import AdminLayout from './components/admin/AdminLayout';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import AdminProducts from './pages/admin/AdminProducts';
-import AdminCategories from './pages/admin/AdminCategories';
-import AdminOrders from './pages/admin/AdminOrders';
-import AdminInventory from './pages/admin/AdminInventory';
-import AdminCustomers from './pages/admin/AdminCustomers';
-import AdminBanners from './pages/admin/AdminBanners';
-import AdminCoupons from './pages/admin/AdminCoupons';
-import AdminReturns from './pages/admin/AdminReturns';
-import AdminReports from './pages/admin/AdminReports';
-import AdminAppointments from './pages/admin/AdminAppointments';
-import AdminSettings from './pages/admin/AdminSettings';
+// Admin Back-Office (lazy-loaded để giảm dung lượng bundle trang mua hàng)
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'));
+const AdminCategories = lazy(() => import('./pages/admin/AdminCategories'));
+const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'));
+const AdminInventory = lazy(() => import('./pages/admin/AdminInventory'));
+const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers'));
+const AdminBanners = lazy(() => import('./pages/admin/AdminBanners'));
+const AdminCoupons = lazy(() => import('./pages/admin/AdminCoupons'));
+const AdminReturns = lazy(() => import('./pages/admin/AdminReturns'));
+const AdminReports = lazy(() => import('./pages/admin/AdminReports'));
+const AdminAppointments = lazy(() => import('./pages/admin/AdminAppointments'));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const AdminForecast = lazy(() => import('./pages/admin/AdminForecast'));
 
 const StorefrontLayout = () => {
   return (
@@ -45,7 +46,8 @@ const StorefrontLayout = () => {
 
 const App = () => {
   return (
-    <Routes>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-surface text-body-sm text-on-surface-variant">Đang tải...</div>}>
+      <Routes>
       {/* Storefront Layout Routes */}
       <Route element={<StorefrontLayout />}>
         <Route path="/" element={<HomePage />} />
@@ -75,8 +77,10 @@ const App = () => {
         <Route path="appointments" element={<AdminAppointments />} />
         <Route path="settings" element={<AdminSettings />} />
         <Route path="reports" element={<AdminReports />} />
+        <Route path="forecast" element={<AdminForecast />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 };
 

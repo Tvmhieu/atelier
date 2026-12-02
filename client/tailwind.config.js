@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        "primary": "#000000",
+        "primary": "#1C1917",
         "on-primary": "#ffffff",
         "primary-container": "#1c1b1b",
         "on-primary-container": "#858383",
@@ -27,7 +27,7 @@ export default {
         "on-secondary-fixed": "#281800",
         "on-secondary-fixed-variant": "#584323",
 
-        "tertiary": "#000000",
+        "tertiary": "#1C1917",
         "on-tertiary": "#ffffff",
         "tertiary-container": "#271900",
         "on-tertiary-container": "#9e7f4b",
@@ -36,9 +36,9 @@ export default {
         "on-tertiary-fixed": "#271900",
         "on-tertiary-fixed-variant": "#5b4314",
 
-        "surface": "#fbf8fc",
+        "surface": "#FAFAF9",
         "surface-dim": "#dcd9dd",
-        "surface-bright": "#fbf8fc",
+        "surface-bright": "#FAFAF9",
         "surface-container-lowest": "#ffffff",
         "surface-container-low": "#f6f2f7",
         "surface-container": "#f0edf1",
@@ -55,7 +55,7 @@ export default {
         "outline": "#747878",
         "outline-variant": "#c4c7c7",
 
-        "background": "#fbf8fc",
+        "background": "#FAFAF9",
         "on-background": "#1b1b1e",
 
         "error": "#ba1a1a",
@@ -84,11 +84,11 @@ export default {
         "margin-mobile": "1.25rem"
       },
       fontFamily: {
-        "display-hero": ["'Playfair Display'", "Montserrat", "serif"],
-        "display-hero-mobile": ["'Playfair Display'", "Montserrat", "serif"],
-        "headline-lg": ["'Playfair Display'", "Montserrat", "serif"],
-        "headline-lg-mobile": ["'Playfair Display'", "Montserrat", "serif"],
-        "headline-md": ["'Playfair Display'", "Montserrat", "serif"],
+        "display-hero": ["'Plus Jakarta Sans'", "Montserrat", "sans-serif"],
+        "display-hero-mobile": ["'Plus Jakarta Sans'", "Montserrat", "sans-serif"],
+        "headline-lg": ["'Plus Jakarta Sans'", "Montserrat", "sans-serif"],
+        "headline-lg-mobile": ["'Plus Jakarta Sans'", "Montserrat", "sans-serif"],
+        "headline-md": ["'Plus Jakarta Sans'", "Montserrat", "sans-serif"],
         "headline-sm": ["Plus Jakarta Sans", "Montserrat", "sans-serif"],
         "body-lg": ["Plus Jakarta Sans", "Montserrat", "sans-serif"],
         "body-md": ["Plus Jakarta Sans", "Montserrat", "sans-serif"],

@@ -560,9 +560,9 @@ const CatalogPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 py-12">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="animate-pulse space-y-3">
-                  <div className="aspect-[4/5] bg-surface-container rounded"></div>
-                  <div className="h-4 bg-surface-container rounded w-1/3"></div>
-                  <div className="h-4 bg-surface-container rounded w-2/3"></div>
+                  <div className="aspect-[4/5] bg-surface-container rounded-2xl"></div>
+                  <div className="h-4 bg-surface-container rounded-lg w-1/3"></div>
+                  <div className="h-4 bg-surface-container rounded-lg w-2/3"></div>
                 </div>
               ))}
             </div>

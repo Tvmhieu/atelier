@@ -12,7 +12,7 @@ const AdminReports = () => {
     const fetchStats = async () => {
       try {
         setLoading(true);
-        const res = await api.get('/dashboard/stats');
+        const res = await api.get(`/dashboard/stats?period=${period}`);
         if (res.success && res.stats) {
           setStats(res.stats);
         } else {
@@ -35,7 +35,7 @@ const AdminReports = () => {
           <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block">
             Báo Cáo Hoạt Động Doanh Nghiệp
           </span>
-          <h1 className="font-editorial-serif text-3xl font-semibold text-on-surface">
+          <h1 className="font-editorial-sans text-2xl lg:text-3xl font-semibold text-on-surface tracking-tight">
             Báo Cáo Tài Chính &amp; Thống Kê Kinh Doanh
           </h1>
         </div>
@@ -45,10 +45,12 @@ const AdminReports = () => {
             onChange={(e) => setPeriod(e.target.value)}
             className="bg-surface-container text-body-sm px-3 py-2 rounded focus:outline-none cursor-pointer"
           >
-            <option value="week">Tuần này</option>
-            <option value="month">Tháng 10/2026</option>
-            <option value="quarter">Quý 4/2026</option>
-            <option value="year">Cả năm 2026</option>
+            <option value="day">Hôm nay</option>
+            <option value="week">7 ngày qua</option>
+            <option value="month">30 ngày qua</option>
+            <option value="quarter">Quý (90 ngày)</option>
+            <option value="year">Cả năm</option>
+            <option value="all">Toàn thời gian</option>
           </select>
           <button
             onClick={() => window.print()}
@@ -67,19 +69,23 @@ const AdminReports = () => {
             DOANH THU THUẦN
           </span>
           <div className="font-headline-lg text-headline-lg font-bold text-on-surface">
-            {formatCurrency(stats?.totalRevenue || 1845200000)}
+            {formatCurrency(stats?.totalRevenue || 0)}
           </div>
-          <span className="text-[12px] text-secondary font-semibold">+14.8% so với cùng kỳ</span>
+          <span className="text-[12px] text-secondary font-semibold">
+            {stats?.orderBreakdown?.total || 0} đơn hàng • Hủy {stats?.cancelRate || '0%'}
+          </span>
         </div>
 
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-2">
           <span className="text-[11px] font-label-caps uppercase text-secondary block font-bold">
-            TỔNG SỐ ĐƠN HÀNG
+            LỢI NHUẬN GỘP
           </span>
           <div className="font-headline-lg text-headline-lg font-bold text-on-surface">
-            {stats?.orderBreakdown?.total || 142} <span className="text-body-md font-normal text-on-surface-variant">đơn</span>
+            {formatCurrency(stats?.grossProfit || 0)}
           </div>
-          <span className="text-[12px] text-secondary font-semibold">Tỷ lệ hoàn tất 96.5%</span>
+          <span className="text-[12px] text-secondary font-semibold">
+            Biên lợi nhuận: {stats?.profitMargin || 0}%
+          </span>
         </div>
 
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-2">
@@ -87,19 +93,23 @@ const AdminReports = () => {
             GIÁ TRỊ TRUNG BÌNH ĐƠN (AOV)
           </span>
           <div className="font-headline-lg text-headline-lg font-bold text-on-surface">
-            {formatCurrency(4650000)}
+            {formatCurrency(stats?.averageOrderValue || 0)}
           </div>
-          <span className="text-[12px] text-secondary font-semibold">+8.2% may đo cao cấp</span>
+          <span className="text-[12px] text-secondary font-semibold">
+            Tỷ lệ đổi trả: {stats?.returnRate || '0%'}
+          </span>
         </div>
 
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-2">
           <span className="text-[11px] font-label-caps uppercase text-secondary block font-bold">
-            KHÁCH HÀNG THÀNH VIÊN
+            VÒNG QUAY TỒN KHO
           </span>
           <div className="font-headline-lg text-headline-lg font-bold text-on-surface">
-            {stats?.totalCustomers || 520} <span className="text-body-md font-normal text-on-surface-variant">người</span>
+            {stats?.inventoryTurnover || 0} <span className="text-body-md font-normal text-on-surface-variant">lần</span>
           </div>
-          <span className="text-[12px] text-secondary font-semibold">Tỷ lệ quay lại 68.4%</span>
+          <span className="text-[12px] text-secondary font-semibold">
+            SKU tồn lâu: {stats?.inventory?.slowMovingSKUs || 0} • Sắp hết: {stats?.inventory?.lowStockSKUs || 0}
+          </span>
         </div>
       </div>
 
@@ -111,78 +121,90 @@ const AdminReports = () => {
             Cơ Cấu Doanh Thu Theo Ngành Hàng
           </h3>
           <div className="space-y-4 pt-2">
-            <div>
-              <div className="flex justify-between text-body-sm font-semibold mb-1">
-                <span>Áo Blazer &amp; Tuxedo (Haute Tailoring)</span>
-                <span>42% (774.984.000₫)</span>
+            {(stats?.categoryBreakdown || []).map((cat) => (
+              <div key={cat.name}>
+                <div className="flex justify-between text-body-sm font-semibold mb-1">
+                  <span>{cat.name}</span>
+                  <span>
+                    {cat.percentage}% {cat.revenue ? `(${formatCurrency(cat.revenue)})` : ''}
+                  </span>
+                </div>
+                <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+                  <div
+                    className="h-full"
+                    style={{ width: `${cat.percentage}%`, backgroundColor: cat.color || '#000000' }}
+                  ></div>
+                </div>
               </div>
-              <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
-                <div className="bg-primary h-full" style={{ width: '42%' }}></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-body-sm font-semibold mb-1">
-                <span>Váy &amp; Đầm Lụa Tơ Tằm (Mulberry Silk)</span>
-                <span>28% (516.656.000₫)</span>
-              </div>
-              <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
-                <div className="bg-secondary h-full" style={{ width: '28%' }}></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-body-sm font-semibold mb-1">
-                <span>Quần May Đo Trousers</span>
-                <span>18% (332.136.000₫)</span>
-              </div>
-              <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
-                <div className="bg-outline h-full" style={{ width: '18%' }}></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-body-sm font-semibold mb-1">
-                <span>Áo Sơ Mi &amp; Phụ Kiện Da Thảo Mộc</span>
-                <span>12% (221.424.000₫)</span>
-              </div>
-              <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
-                <div className="bg-surface-container-highest h-full" style={{ width: '12%' }}></div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Operational Efficiency */}
+        {/* Slow Moving Capital Tied Up */}
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
           <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
-            Chỉ Số Hiệu Quả Vận Hành &amp; Kho Bãi
+            SKU Tồn Kho Lâu Ngày Gây Đọng Vốn
           </h3>
-          <div className="space-y-4 pt-2 text-body-sm text-on-surface">
-            <div className="p-3 bg-surface-container-low rounded flex items-center justify-between">
-              <div>
-                <strong className="block">Thời gian xử lý &amp; may đo hoàn tất</strong>
-                <span className="text-[12px] text-on-surface-variant">Từ khi duyệt đơn đến đóng gói</span>
+          <div className="space-y-3 pt-1 text-body-sm text-on-surface">
+            {(stats?.slowMovingList || []).map((item) => (
+              <div key={item.sku} className="p-3 bg-surface-container-low rounded flex items-center justify-between">
+                <div>
+                  <strong className="block">{item.sku} — {item.productName}</strong>
+                  <span className="text-[12px] text-on-surface-variant">
+                    Tồn khả dụng: {item.availableStock} • Bán trong kỳ: {item.soldInPeriod}
+                  </span>
+                </div>
+                <span className="font-bold text-secondary">{formatCurrency(item.tiedUpCapital)}</span>
               </div>
-              <span className="font-bold font-label-numeric text-body-lg text-secondary">3.4 Giờ</span>
-            </div>
-
-            <div className="p-3 bg-surface-container-low rounded flex items-center justify-between">
-              <div>
-                <strong className="block">Tỷ lệ giao hàng đúng hẹn</strong>
-                <span className="text-[12px] text-on-surface-variant">Đối tác ViettelPost &amp; GHTK</span>
-              </div>
-              <span className="font-bold font-label-numeric text-body-lg text-secondary">98.2%</span>
-            </div>
-
-            <div className="p-3 bg-surface-container-low rounded flex items-center justify-between">
-              <div>
-                <strong className="block">Vòng quay hàng tồn kho (Turnover)</strong>
-                <span className="text-[12px] text-on-surface-variant">Số lần quay vòng kho may đo mỗi năm</span>
-              </div>
-              <span className="font-bold font-label-numeric text-body-lg text-secondary">6.5 Lần</span>
-            </div>
+            ))}
+            {(!stats?.slowMovingList || stats.slowMovingList.length === 0) && (
+              <p className="text-on-surface-variant">Không có SKU nào tồn kho lâu ngày trong kỳ này.</p>
+            )}
           </div>
+        </div>
+      </div>
+
+      {/* Profit by SKU Table */}
+      <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
+        <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
+          Top SKU Có Lợi Nhuận Gộp Cao Nhất
+        </h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr className="border-b border-surface-container text-[11px] uppercase font-label-caps text-secondary">
+                <th className="py-2.5 pr-4">SKU</th>
+                <th className="py-2.5 pr-4">Sản phẩm</th>
+                <th className="py-2.5 pr-4">SL bán</th>
+                <th className="py-2.5 pr-4">Doanh thu</th>
+                <th className="py-2.5 pr-4">Giá vốn</th>
+                <th className="py-2.5 pr-4">Lợi nhuận gộp</th>
+                <th className="py-2.5">Biên LN</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-surface-container">
+              {(stats?.topProfitableSkus || []).map((s) => (
+                <tr key={s.sku}>
+                  <td className="py-2.5 pr-4 font-bold">{s.sku}</td>
+                  <td className="py-2.5 pr-4">
+                    {s.productName} <span className="text-[11px] text-on-surface-variant">({s.colorName} {s.size})</span>
+                  </td>
+                  <td className="py-2.5 pr-4">{s.quantitySold}</td>
+                  <td className="py-2.5 pr-4">{formatCurrency(s.revenue)}</td>
+                  <td className="py-2.5 pr-4">{formatCurrency(s.cost)}</td>
+                  <td className="py-2.5 pr-4 font-semibold text-emerald-800">{formatCurrency(s.grossProfit)}</td>
+                  <td className="py-2.5 font-semibold">{s.margin}%</td>
+                </tr>
+              ))}
+              {(!stats?.topProfitableSkus || stats.topProfitableSkus.length === 0) && (
+                <tr>
+                  <td colSpan={7} className="py-6 text-center text-on-surface-variant">
+                    Chưa có dữ liệu bán hàng trong khoảng thời gian đã chọn.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

@@ -49,6 +49,30 @@ const variantSchema = new mongoose.Schema({
     default: 0,
     min: [0, 'Tồn kho giữ chỗ không thể âm']
   },
+  safetyStock: {
+    type: Number,
+    default: 5,
+    min: [0, 'Tồn kho an toàn không thể âm']
+  },
+  reorderPoint: {
+    type: Number,
+    default: 10,
+    min: [0, 'Điểm tái nhập không thể âm']
+  },
+  reorderQuantity: {
+    type: Number,
+    default: 20,
+    min: [0, 'Số lượng nhập mặc định không thể âm']
+  },
+  leadTimeDays: {
+    type: Number,
+    default: 7,
+    min: [1, 'Thời gian nhập hàng tối thiểu 1 ngày']
+  },
+  lastRestockedAt: {
+    type: Date,
+    default: Date.now
+  },
   image: {
     type: String,
     default: ''

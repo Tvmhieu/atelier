@@ -298,6 +298,12 @@ const AdminInventory = () => {
                 Tất cả
               </button>
               <button
+                onClick={() => setStatusFilter('critical')}
+                className={`px-3 py-1.5 rounded font-label-caps text-xs uppercase ${statusFilter === 'critical' ? 'bg-amber-700 text-white' : 'bg-surface-container text-amber-800 font-bold'}`}
+              >
+                Cần nhập ngay
+              </button>
+              <button
                 onClick={() => setStatusFilter('low_stock')}
                 className={`px-3 py-1.5 rounded font-label-caps text-xs uppercase ${statusFilter === 'low_stock' ? 'bg-primary text-on-primary' : 'bg-surface-container text-secondary font-bold'}`}
               >
@@ -308,6 +314,18 @@ const AdminInventory = () => {
                 className={`px-3 py-1.5 rounded font-label-caps text-xs uppercase ${statusFilter === 'out_of_stock' ? 'bg-error text-on-error' : 'bg-surface-container text-error font-bold'}`}
               >
                 Hết hàng
+              </button>
+              <button
+                onClick={() => setStatusFilter('best_seller')}
+                className={`px-3 py-1.5 rounded font-label-caps text-xs uppercase ${statusFilter === 'best_seller' ? 'bg-emerald-700 text-white' : 'bg-surface-container text-emerald-800 font-bold'}`}
+              >
+                Bán chạy
+              </button>
+              <button
+                onClick={() => setStatusFilter('slow_moving')}
+                className={`px-3 py-1.5 rounded font-label-caps text-xs uppercase ${statusFilter === 'slow_moving' ? 'bg-stone-700 text-white' : 'bg-surface-container text-stone-700 font-bold'}`}
+              >
+                Tồn lâu
               </button>
             </div>
           </div>
@@ -375,11 +393,22 @@ const AdminInventory = () => {
                         <span className={`px-2 py-0.5 rounded text-[11px] font-label-caps uppercase font-bold ${
                           item.stockStatus === 'out_of_stock'
                             ? 'bg-error-container text-on-error-container'
+                            : item.stockStatus === 'critical'
+                            ? 'bg-amber-500/20 text-amber-900'
                             : item.stockStatus === 'low_stock'
                             ? 'bg-secondary-fixed text-on-secondary-fixed'
+                            : item.stockStatus === 'best_seller'
+                            ? 'bg-emerald-500/15 text-emerald-900'
+                            : item.stockStatus === 'slow_moving'
+                            ? 'bg-stone-200 text-stone-800'
                             : 'bg-surface-container text-on-surface'
                         }`}>
-                          {item.stockStatus === 'out_of_stock' ? 'Hết hàng' : item.stockStatus === 'low_stock' ? 'Sắp hết' : 'Dồi dào'}
+                          {item.stockStatus === 'out_of_stock' ? 'Hết hàng'
+                            : item.stockStatus === 'critical' ? 'Cần nhập ngay'
+                            : item.stockStatus === 'low_stock' ? 'Sắp hết'
+                            : item.stockStatus === 'best_seller' ? 'Bán chạy'
+                            : item.stockStatus === 'slow_moving' ? 'Tồn lâu'
+                            : 'Đủ hàng'}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right">

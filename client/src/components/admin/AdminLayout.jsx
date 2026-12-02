@@ -18,6 +18,7 @@ const AdminLayout = () => {
     { name: 'Đơn hàng', path: '/admin/orders', icon: 'receipt_long' },
     { name: 'Lịch Hẹn May Đo', path: '/admin/appointments', icon: 'calendar_month' },
     { name: 'Quản lý Kho', path: '/admin/inventory', icon: 'inventory_2' },
+    { name: 'AI Dự báo & Nhập hàng', path: '/admin/forecast', icon: 'auto_graph' },
     { name: 'Khách hàng', path: '/admin/customers', icon: 'group' },
     { name: 'Voucher & Khuyến mãi', path: '/admin/coupons', icon: 'confirmation_number', adminOnly: true },
     { name: 'Đổi trả', path: '/admin/returns', icon: 'sync_alt' },
@@ -57,12 +58,10 @@ const AdminLayout = () => {
       <aside className="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col py-6 overflow-y-auto border-r border-surface-container-high/30">
         {/* Brand logo & role pill */}
         <div className="px-6 mb-8 flex items-center justify-between">
-          <Link className="flex items-center gap-2" to={isStaff ? "/admin/orders" : "/admin"}>
-            <img
-              alt="Atelier Fashion Logo"
-              className="h-7 w-auto object-contain"
-              src="https://lh3.googleusercontent.com/aida/AEtjO1XA602p_TOe2TTRcYOzjBwr-pzsoEmqmV07WNz4v8XnGfi7zUIRtFvVNJd-ehDnw55gfPJDwKD3Wsj0_kQ0HiZPzOQY8YHee47Mn_F2jgCGPTv0lBiHqRCQuofCSlUgZLxoyn3CgmWh0mmw3RDpPNQp-dtvOtjSMmJjXwQd0WIP_5z97dYcoa4aPecY7xTuj5wFgFX-JwSyu1KFOWG5VVVOpvfl7HW_jyoqaj-n0qvw8GBAIVSbqGnmSJw"
-            />
+          <Link className="flex items-center gap-2.5" to={isStaff ? "/admin/orders" : "/admin"}>
+            <div className="h-8 w-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm tracking-widest border border-[#C5A880]/40 shadow-sm">
+              A
+            </div>
             <span className="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider font-semibold">
               ATELIER
             </span>
@@ -155,11 +154,14 @@ const AdminLayout = () => {
                 </div>
                 <img
                   alt="Profile"
-                  className="w-8 h-8 rounded-full object-cover border border-surface-container-high"
+                  className="w-8 h-8 rounded-full object-cover border border-surface-container-high bg-primary text-on-primary"
                   src={
                     user?.avatar ||
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuC7tbHjlC_j3F9BsofIEI2pN-QIdumt0XMAyW4NQteY-rOUfn9_IQaa60591M_OwjJ-8iVt6YL8p6CVFEuIjYlffpvD0ctVPvm80TroGLJXMjfUVbPyCReh7VsX-UeC8sW39UqoxvR80-uEzPLkxgK5-h4T77MsFc1Ockskw64heGc69sGg7Ejszdj6oPkE0Y-HY3lSGT-1v9T9OfvVYry-dOiHeII7Jhq85ooyRh7IShmNkj5A0sgy'
+                    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold' font-size='26'%3EA%3C/text%3E%3C/svg%3E"
                   }
+                  onError={(e) => {
+                    e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold' font-size='26'%3EA%3C/text%3E%3C/svg%3E";
+                  }}
                 />
               </button>
 

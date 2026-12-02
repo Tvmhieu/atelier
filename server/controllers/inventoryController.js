@@ -1,7 +1,8 @@
 const Product = require('../models/Product');
 const InventoryLog = require('../models/InventoryLog');
+const Order = require('../models/Order');
 
-// @desc    [Admin] Lấy ma trận tồn kho SKU tổng
+// @desc    [Admin] Lấy ma trận tồn kho SKU tổng (kèm averageDailySales & 6 trạng thái nâng cao)
 // @route   GET /api/inventory/matrix
 // @access  Private/Staff
 const getInventoryMatrix = async (req, res, next) => {
@@ -11,18 +12,44 @@ const getInventoryMatrix = async (req, res, next) => {
     const query = { isActive: true };
     if (category) query.category = category;
 
-    const products = await Product.find(query)
-      .populate('category', 'name slug')
-      .sort({ createdAt: -1 });
+    const [products, salesAgg] = await Promise.all([
+      Product.find(query).populate('category', 'name slug').sort({ createdAt: -1 }),
+      Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: new Date(Date.now() - 30 * 86400000) },
+            orderStatus: { $ne: 'cancelled' }
+          }
+        },
+        { $unwind: '$items' },
+        {
+          $group: {
+            _id: { $toUpper: '$items.sku' },
+            sold30d: { $sum: '$items.quantity' }
+          }
+        }
+      ])
+    ]);
+
+    const sold30dMap = new Map(salesAgg.map(s => [s._id, s.sold30d]));
 
     // Flatten into SKU matrix
     let skuList = [];
     for (const product of products) {
       for (const variant of product.variants) {
+        const skuUpper = variant.sku.toUpperCase();
         const availableStock = Math.max(0, variant.stock - (variant.reservedStock || 0));
+        const sold30d = sold30dMap.get(skuUpper) || 0;
+        const averageDailySales = Number((sold30d / 30).toFixed(2));
+        const safetyStock = variant.safetyStock ?? 5;
+        const reorderPoint = variant.reorderPoint ?? 10;
+
         let stockStatus = 'in_stock';
         if (availableStock === 0) stockStatus = 'out_of_stock';
-        else if (availableStock <= 5) stockStatus = 'low_stock';
+        else if (availableStock <= safetyStock) stockStatus = 'critical';
+        else if (availableStock <= reorderPoint) stockStatus = 'low_stock';
+        else if (availableStock >= 20 && sold30d <= 2) stockStatus = 'slow_moving';
+        else if (averageDailySales >= 0.7) stockStatus = 'best_seller';
 
         skuList.push({
           productId: product._id,
@@ -40,6 +67,13 @@ const getInventoryMatrix = async (req, res, next) => {
           stock: variant.stock,
           reservedStock: variant.reservedStock || 0,
           availableStock,
+          safetyStock,
+          reorderPoint,
+          reorderQuantity: variant.reorderQuantity ?? 20,
+          leadTimeDays: variant.leadTimeDays ?? 7,
+          lastRestockedAt: variant.lastRestockedAt,
+          sold30d,
+          averageDailySales,
           stockStatus,
           image: variant.image || (product.images[0] ? product.images[0].url : '')
         });
@@ -56,12 +90,8 @@ const getInventoryMatrix = async (req, res, next) => {
       );
     }
 
-    if (status === 'low_stock') {
-      skuList = skuList.filter(item => item.stockStatus === 'low_stock');
-    } else if (status === 'out_of_stock') {
-      skuList = skuList.filter(item => item.stockStatus === 'out_of_stock');
-    } else if (status === 'in_stock') {
-      skuList = skuList.filter(item => item.stockStatus === 'in_stock');
+    if (status && status !== 'all') {
+      skuList = skuList.filter(item => item.stockStatus === status);
     }
 
     const total = skuList.length;
@@ -70,7 +100,7 @@ const getInventoryMatrix = async (req, res, next) => {
 
     // Summary stats
     const totalSKUs = skuList.length;
-    const lowStockCount = skuList.filter(i => i.stockStatus === 'low_stock').length;
+    const lowStockCount = skuList.filter(i => i.stockStatus === 'low_stock' || i.stockStatus === 'critical').length;
     const outOfStockCount = skuList.filter(i => i.stockStatus === 'out_of_stock').length;
     const totalPhysicalUnits = skuList.reduce((sum, i) => sum + i.stock, 0);
 

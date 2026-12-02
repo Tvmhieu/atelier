@@ -28,7 +28,13 @@ const createReturn = async (req, res, next) => {
       });
     }
 
-    const returnNumber = `RET-${Math.floor(1000 + Math.random() * 9000)}`;
+    let returnNumber = '';
+    let isUnique = false;
+    while (!isUnique) {
+      returnNumber = `RET-${Math.floor(1000 + Math.random() * 9000)}`;
+      const exists = await Return.findOne({ returnNumber }).select('_id').lean();
+      if (!exists) isUnique = true;
+    }
 
     const returnDoc = await Return.create({
       returnNumber,

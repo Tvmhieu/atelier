@@ -10,7 +10,13 @@ const protect = async (req, res, next) => {
   ) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const jwtSecret = process.env.JWT_SECRET || 'atelier_luxury_fashion_jwt_secret_dev_key_2026';
+      const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV !== 'production' ? 'atelier_luxury_fashion_jwt_secret_dev_key_2026' : null);
+      if (!jwtSecret) {
+        return res.status(500).json({
+          success: false,
+          message: 'Lỗi cấu hình bảo mật máy chủ (JWT_SECRET chưa được thiết lập).'
+        });
+      }
       const decoded = jwt.verify(token, jwtSecret);
 
       const user = await User.findById(decoded.id).select('-password');

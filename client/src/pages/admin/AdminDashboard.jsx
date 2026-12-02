@@ -86,7 +86,7 @@ const AdminDashboard = () => {
             <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
             <span className="font-label-caps text-label-caps text-on-surface-variant">Live Sync v3.4</span>
           </div>
-          <h1 className="font-editorial-serif text-3xl lg:text-4xl text-on-surface tracking-tight">
+          <h1 className="font-editorial-sans font-semibold text-2xl lg:text-3xl text-on-surface tracking-tight">
             Tổng Quan Kho &amp; Chỉ Số Vận Hành
           </h1>
         </div>
@@ -127,7 +127,7 @@ const AdminDashboard = () => {
                 Tổng Doanh Thu Tháng
               </span>
               <div className="flex items-baseline gap-2">
-                <span className="font-headline-lg text-headline-lg font-semibold text-on-surface tracking-tight">
+                <span className="text-2xl xl:text-[26px] font-sans font-bold tabular-nums text-on-surface tracking-tight">
                   {formatCurrency(stats?.totalRevenue || 1845200000)}
                 </span>
               </div>
@@ -158,7 +158,7 @@ const AdminDashboard = () => {
               <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-1">
                 Đơn Hàng Cần Xử Lý
               </span>
-              <span className="font-headline-lg text-headline-lg font-semibold text-on-surface tracking-tight">
+              <span className="text-2xl xl:text-[26px] font-sans font-bold tabular-nums text-on-surface tracking-tight">
                 {stats?.actionRequiredOrders ?? 0} <span className="text-headline-sm font-normal text-on-surface-variant">đơn</span>
               </span>
             </div>
@@ -195,7 +195,7 @@ const AdminDashboard = () => {
               <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-1">
                 Tình Trạng Tồn Kho
               </span>
-              <span className="font-headline-lg text-headline-lg font-semibold text-on-surface tracking-tight">
+              <span className="text-2xl xl:text-[26px] font-sans font-bold tabular-nums text-on-surface tracking-tight">
                 {(stats?.inventory?.totalStock ?? 0).toLocaleString('vi-VN')} <span className="text-headline-sm font-normal text-on-surface-variant">sản phẩm</span>
               </span>
             </div>
@@ -232,7 +232,7 @@ const AdminDashboard = () => {
               <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-1">
                 Tỷ Lệ Đổi Trả / Hoàn
               </span>
-              <span className="font-headline-lg text-headline-lg font-semibold text-on-surface tracking-tight">
+              <span className="text-2xl xl:text-[26px] font-sans font-bold tabular-nums text-on-surface tracking-tight">
                 {stats?.returnRate || '1.2%'}
               </span>
             </div>

@@ -19,6 +19,8 @@ const returnRoutes = require('./routes/returnRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 const storeSettingRoutes = require('./routes/storeSettingRoutes');
+const forecastRoutes = require('./routes/forecastRoutes');
+const purchaseOrderRoutes = require('./routes/purchaseOrderRoutes');
 
 const app = express();
 
@@ -34,11 +36,12 @@ app.use(cors({
     if (allowedOrigins.indexOf(origin) !== -1 || allowedOrigins.includes('*')) {
       return callback(null, true);
     }
-    // Allow any localhost port for dev flexibility
-    if (/^http:\/\/localhost:\d+$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) {
+    // Allow any localhost port in non-production for dev flexibility
+    if (process.env.NODE_ENV !== 'production' &&
+      (/^http:\/\/localhost:\d+$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin))) {
       return callback(null, true);
     }
-    return callback(null, true);
+    return callback(new Error('Không được phép truy cập bởi chính sách CORS.'));
   },
   credentials: true
 }));
@@ -79,6 +82,8 @@ app.use('/api/returns', returnRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/appointments', appointmentRoutes);
 app.use('/api/settings', storeSettingRoutes);
+app.use('/api/forecast', forecastRoutes);
+app.use('/api/purchase-orders', purchaseOrderRoutes);
 
 // 404 handler for unknown API routes
 app.use('/api/*', (req, res) => {

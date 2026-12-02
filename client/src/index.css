@@ -6,7 +6,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    background-color: #fbf8fc;
+    background-color: #FAFAF9;
     color: #1b1b1e;
     font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -51,13 +51,13 @@
   vertical-align: middle;
 }
 
-/* Luxury Editorial Utility Styles */
+/* Clean Modern Typography Styles */
 .font-editorial-serif {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
 }
 
 .font-editorial-sans {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
 }
 
 /* Subtle image hover zoom */
@@ -70,7 +70,7 @@
 
 /* Luxury button styling */
 .btn-atelier-primary {
-  background-color: #000000;
+  background-color: #1C1917;
   color: #ffffff;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
@@ -78,38 +78,46 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.85rem 1.75rem;
-  transition: all 0.25s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
 }
 .btn-atelier-primary:hover {
   background-color: #725b38;
   color: #ffffff;
 }
+.btn-atelier-primary:active {
+  transform: scale(0.98);
+}
 
 .btn-atelier-outline {
   background-color: transparent;
-  border: 1px solid #1b1b1e;
-  color: #1b1b1e;
+  border: 1px solid #1C1917;
+  color: #1C1917;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.85rem 1.75rem;
-  transition: all 0.25s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
 }
 .btn-atelier-outline:hover {
-  background-color: #1b1b1e;
+  background-color: #1C1917;
   color: #ffffff;
+}
+.btn-atelier-outline:active {
+  transform: scale(0.98);
 }
 
 /* Toast animation */

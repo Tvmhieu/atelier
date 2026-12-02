@@ -135,6 +135,41 @@ const createOrder = async (req, res, next) => {
 
     const orderNumber = await generateOrderNumber();
 
+    // Atomic hold stock for ordered variants before creating order (prevents race condition)
+    const heldItems = [];
+    for (const adj of stockAdjustments) {
+      const expectedReserved = adj.variant.reservedStock || 0;
+      const updatedProd = await Product.findOneAndUpdate(
+        {
+          _id: adj.product._id,
+          variants: {
+            $elemMatch: {
+              sku: adj.variant.sku,
+              reservedStock: expectedReserved,
+              stock: { $gte: expectedReserved + adj.quantity }
+            }
+          }
+        },
+        { $inc: { 'variants.$.reservedStock': adj.quantity } },
+        { new: true }
+      );
+
+      if (!updatedProd) {
+        // Rollback previously held variants in this order
+        for (const held of heldItems) {
+          await Product.findOneAndUpdate(
+            { _id: held.productId, 'variants.sku': held.sku },
+            { $inc: { 'variants.$.reservedStock': -held.quantity } }
+          );
+        }
+        return res.status(409).json({
+          success: false,
+          message: `Sản phẩm ${adj.product.name} (SKU: ${adj.variant.sku}) vừa thay đổi tồn kho, vui lòng thử đặt lại.`
+        });
+      }
+      heldItems.push({ productId: adj.product._id, sku: adj.variant.sku, quantity: adj.quantity, previousStock: adj.variant.stock });
+    }
+
     // Create Order document
     const order = await Order.create({
       orderNumber,
@@ -147,7 +182,7 @@ const createOrder = async (req, res, next) => {
       couponCode: appliedCoupon ? appliedCoupon.code : null,
       totalAmount,
       paymentMethod,
-      paymentStatus: paymentMethod === 'vnpay' ? 'pending' : 'pending',
+      paymentStatus: 'pending',
       orderStatus: 'pending',
       statusHistory: [{
         status: 'pending',
@@ -158,23 +193,21 @@ const createOrder = async (req, res, next) => {
       notes: notes || ''
     });
 
-    // Hold stock for ordered variants & record inventory log
-    for (const adj of stockAdjustments) {
-      const previousStock = adj.variant.stock;
-      adj.variant.reservedStock = (adj.variant.reservedStock || 0) + adj.quantity;
-      await adj.product.save();
-
-      await InventoryLog.create({
-        sku: adj.variant.sku,
-        product: adj.product._id,
-        action: 'order_hold',
-        changeQty: -adj.quantity,
-        previousStock,
-        currentStock: adj.variant.stock,
-        orderNumber,
-        note: `Giữ chỗ ${adj.quantity} sản phẩm cho đơn hàng ${orderNumber}`,
-        createdBy: 'Hệ thống Đặt Hàng'
-      });
+    // Record inventory hold logs
+    if (heldItems.length > 0) {
+      await InventoryLog.insertMany(
+        heldItems.map(h => ({
+          sku: h.sku,
+          product: h.productId,
+          action: 'order_hold',
+          changeQty: -h.quantity,
+          previousStock: h.previousStock,
+          currentStock: h.previousStock,
+          orderNumber,
+          note: `Giữ chỗ ${h.quantity} sản phẩm cho đơn hàng ${orderNumber}`,
+          createdBy: 'Hệ thống Đặt Hàng'
+        }))
+      );
     }
 
     // Increment coupon used count if applied
