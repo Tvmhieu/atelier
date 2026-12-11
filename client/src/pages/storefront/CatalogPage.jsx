@@ -90,6 +90,32 @@ const CatalogPage = () => {
     setSearchParams(newParams);
   };
 
+  // Update min/max price range together in URL
+  const updatePriceFilter = (min, max) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (min) newParams.set('minPrice', String(min));
+    else newParams.delete('minPrice');
+    if (max) newParams.set('maxPrice', String(max));
+    else newParams.delete('maxPrice');
+    newParams.set('page', '1');
+    setSearchParams(newParams);
+  };
+
+  const [customMinPrice, setCustomMinPrice] = useState(minPriceParam);
+  const [customMaxPrice, setCustomMaxPrice] = useState(maxPriceParam);
+
+  useEffect(() => {
+    setCustomMinPrice(minPriceParam);
+    setCustomMaxPrice(maxPriceParam);
+  }, [minPriceParam, maxPriceParam]);
+
+  const priceRanges = [
+    { label: 'Dưới 2.000.000₫', min: '', max: '2000000' },
+    { label: '2.000.000₫ – 4.000.000₫', min: '2000000', max: '4000000' },
+    { label: '4.000.000₫ – 7.000.000₫', min: '4000000', max: '7000000' },
+    { label: 'Trên 7.000.000₫', min: '7000000', max: '' },
+  ];
+
   // Clear all filters
   const clearAllFilters = () => {
     setSearchParams(new URLSearchParams());
@@ -168,8 +194,8 @@ const CatalogPage = () => {
       {/* Main Layout Grid: Sidebar (3 cols) + Product List (9 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Desktop Filter Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 bg-surface-container-lowest p-6 border border-surface-container space-y-6 sticky top-28">
-          <div className="flex items-center justify-between pb-3 border-b border-surface-container">
+        <aside className="hidden lg:block lg:col-span-3 bg-surface-container-lowest p-4 border border-surface-container space-y-3 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
+          <div className="flex items-center justify-between pb-2 border-b border-surface-container">
             <span className="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-wider">
               BỘ LỌC MAY ĐO
             </span>
@@ -184,11 +210,11 @@ const CatalogPage = () => {
           </div>
 
           {/* Gender Filter (Tất cả / Nam / Nữ / Unisex) */}
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Phân Loại Giới Tính
             </h4>
-            <div className="grid grid-cols-4 gap-1 pt-1">
+            <div className="grid grid-cols-4 gap-1">
               {[
                 { label: 'Tất cả', val: '' },
                 { label: 'Nam', val: 'men' },
@@ -201,7 +227,7 @@ const CatalogPage = () => {
                     key={g.val}
                     type="button"
                     onClick={() => updateFilter('gender', g.val)}
-                    className={`py-1.5 text-center text-xs font-label-caps font-semibold rounded border transition-colors ${
+                    className={`py-1 text-center text-[11px] font-label-caps font-semibold rounded border transition-colors ${
                       isSelected
                         ? 'bg-primary text-on-primary border-primary'
                         : 'bg-surface-container text-on-surface border-transparent hover:border-outline'
@@ -215,14 +241,14 @@ const CatalogPage = () => {
           </div>
 
           {/* Category Filter */}
-          <div className="space-y-2 pt-3 border-t border-surface-container">
+          <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Danh Mục Sản Phẩm
             </h4>
-            <div className="space-y-1.5 text-body-sm">
+            <div className="space-y-0.5 max-h-36 overflow-y-auto pr-1">
               <button
                 onClick={() => updateFilter('category', '')}
-                className={`w-full text-left py-1 text-[13px] transition-colors flex items-center justify-between ${
+                className={`w-full text-left py-0.5 text-xs transition-colors flex items-center justify-between ${
                   !categoryParam ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
@@ -233,7 +259,7 @@ const CatalogPage = () => {
                 <button
                   key={cat.slug}
                   onClick={() => updateFilter('category', cat.slug)}
-                  className={`w-full text-left py-1 text-[13px] transition-colors flex items-center justify-between ${
+                  className={`w-full text-left py-0.5 text-xs transition-colors flex items-center justify-between ${
                     categoryParam === cat.slug ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
                   }`}
                 >
@@ -247,17 +273,17 @@ const CatalogPage = () => {
           </div>
 
           {/* Color Swatch Filter (Square 20px) */}
-          <div className="space-y-2 pt-3 border-t border-surface-container">
+          <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Sắc Độ & Tông Màu
             </h4>
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-1.5">
               {colorsList.map((c) => (
                 <button
                   key={c.name}
                   type="button"
                   onClick={() => updateFilter('color', colorParam === c.name ? '' : c.name)}
-                  className={`w-6 h-6 border transition-all ${
+                  className={`w-5 h-5 border transition-all ${
                     colorParam === c.name
                       ? 'border-primary ring-2 ring-primary ring-offset-1'
                       : 'border-surface-container-high hover:border-outline'
@@ -270,17 +296,17 @@ const CatalogPage = () => {
           </div>
 
           {/* Size Filter */}
-          <div className="space-y-2 pt-3 border-t border-surface-container">
+          <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Kích Cỡ (Size)
             </h4>
-            <div className="grid grid-cols-3 gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-1">
               {sizesList.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => updateFilter('size', sizeParam === s ? '' : s)}
-                  className={`py-1.5 text-center text-xs font-label-caps font-semibold rounded border transition-colors ${
+                  className={`px-2 py-1 text-center text-[11px] font-label-caps font-semibold rounded border transition-colors ${
                     sizeParam === s
                       ? 'bg-primary text-on-primary border-primary'
                       : 'bg-surface-container text-on-surface border-transparent hover:border-outline'
@@ -293,12 +319,12 @@ const CatalogPage = () => {
           </div>
 
           {/* Availability Filter */}
-          <div className="space-y-2 pt-3 border-t border-surface-container">
+          <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Tình Trạng Kho Hàng
             </h4>
-            <div className="space-y-1 text-body-sm">
-              <label className="flex items-center gap-2 cursor-pointer text-[13px] text-on-surface">
+            <div className="flex items-center gap-4 text-body-sm">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs text-on-surface">
                 <input
                   type="radio"
                   name="availability"
@@ -308,7 +334,7 @@ const CatalogPage = () => {
                 />
                 <span>Tất cả</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer text-[13px] text-on-surface">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs text-on-surface">
                 <input
                   type="radio"
                   name="availability"
@@ -319,6 +345,67 @@ const CatalogPage = () => {
                 <span>Còn hàng khả dụng</span>
               </label>
             </div>
+          </div>
+
+          {/* Price Range Filter */}
+          <div className="space-y-2 pt-2.5 border-t border-surface-container">
+            <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
+              Khoảng Giá (VNĐ)
+            </h4>
+            <div className="grid grid-cols-2 gap-1">
+              {priceRanges.map((range) => {
+                const isSelected = minPriceParam === range.min && maxPriceParam === range.max;
+                return (
+                  <button
+                    key={range.label}
+                    type="button"
+                    onClick={() =>
+                      isSelected ? updatePriceFilter('', '') : updatePriceFilter(range.min, range.max)
+                    }
+                    className={`px-2 py-1 text-left text-[11px] rounded border transition-colors truncate ${
+                      isSelected
+                        ? 'bg-primary text-on-primary border-primary font-semibold'
+                        : 'bg-surface-container text-on-surface-variant border-transparent hover:border-outline hover:text-on-surface'
+                    }`}
+                    title={range.label}
+                  >
+                    {range.label}
+                  </button>
+                );
+              })}
+            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                updatePriceFilter(customMinPrice.trim(), customMaxPrice.trim());
+              }}
+              className="grid grid-cols-[1fr_1fr_auto] gap-1"
+            >
+              <input
+                type="number"
+                min="0"
+                step="100000"
+                placeholder="Từ (₫)"
+                value={customMinPrice}
+                onChange={(e) => setCustomMinPrice(e.target.value)}
+                className="w-full min-w-0 px-2 py-1 text-[11px] bg-surface-container border border-transparent focus:border-primary focus:outline-none rounded text-on-surface"
+              />
+              <input
+                type="number"
+                min="0"
+                step="100000"
+                placeholder="Đến (₫)"
+                value={customMaxPrice}
+                onChange={(e) => setCustomMaxPrice(e.target.value)}
+                className="w-full min-w-0 px-2 py-1 text-[11px] bg-surface-container border border-transparent focus:border-primary focus:outline-none rounded text-on-surface"
+              />
+              <button
+                type="submit"
+                className="px-2.5 py-1 text-[11px] font-label-caps uppercase font-semibold bg-primary text-on-primary rounded hover:bg-primary/90 transition-colors"
+              >
+                Lọc
+              </button>
+            </form>
           </div>
         </aside>
 
@@ -454,6 +541,33 @@ const CatalogPage = () => {
                         {s}
                       </button>
                     ))}
+                  </div>
+                </div>
+
+                {/* Price Range on Mobile */}
+                <div className="space-y-2">
+                  <span className="font-label-caps text-xs uppercase text-secondary font-bold">
+                    Khoảng giá
+                  </span>
+                  <div className="space-y-1">
+                    {priceRanges.map((range) => {
+                      const isSelected = minPriceParam === range.min && maxPriceParam === range.max;
+                      return (
+                        <button
+                          key={range.label}
+                          type="button"
+                          onClick={() => {
+                            isSelected ? updatePriceFilter('', '') : updatePriceFilter(range.min, range.max);
+                            setIsMobileFilterOpen(false);
+                          }}
+                          className={`block w-full text-left py-1.5 text-body-sm ${
+                            isSelected ? 'font-bold text-primary' : 'text-on-surface-variant'
+                          }`}
+                        >
+                          {range.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

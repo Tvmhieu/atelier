@@ -1,5 +1,7 @@
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 const User = require('../models/User');
+const { sendResetOtpEmail } = require('../utils/mailer');
 
 const generateToken = (id) => {
   const secret = process.env.JWT_SECRET || 'atelier_luxury_fashion_jwt_secret_dev_key_2026';
@@ -371,6 +373,78 @@ const updateUserRole = async (req, res, next) => {
   }
 };
 
+// @desc    Gửi mã OTP 6 số qua Email để khôi phục mật khẩu
+// @route   POST /api/auth/forgot-password
+// @access  Public
+const forgotPassword = async (req, res, next) => {
+  try {
+    const email = String(req.body?.email || '').toLowerCase().trim();
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập địa chỉ email.' });
+    }
+
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy tài khoản với email này.' });
+    }
+
+    const otp = String(crypto.randomInt(100000, 999999));
+    user.resetOtpHash = crypto.createHash('sha256').update(otp).digest('hex');
+    user.resetOtpExpires = new Date(Date.now() + 5 * 60 * 1000);
+    await user.save({ validateBeforeSave: false });
+
+    await sendResetOtpEmail(user.email, user.name, otp);
+
+    res.json({
+      success: true,
+      message: `Đã gửi mã OTP 6 số tới email ${user.email}. Mã có hiệu lực trong 5 phút.`
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Xác thực OTP và đặt lại mật khẩu mới
+// @route   POST /api/auth/reset-password
+// @access  Public
+const resetPassword = async (req, res, next) => {
+  try {
+    const email = String(req.body?.email || '').toLowerCase().trim();
+    const otp = String(req.body?.otp || '').trim();
+    const newPassword = String(req.body?.newPassword || '');
+
+    if (!email || !otp || !newPassword) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập đầy đủ email, mã OTP và mật khẩu mới.' });
+    }
+    if (newPassword.length < 6) {
+      return res.status(400).json({ success: false, message: 'Mật khẩu mới phải có ít nhất 6 ký tự.' });
+    }
+
+    const otpHash = crypto.createHash('sha256').update(otp).digest('hex');
+    const user = await User.findOne({
+      email,
+      resetOtpHash: otpHash,
+      resetOtpExpires: { $gt: new Date() }
+    });
+
+    if (!user) {
+      return res.status(400).json({ success: false, message: 'Mã OTP không chính xác hoặc đã hết hạn.' });
+    }
+
+    user.password = newPassword;
+    user.resetOtpHash = null;
+    user.resetOtpExpires = null;
+    await user.save();
+
+    res.json({
+      success: true,
+      message: 'Đặt lại mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới.'
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   register,
   login,
@@ -381,5 +455,7 @@ module.exports = {
   deleteAddress,
   toggleWishlist,
   getAllUsers,
-  updateUserRole
+  updateUserRole,
+  forgotPassword,
+  resetPassword
 };

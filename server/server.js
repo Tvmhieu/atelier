@@ -21,6 +21,7 @@ const appointmentRoutes = require('./routes/appointmentRoutes');
 const storeSettingRoutes = require('./routes/storeSettingRoutes');
 const forecastRoutes = require('./routes/forecastRoutes');
 const purchaseOrderRoutes = require('./routes/purchaseOrderRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
 
@@ -84,6 +85,7 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/settings', storeSettingRoutes);
 app.use('/api/forecast', forecastRoutes);
 app.use('/api/purchase-orders', purchaseOrderRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // 404 handler for unknown API routes
 app.use('/api/*', (req, res) => {

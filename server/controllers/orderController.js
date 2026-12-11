@@ -3,6 +3,7 @@ const Product = require('../models/Product');
 const Coupon = require('../models/Coupon');
 const Cart = require('../models/Cart');
 const InventoryLog = require('../models/InventoryLog');
+const { deductOrderStock } = require('../utils/orderInventory');
 
 // Generate unique order number (e.g., #ORD-9821)
 const generateOrderNumber = async () => {
@@ -370,34 +371,10 @@ const updateOrderStatus = async (req, res, next) => {
 
     if (status && status !== previousStatus) {
       // Handle Inventory Logic transitions
-      // If order moves to 'completed' or 'packaging' from 'pending':
+      // If order moves to 'packaging'/'shipping'/'completed' from 'pending' or 'confirmed':
       // Deduct from actual stock and release reservedStock
-      if (['packaging', 'shipping', 'completed'].includes(status) && previousStatus === 'pending') {
-        for (const item of order.items) {
-          const product = await Product.findById(item.product);
-          if (product) {
-            const variant = product.variants.find(v => v.sku === item.sku);
-            if (variant) {
-              const prev = variant.stock;
-              variant.stock = Math.max(0, variant.stock - item.quantity);
-              variant.reservedStock = Math.max(0, (variant.reservedStock || 0) - item.quantity);
-              product.totalSold = (product.totalSold || 0) + item.quantity;
-              await product.save();
-
-              await InventoryLog.create({
-                sku: variant.sku,
-                product: product._id,
-                action: 'order_deduct',
-                changeQty: -item.quantity,
-                previousStock: prev,
-                currentStock: variant.stock,
-                orderNumber: order.orderNumber,
-                note: `Xuất kho hoàn tất giao cho đơn hàng ${order.orderNumber}`,
-                createdBy: req.user ? req.user.name : 'Atelier Admin'
-              });
-            }
-          }
-        }
+      if (['packaging', 'shipping', 'completed'].includes(status) && ['pending', 'confirmed'].includes(previousStatus)) {
+        await deductOrderStock(order, req.user ? req.user.name : 'Atelier Admin');
       }
 
       // If order is cancelled, restore reservedStock or restore stock if already deducted
@@ -408,7 +385,7 @@ const updateOrderStatus = async (req, res, next) => {
             const variant = product.variants.find(v => v.sku === item.sku);
             if (variant) {
               const prev = variant.stock;
-              if (previousStatus === 'pending') {
+              if (['pending', 'confirmed'].includes(previousStatus)) {
                 // Was only held
                 variant.reservedStock = Math.max(0, (variant.reservedStock || 0) - item.quantity);
               } else {

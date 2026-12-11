@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import api from '../../services/api';
 
 const AuthPage = () => {
   const navigate = useNavigate();
@@ -10,6 +11,47 @@ const AuthPage = () => {
   const [isLoginTab, setIsLoginTab] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
+  const [isForgotMode, setIsForgotMode] = useState(false);
+  const [forgotStep, setForgotStep] = useState('email'); // 'email' | 'otp'
+  const [otp, setOtp] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+
+  const handleSendOtp = async (e) => {
+    e.preventDefault();
+    setError(null);
+    setNotice(null);
+    try {
+      setLoading(true);
+      const res = await api.post('/auth/forgot-password', { email });
+      setNotice(res.message);
+      setForgotStep('otp');
+    } catch (err) {
+      setError(err.message || 'Không thể gửi mã OTP.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    setError(null);
+    setNotice(null);
+    try {
+      setLoading(true);
+      const res = await api.post('/auth/reset-password', { email, otp, newPassword });
+      setNotice(res.message);
+      setIsForgotMode(false);
+      setForgotStep('email');
+      setOtp('');
+      setNewPassword('');
+      setIsLoginTab(true);
+    } catch (err) {
+      setError(err.message || 'Không thể đặt lại mật khẩu.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Form states
   const [email, setEmail] = useState('');
@@ -142,8 +184,95 @@ const AuthPage = () => {
           </div>
         )}
 
-        {/* Login Form */}
-        {isLoginTab ? (
+        {notice && (
+          <div className="p-3 bg-emerald-500/15 text-emerald-900 rounded text-body-sm flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px]">check_circle</span>
+            <span>{notice}</span>
+          </div>
+        )}
+
+        {/* Forgot Password Flow */}
+        {isForgotMode ? (
+          forgotStep === 'email' ? (
+            <form onSubmit={handleSendOtp} className="space-y-4">
+              <p className="text-body-sm text-on-surface-variant">
+                Nhập email tài khoản của bạn để nhận mã OTP 6 số khôi phục mật khẩu.
+              </p>
+              <div>
+                <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                  Địa Chỉ Email
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="name@example.com"
+                  className="w-full bg-surface-container px-3.5 py-2.5 rounded text-body-sm text-on-surface focus:outline-none border border-transparent focus:border-outline"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full btn-atelier-primary py-3.5 text-center text-xs font-bold"
+              >
+                {loading ? 'Đang Gửi OTP...' : 'GỬI MÃ OTP QUA EMAIL'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setIsForgotMode(false); setError(null); setNotice(null); }}
+                className="w-full text-center text-body-sm text-on-surface-variant hover:text-on-surface underline"
+              >
+                Quay lại Đăng nhập
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleResetPassword} className="space-y-4">
+              <div>
+                <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                  Mã OTP (6 chữ số)
+                </label>
+                <input
+                  type="text"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  required
+                  maxLength={6}
+                  placeholder="123456"
+                  className="w-full bg-surface-container px-3.5 py-2.5 rounded text-body-sm text-on-surface tracking-widest font-bold focus:outline-none border border-transparent focus:border-outline"
+                />
+              </div>
+              <div>
+                <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                  Mật Khẩu Mới
+                </label>
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  placeholder="Ít nhất 6 ký tự"
+                  className="w-full bg-surface-container px-3.5 py-2.5 rounded text-body-sm text-on-surface focus:outline-none border border-transparent focus:border-outline"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full btn-atelier-primary py-3.5 text-center text-xs font-bold"
+              >
+                {loading ? 'Đang Cập Nhật...' : 'XÁC NHẬN ĐỔI MẬT KHẨU'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setForgotStep('email'); setError(null); }}
+                className="w-full text-center text-body-sm text-on-surface-variant hover:text-on-surface underline"
+              >
+                Gửi lại mã OTP
+              </button>
+            </form>
+          )
+        ) : isLoginTab ? (
           <form onSubmit={handleLoginSubmit} className="space-y-4">
             <div>
               <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
@@ -171,6 +300,16 @@ const AuthPage = () => {
                 placeholder="••••••••"
                 className="w-full bg-surface-container px-3.5 py-2.5 rounded text-body-sm text-on-surface focus:outline-none border border-transparent focus:border-outline"
               />
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => { setIsForgotMode(true); setForgotStep('email'); setError(null); setNotice(null); }}
+                className="text-[12px] text-secondary hover:underline font-medium"
+              >
+                Quên mật khẩu?
+              </button>
             </div>
 
             <button

@@ -93,9 +93,68 @@ const OrderSuccessPage = () => {
             </p>
             <p className="text-on-surface-variant mt-1">
               Phương thức: <strong>{getPaymentMethodLabel(order?.paymentMethod)}</strong>
+              {order?.paymentStatus === 'paid' && (
+                <span className="ml-2 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-800 text-[11px] font-semibold">
+                  Đã thanh toán
+                </span>
+              )}
             </p>
+            {order?.carrier?.trackingNumber && (
+              <p className="text-on-surface-variant mt-1">
+                Vận chuyển: <strong>{order.carrier.name || 'GHN'}</strong> • Mã vận đơn:{' '}
+                <strong className="text-secondary">{order.carrier.trackingNumber}</strong>
+              </p>
+            )}
           </div>
         </div>
+
+        {/* 5-step Delivery Progress Stepper */}
+        {order?.orderStatus !== 'cancelled' && (
+          <div className="pb-6 border-b border-surface-container space-y-3">
+            <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">
+              TIẾN TRÌNH XỬ LÝ &amp; GIAO HÀNG
+            </h4>
+            <div className="grid grid-cols-5 gap-2 text-center">
+              {[
+                { key: 'pending', label: 'Chờ duyệt' },
+                { key: 'confirmed', label: 'Đã xác nhận' },
+                { key: 'packaging', label: 'Đang đóng gói' },
+                { key: 'shipping', label: 'Đang giao' },
+                { key: 'completed', label: 'Hoàn tất' }
+              ].map((step, idx) => {
+                const rank = { pending: 0, confirmed: 1, packaging: 2, shipping: 3, completed: 4 };
+                const currentIdx = rank[order?.orderStatus || 'pending'] ?? 0;
+                const isDone = idx <= currentIdx;
+                return (
+                  <div key={step.key} className="flex flex-col items-center gap-1.5">
+                    <div
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold transition-colors ${
+                        isDone ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'
+                      }`}
+                    >
+                      {idx + 1}
+                    </div>
+                    <span className={`text-[11px] leading-tight ${isDone ? 'font-semibold text-on-surface' : 'text-on-surface-variant'}`}>
+                      {step.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            {order?.statusHistory?.length > 0 && (
+              <div className="pt-2 space-y-1.5 text-[12px] text-on-surface-variant border-l-2 border-secondary/40 pl-3">
+                {[...order.statusHistory].reverse().slice(0, 4).map((h, i) => (
+                  <div key={i} className="flex flex-wrap justify-between gap-2">
+                    <span>
+                      <strong className="uppercase text-on-surface">{h.status}</strong>: {h.note}
+                    </span>
+                    <span>{formatDate(h.changedAt)}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Items list */}
         <div className="space-y-4">

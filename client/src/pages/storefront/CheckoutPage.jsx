@@ -101,6 +101,16 @@ const CheckoutPage = () => {
       if (res.success && res.order) {
         // Clear cart in state
         await clearCart();
+
+        // Nếu chọn VNPay -> tạo URL thanh toán VNPay Sandbox và chuyển hướng sang cổng thanh toán
+        if (paymentMethod === 'vnpay') {
+          const payRes = await api.post('/payments/vnpay/create', { orderId: res.order._id });
+          if (payRes.success && payRes.paymentUrl) {
+            window.location.href = payRes.paymentUrl;
+            return;
+          }
+        }
+
         // Navigate to Order Success confirmation page
         navigate(`/order-success/${res.order.orderNumber.replace('#', '')}`, {
           state: { order: res.order }

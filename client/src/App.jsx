@@ -11,6 +11,7 @@ import ProductDetailPage from './pages/storefront/ProductDetailPage';
 import CartPage from './pages/storefront/CartPage';
 import CheckoutPage from './pages/storefront/CheckoutPage';
 import OrderSuccessPage from './pages/storefront/OrderSuccessPage';
+import VnpayReturnPage from './pages/storefront/VnpayReturnPage';
 import AuthPage from './pages/storefront/AuthPage';
 import AccountPage from './pages/storefront/AccountPage';
 import { PolicyPage, ContactPage, NotFoundPage } from './pages/storefront/StaticPages';
@@ -56,6 +57,7 @@ const App = () => {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/order-success/:orderNumber" element={<OrderSuccessPage />} />
+        <Route path="/payment/vnpay-return" element={<VnpayReturnPage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="/policy" element={<PolicyPage />} />

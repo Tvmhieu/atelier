@@ -146,6 +146,7 @@ Mở một cửa sổ dòng lệnh thứ hai:
 cd client
 npm run dev
 ```
+
 > Ứng dụng web sẽ mở tại `http://localhost:5173`.
 
 ---
