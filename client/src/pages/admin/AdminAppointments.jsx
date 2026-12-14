@@ -29,6 +29,24 @@ const AdminAppointments = () => {
     other: 'Yêu cầu May đo khác',
   };
 
+  const getOverdueInfo = (appt) => {
+    if (!appt?.preferredDate || !['pending', 'confirmed'].includes(appt.status)) {
+      return { isOverdue: false, isToday: false, overdueDays: 0 };
+    }
+    const prefStr = typeof appt.preferredDate === 'string'
+      ? appt.preferredDate.slice(0, 10)
+      : new Date(appt.preferredDate).toISOString().slice(0, 10);
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (prefStr < todayStr) {
+      const diffDays = Math.max(1, Math.round((new Date(todayStr) - new Date(prefStr)) / 86400000));
+      return { isOverdue: true, isToday: false, overdueDays: diffDays };
+    }
+    return { isOverdue: false, isToday: prefStr === todayStr, overdueDays: 0 };
+  };
+
+  const overdueCount = appointments.filter((a) => getOverdueInfo(a).isOverdue).length;
+
   const fetchAppointments = async () => {
     try {
       setLoading(true);
@@ -148,6 +166,17 @@ const AdminAppointments = () => {
         ))}
       </div>
 
+      {/* Overdue Alert Banner */}
+      {overdueCount > 0 && (
+        <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 shadow-sm">
+          <span className="material-symbols-outlined text-[22px] text-rose-600">warning</span>
+          <div className="text-body-sm">
+            <strong className="font-semibold">Cảnh báo quá hẹn:</strong> Hiện có{' '}
+            <strong className="font-bold underline">{overdueCount} lịch hẹn</strong> đã qua ngày dự kiến nhưng vẫn chưa được tiếp đón / hoàn tất.
+          </div>
+        </div>
+      )}
+
       {/* List / Table */}
       <div className="bg-surface-container-lowest border border-surface-container rounded-lg overflow-hidden shadow-sm">
         {loading ? (
@@ -178,8 +207,18 @@ const AdminAppointments = () => {
               <tbody className="divide-y divide-surface-container">
                 {appointments.map((appt) => {
                   const statusInfo = statusMap[appt.status] || { label: appt.status, color: 'bg-gray-100 text-gray-800' };
+                  const { isOverdue, isToday, overdueDays } = getOverdueInfo(appt);
                   return (
-                    <tr key={appt._id} className="hover:bg-surface-container/50 transition-colors">
+                    <tr
+                      key={appt._id}
+                      className={`transition-colors ${
+                        isOverdue
+                          ? 'bg-rose-50/75 hover:bg-rose-100/75 border-l-4 border-l-rose-600'
+                          : isToday
+                          ? 'bg-amber-50/50 hover:bg-amber-100/50 border-l-4 border-l-amber-500'
+                          : 'hover:bg-surface-container/50'
+                      }`}
+                    >
                       <td className="py-4 px-4 font-mono font-bold text-on-surface">
                         {appt.appointmentCode}
                       </td>
@@ -208,8 +247,21 @@ const AdminAppointments = () => {
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <div className="font-medium text-on-surface">
-                          {typeof appt.preferredDate === 'string' ? appt.preferredDate.slice(0, 10) : new Date(appt.preferredDate).toLocaleDateString('vi-VN')}
+                        <div className={`font-medium flex items-center gap-1.5 flex-wrap ${isOverdue ? 'text-rose-700 font-bold' : 'text-on-surface'}`}>
+                          <span>
+                            {typeof appt.preferredDate === 'string' ? appt.preferredDate.slice(0, 10) : new Date(appt.preferredDate).toLocaleDateString('vi-VN')}
+                          </span>
+                          {isOverdue && (
+                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-label-caps uppercase font-bold tracking-wider">
+                              <span className="material-symbols-outlined text-[12px]">warning</span>
+                              Quá hạn {overdueDays} ngày
+                            </span>
+                          )}
+                          {isToday && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-label-caps uppercase font-bold tracking-wider">
+                              Hôm nay
+                            </span>
+                          )}
                         </div>
                         <div className="text-body-xs text-outline">{appt.preferredTime || 'Trong giờ làm việc'}</div>
                       </td>
