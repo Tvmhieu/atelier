@@ -12,6 +12,18 @@ const AdminReturns = () => {
   const [resolutionNote, setResolutionNote] = useState('');
   const [updating, setUpdating] = useState(false);
 
+  // Manual Admin/Staff Create Return Modal State
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [eligibleOrders, setEligibleOrders] = useState([]);
+  const [selectedOrderId, setSelectedOrderId] = useState('');
+  const [manualOrderNumber, setManualOrderNumber] = useState('');
+  const [createItems, setCreateItems] = useState([]);
+  const [createReason, setCreateReason] = useState('Khách yêu cầu đổi size');
+  const [createStatus, setCreateStatus] = useState('pending');
+  const [createRefundAmount, setCreateRefundAmount] = useState(0);
+  const [createNote, setCreateNote] = useState('');
+  const [creating, setCreating] = useState(false);
+
   const fetchReturns = async () => {
     try {
       setLoading(true);
@@ -32,6 +44,87 @@ const AdminReturns = () => {
   useEffect(() => {
     fetchReturns();
   }, []);
+
+  const openCreateModal = async () => {
+    setShowCreateModal(true);
+    setSelectedOrderId('');
+    setManualOrderNumber('');
+    setCreateItems([]);
+    setCreateReason('Khách yêu cầu đổi size');
+    setCreateStatus('pending');
+    setCreateRefundAmount(0);
+    setCreateNote('');
+
+    try {
+      const res = await api.get('/orders/admin/all?limit=50');
+      if (res.success && Array.isArray(res.orders)) {
+        setEligibleOrders(res.orders.filter((o) => o.orderStatus !== 'cancelled'));
+      }
+    } catch (err) {
+      console.warn('Orders fetch error for return modal:', err.message);
+    }
+  };
+
+  const handleSelectOrderForReturn = (orderId) => {
+    setSelectedOrderId(orderId);
+    const found = eligibleOrders.find((o) => o._id === orderId);
+    if (found) {
+      setManualOrderNumber(found.orderNumber);
+      setCreateItems(
+        (found.items || []).map((it) => ({
+          sku: it.sku,
+          productName: it.name,
+          colorName: it.colorName,
+          size: it.size,
+          maxQty: it.quantity,
+          quantity: it.quantity,
+          selected: true
+        }))
+      );
+    } else {
+      setCreateItems([]);
+    }
+  };
+
+  const handleCreateReturnSubmit = async (e) => {
+    e.preventDefault();
+    const chosenItems = createItems.filter((i) => i.selected && i.quantity > 0);
+    if (!selectedOrderId && !manualOrderNumber.trim()) {
+      alert('Vui lòng chọn đơn hàng.');
+      return;
+    }
+    if (chosenItems.length === 0) {
+      alert('Vui lòng chọn ít nhất 1 sản phẩm đổi trả.');
+      return;
+    }
+
+    try {
+      setCreating(true);
+      const res = await api.post('/returns/admin', {
+        orderId: selectedOrderId || undefined,
+        orderNumber: manualOrderNumber.trim() || undefined,
+        items: chosenItems.map((i) => ({
+          sku: i.sku,
+          productName: i.productName,
+          quantity: Number(i.quantity),
+          reason: createReason.trim() || 'Yêu cầu đổi trả'
+        })),
+        status: createStatus,
+        refundAmount: Number(createRefundAmount) || 0,
+        resolutionNote: createNote.trim()
+      });
+
+      if (res.success && res.returnDoc) {
+        setShowCreateModal(false);
+        await fetchReturns();
+        alert(res.message || 'Thêm yêu cầu đổi trả thành công.');
+      }
+    } catch (err) {
+      alert(err.message || 'Không thể tạo yêu cầu đổi trả.');
+    } finally {
+      setCreating(false);
+    }
+  };
 
   const openResolutionModal = (ret) => {
     setSelectedReturn(ret);
@@ -87,6 +180,14 @@ const AdminReturns = () => {
             Quản Lý Yêu Cầu Đổi Trả &amp; Hoàn Tiền
           </h1>
         </div>
+        <button
+          type="button"
+          onClick={openCreateModal}
+          className="btn-atelier-primary text-xs self-start sm:self-auto"
+        >
+          <span className="material-symbols-outlined text-[18px]">add</span>
+          <span>Thêm Yêu Cầu Đổi Trả</span>
+        </button>
       </div>
 
       <div className="bg-surface-container-lowest border border-surface-container rounded shadow-sm overflow-x-auto">
@@ -166,6 +267,156 @@ const AdminReturns = () => {
           </tbody>
         </table>
       </div>
+
+      {/* Create Manual Return Modal (Admin/Staff) */}
+      {showCreateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
+          <div className="bg-surface-container-lowest max-w-xl w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container-high space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-surface-container">
+              <div>
+                <span className="font-label-caps text-[11px] text-secondary uppercase tracking-wider block">
+                  TẠO THỦ CÔNG BỞI ADMIN / NHÂN VIÊN
+                </span>
+                <h3 className="font-headline-sm text-headline-sm font-bold text-on-surface">
+                  Thêm Yêu Cầu Đổi Trả
+                </h3>
+              </div>
+              <button type="button" onClick={() => setShowCreateModal(false)} className="text-outline hover:text-on-surface">
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateReturnSubmit} className="space-y-4">
+              <div>
+                <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                  Chọn Đơn Hàng Gốc *
+                </label>
+                <select
+                  value={selectedOrderId}
+                  onChange={(e) => handleSelectOrderForReturn(e.target.value)}
+                  className="w-full bg-surface-container px-3 py-2.5 rounded text-body-sm font-semibold"
+                >
+                  <option value="">-- Chọn đơn hàng --</option>
+                  {eligibleOrders.map((ord) => (
+                    <option key={ord._id} value={ord._id}>
+                      {ord.orderNumber} — {ord.customerInfo?.fullName || 'Khách'} ({formatCurrency(ord.totalAmount)}) [{ord.orderStatus}]
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {createItems.length > 0 && (
+                <div className="space-y-2">
+                  <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant">
+                    Chọn Sản Phẩm Đổi Trả
+                  </label>
+                  <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                    {createItems.map((item, idx) => (
+                      <div key={item.sku} className="flex items-center justify-between gap-3 p-2.5 bg-surface-container-low rounded border border-surface-container text-body-sm">
+                        <label className="flex items-center gap-2 cursor-pointer flex-1">
+                          <input
+                            type="checkbox"
+                            checked={item.selected}
+                            onChange={(e) => {
+                              const next = [...createItems];
+                              next[idx].selected = e.target.checked;
+                              setCreateItems(next);
+                            }}
+                            className="accent-primary"
+                          />
+                          <div>
+                            <p className="font-semibold text-on-surface line-clamp-1">{item.productName}</p>
+                            <p className="text-[11px] text-on-surface-variant">{item.sku} • {item.colorName} • Size {item.size}</p>
+                          </div>
+                        </label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={item.maxQty}
+                          disabled={!item.selected}
+                          value={item.quantity}
+                          onChange={(e) => {
+                            const val = Math.max(1, Math.min(item.maxQty, Number(e.target.value) || 1));
+                            const next = [...createItems];
+                            next[idx].quantity = val;
+                            setCreateItems(next);
+                          }}
+                          className="w-14 px-2 py-1 text-center bg-surface-container rounded text-xs font-label-numeric"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                  Lý Do Đổi Trả *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={createReason}
+                  onChange={(e) => setCreateReason(e.target.value)}
+                  placeholder="Khách yêu cầu đổi size M sang L / Lỗi đường may..."
+                  className="w-full bg-surface-container px-3 py-2 rounded text-body-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                    Trạng Thái Ban Đầu
+                  </label>
+                  <select
+                    value={createStatus}
+                    onChange={(e) => setCreateStatus(e.target.value)}
+                    className="w-full bg-surface-container px-3 py-2 rounded text-body-sm font-semibold"
+                  >
+                    <option value="pending">Chờ kiểm tra hàng</option>
+                    <option value="approved">Đã duyệt đổi size / mẫu</option>
+                    <option value="completed">Hoàn tất</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                    Số Tiền Hoàn (nếu có)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={createRefundAmount}
+                    onChange={(e) => setCreateRefundAmount(e.target.value)}
+                    className="w-full bg-surface-container px-3 py-2 rounded text-body-sm font-label-numeric"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
+                  Ghi Chú Xử Lý
+                </label>
+                <textarea
+                  rows={2}
+                  value={createNote}
+                  onChange={(e) => setCreateNote(e.target.value)}
+                  placeholder="Ghi chú tiếp nhận qua hotline / tại quầy..."
+                  className="w-full bg-surface-container px-3 py-2 rounded text-body-sm"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-surface-container">
+                <button type="button" onClick={() => setShowCreateModal(false)} className="btn-atelier-outline text-xs">
+                  Hủy Bỏ
+                </button>
+                <button type="submit" disabled={creating} className="btn-atelier-primary text-xs">
+                  {creating ? 'Đang Tạo...' : 'Lưu Yêu Cầu Đổi Trả'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal */}
       {selectedReturn && (

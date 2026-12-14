@@ -4,7 +4,8 @@ const {
   createReturn,
   getMyReturns,
   getAllReturnsAdmin,
-  updateReturnStatus
+  updateReturnStatus,
+  createReturnAdmin
 } = require('../controllers/returnController');
 const { protect, authorize } = require('../middleware/auth');
 
@@ -13,6 +14,7 @@ router.get('/my-returns', protect, getMyReturns);
 
 // Admin routes
 router.get('/admin/all', protect, authorize('admin', 'staff'), getAllReturnsAdmin);
+router.post('/admin', protect, authorize('admin', 'staff'), createReturnAdmin);
 router.put('/:id', protect, authorize('admin', 'staff'), updateReturnStatus);
 
 module.exports = router;

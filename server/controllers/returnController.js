@@ -130,9 +130,71 @@ const updateReturnStatus = async (req, res, next) => {
   }
 };
 
+// @desc    [Admin/Staff] Tạo yêu cầu đổi trả thủ công (không qua khách hàng)
+// @route   POST /api/returns/admin
+// @access  Private/Staff
+const createReturnAdmin = async (req, res, next) => {
+  try {
+    const { orderId, orderNumber, items, status = 'pending', refundAmount = 0, resolutionNote = '' } = req.body;
+
+    if ((!orderId && !orderNumber) || !items || !items.length) {
+      return res.status(400).json({
+        success: false,
+        message: 'Vui lòng chọn hoặc nhập mã đơn hàng và ít nhất 1 sản phẩm đổi trả.'
+      });
+    }
+
+    const order = orderId
+      ? await Order.findById(orderId)
+      : await Order.findOne({ orderNumber: String(orderNumber).trim().toUpperCase() });
+
+    if (!order) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng tương ứng.' });
+    }
+
+    if (order.orderStatus === 'cancelled') {
+      return res.status(400).json({
+        success: false,
+        message: 'Không thể tạo yêu cầu đổi trả cho đơn hàng đã hủy.'
+      });
+    }
+
+    let returnNumber = '';
+    let isUnique = false;
+    while (!isUnique) {
+      returnNumber = `RET-${Math.floor(1000 + Math.random() * 9000)}`;
+      const exists = await Return.findOne({ returnNumber }).select('_id').lean();
+      if (!exists) isUnique = true;
+    }
+
+    const created = await Return.create({
+      returnNumber,
+      order: order._id,
+      user: order.user || req.user._id,
+      items,
+      status,
+      refundAmount: Number(refundAmount) || 0,
+      resolutionNote: resolutionNote || `Tạo thủ công bởi ${req.user?.name || 'Admin/Staff'}`
+    });
+
+    const returnDoc = await Return.findById(created._id)
+      .populate('order', 'orderNumber customerInfo totalAmount paymentMethod')
+      .populate('user', 'name email phone');
+
+    res.status(201).json({
+      success: true,
+      message: `Đã tạo yêu cầu đổi trả ${returnNumber} thành công.`,
+      returnDoc
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createReturn,
   getMyReturns,
   getAllReturnsAdmin,
-  updateReturnStatus
+  updateReturnStatus,
+  createReturnAdmin
 };
