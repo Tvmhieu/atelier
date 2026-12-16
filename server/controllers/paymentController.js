@@ -69,9 +69,10 @@ const createVnpayPaymentUrl = async (req, res, next) => {
     const returnUrl = process.env.VNP_RETURN_URL || 'http://localhost:5173/payment/vnpay-return';
 
     if (!tmnCode || !secretKey) {
+      console.error('⚠️ [VNPay] Thiếu cấu hình VNP_TMN_CODE hoặc VNP_HASH_SECRET.');
       return res.status(500).json({
         success: false,
-        message: 'Máy chủ chưa cấu hình VNP_TMN_CODE hoặc VNP_HASH_SECRET.'
+        message: 'Cổng thanh toán VNPay tạm thời chưa sẵn sàng.'
       });
     }
 
@@ -140,7 +141,8 @@ const verifyVnpayReturn = async (req, res, next) => {
   try {
     const secretKey = process.env.VNP_HASH_SECRET;
     if (!secretKey) {
-      return res.status(500).json({ success: false, message: 'Thiếu VNP_HASH_SECRET.' });
+      console.error('⚠️ [VNPay] Thiếu cấu hình VNP_HASH_SECRET khi xác thực callback.');
+      return res.status(500).json({ success: false, message: 'Không thể xác thực giao dịch VNPay vào lúc này.' });
     }
 
     const vnpParams = { ...req.query };

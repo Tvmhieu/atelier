@@ -9,17 +9,25 @@ const errorHandler = (err, req, res, next) => {
 
   // Lỗi ObjectId không hợp lệ của Mongoose
   if (err.name === 'CastError') {
-    const message = `Không tìm thấy tài nguyên với ID: ${err.value}`;
     return res.status(404).json({
       success: false,
-      message
+      message: 'Không tìm thấy tài nguyên hoặc định dạng mã định danh không hợp lệ.'
     });
   }
 
   // Lỗi trùng khóa duy nhất của Mongoose (E11000)
   if (err.code === 11000) {
-    const field = Object.keys(err.keyValue || {})[0] || 'trường';
-    const message = `Giá trị của ${field} đã tồn tại trong hệ thống. Vui lòng chọn giá trị khác.`;
+    const fieldMap = {
+      email: 'Email',
+      slug: 'Đường dẫn',
+      orderNumber: 'Mã đơn hàng',
+      poNumber: 'Mã phiếu nhập',
+      code: 'Mã khuyến mãi',
+      sku: 'Mã SKU'
+    };
+    const rawField = Object.keys(err.keyValue || {})[0];
+    const fieldLabel = fieldMap[rawField] || 'Thông tin';
+    const message = `${fieldLabel} đã tồn tại trong hệ thống. Vui lòng chọn giá trị khác.`;
     return res.status(400).json({
       success: false,
       message
@@ -51,11 +59,16 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Lỗi máy chủ mặc định
-  res.status(error.statusCode || 500).json({
+  // Lỗi máy chủ mặc định (ẩn chi tiết kỹ thuật của lỗi 500 với khách hàng)
+  const statusCode = error.statusCode || 500;
+  const safeMessage =
+    statusCode < 500 && error.message
+      ? error.message
+      : 'Lỗi hệ thống máy chủ nội bộ. Vui lòng thử lại sau.';
+
+  res.status(statusCode).json({
     success: false,
-    message: error.message || 'Lỗi hệ thống máy chủ nội bộ.',
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
+    message: safeMessage
   });
 };
 

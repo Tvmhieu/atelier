@@ -12,9 +12,10 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
       const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV !== 'production' ? 'atelier_luxury_fashion_jwt_secret_dev_key_2026' : null);
       if (!jwtSecret) {
+        console.error('⚠️ [Auth] Thiếu biến môi trường JWT_SECRET.');
         return res.status(500).json({
           success: false,
-          message: 'Lỗi cấu hình bảo mật máy chủ (JWT_SECRET chưa được thiết lập).'
+          message: 'Hệ thống xác thực tạm thời không khả dụng.'
         });
       }
       const decoded = jwt.verify(token, jwtSecret);
@@ -39,8 +40,7 @@ const protect = async (req, res, next) => {
     } catch (error) {
       return res.status(401).json({
         success: false,
-        message: 'Phiên đăng nhập đã hết hạn hoặc token không hợp lệ.',
-        error: error.message
+        message: 'Phiên đăng nhập đã hết hạn hoặc token không hợp lệ.'
       });
     }
   }
