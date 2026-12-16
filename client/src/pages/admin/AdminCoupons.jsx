@@ -68,7 +68,7 @@ const AdminCoupons = () => {
       console.warn('Coupon create API error, adding in demo state:', err.message);
     }
 
-    // Demo fallback create
+    // Tạo dữ liệu dự phòng chế độ demo
     setCoupons([
       {
         _id: `cp_${Date.now()}`,
@@ -82,7 +82,7 @@ const AdminCoupons = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Quý khách có chắc chắn muốn xóa mã voucher này?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn xóa mã voucher này?')) return;
     try {
       const res = await api.delete(`/coupons/${id}`);
       if (res.success) {
@@ -173,7 +173,7 @@ const AdminCoupons = () => {
         </table>
       </div>
 
-      {/* Modal */}
+      {/* Hộp thoại */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-md w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container space-y-4">

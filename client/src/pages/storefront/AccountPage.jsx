@@ -8,12 +8,12 @@ const AccountPage = () => {
   const navigate = useNavigate();
   const { user, logout, refreshUser, isAdmin } = useAuth();
 
-  const [activeTab, setActiveTab] = useState('orders'); // 'orders' | 'addresses' | 'profile' | 'password'
+  const [activeTab, setActiveTab] = useState('orders'); // 'orders' (đơn hàng) | 'addresses' (địa chỉ) | 'profile' (hồ sơ) | 'password' (mật khẩu)
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
 
-  // Address form state
+  // Trạng thái biểu mẫu địa chỉ
   const [showAddAddress, setShowAddAddress] = useState(false);
   const [newAddress, setNewAddress] = useState({
     fullName: '',
@@ -25,7 +25,7 @@ const AccountPage = () => {
     isDefault: false
   });
 
-  // Profile form state
+  // Trạng thái biểu mẫu hồ sơ
   const [profileName, setProfileName] = useState(user?.name || '');
   const [profilePhone, setProfilePhone] = useState(user?.phone || '');
   const [currentPassword, setCurrentPassword] = useState('');
@@ -39,7 +39,7 @@ const AccountPage = () => {
     }
   }, [user, navigate]);
 
-  // Load orders
+  // Tải danh sách đơn hàng
   useEffect(() => {
     const fetchOrders = async () => {
       try {
@@ -145,7 +145,7 @@ const AccountPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      {/* Toast Notification */}
+      {/* Thông báo nổi */}
       {feedbackMessage && (
         <div
           className={`fixed top-24 right-6 z-50 px-5 py-3 rounded shadow-xl font-label-caps text-body-sm uppercase flex items-center gap-2 animate-slide-down ${
@@ -161,7 +161,7 @@ const AccountPage = () => {
         </div>
       )}
 
-      {/* Header Profile Summary */}
+      {/* Tóm tắt hồ sơ phần đầu trang */}
       <div className="bg-surface-container-lowest border border-surface-container rounded p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-2xl font-label-numeric shadow">
@@ -193,7 +193,7 @@ const AccountPage = () => {
         </div>
       </div>
 
-      {/* Account Navigation Tabs */}
+      {/* Thanh điều hướng các mục tài khoản */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside className="lg:col-span-3 bg-surface-container-lowest border border-surface-container rounded p-3 space-y-1">
           <button
@@ -245,9 +245,9 @@ const AccountPage = () => {
           </button>
         </aside>
 
-        {/* Tab Content (9 cols) */}
+        {/* Nội dung mục đang chọn (9 cột) */}
         <main className="lg:col-span-9 space-y-6">
-          {/* TAB 1: ORDERS */}
+          {/* MỤC 1: ĐƠN HÀNG */}
           {activeTab === 'orders' && (
             <div className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-6">
               <h2 className="font-headline-sm text-headline-sm uppercase font-semibold text-on-surface pb-3 border-b border-surface-container">
@@ -286,7 +286,7 @@ const AccountPage = () => {
                           </span>
                         </div>
 
-                        {/* Items preview */}
+                        {/* Xem trước danh sách sản phẩm */}
                         <div className="space-y-2">
                           {ord.items.map((item, i) => (
                             <div key={i} className="flex items-center justify-between text-body-sm">
@@ -345,7 +345,7 @@ const AccountPage = () => {
             </div>
           )}
 
-          {/* TAB 2: ADDRESSES */}
+          {/* MỤC 2: SỔ ĐỊA CHỈ */}
           {activeTab === 'addresses' && (
             <div className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-surface-container">
@@ -362,7 +362,7 @@ const AccountPage = () => {
                 </button>
               </div>
 
-              {/* Add Address Form */}
+              {/* Biểu mẫu thêm địa chỉ mới */}
               {showAddAddress && (
                 <form onSubmit={handleAddAddress} className="p-5 bg-surface-container-low rounded border border-surface-container space-y-4">
                   <h3 className="font-semibold text-body-md text-on-surface">Thêm Địa Chỉ Mới</h3>
@@ -429,7 +429,7 @@ const AccountPage = () => {
                 </form>
               )}
 
-              {/* Address List */}
+              {/* Danh sách địa chỉ */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {user?.addresses?.map((addr) => (
                   <div key={addr._id} className="p-4 bg-surface-container-low rounded border border-surface-container space-y-2 relative">
@@ -457,7 +457,7 @@ const AccountPage = () => {
             </div>
           )}
 
-          {/* TAB 3: PROFILE */}
+          {/* MỤC 3: THÔNG TIN CÁ NHÂN */}
           {activeTab === 'profile' && (
             <form onSubmit={handleUpdateProfile} className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-4">
               <h2 className="font-headline-sm text-headline-sm uppercase font-semibold text-on-surface pb-3 border-b border-surface-container">
@@ -488,7 +488,7 @@ const AccountPage = () => {
             </form>
           )}
 
-          {/* TAB 4: PASSWORD */}
+          {/* MỤC 4: ĐỔI MẬT KHẨU */}
           {activeTab === 'password' && (
             <form onSubmit={handleChangePassword} className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-4 max-w-md">
               <h2 className="font-headline-sm text-headline-sm uppercase font-semibold text-on-surface pb-3 border-b border-surface-container">
@@ -523,7 +523,7 @@ const AccountPage = () => {
         </main>
       </div>
 
-      {/* Order Detail Modal */}
+      {/* Cửa sổ chi tiết đơn hàng */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-2xl w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container-high space-y-6 max-h-[90vh] overflow-y-auto">
@@ -537,7 +537,7 @@ const AccountPage = () => {
               </button>
             </div>
 
-            {/* Timeline History */}
+            {/* Lịch sử tiến trình đơn hàng */}
             <div className="space-y-3">
               <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">LỊCH SỬ XỬ LÝ</h4>
               <div className="space-y-2 border-l-2 border-secondary pl-4">
@@ -553,7 +553,7 @@ const AccountPage = () => {
               </div>
             </div>
 
-            {/* Order Items */}
+            {/* Danh sách sản phẩm trong đơn */}
             <div className="space-y-3">
               <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">SẢN PHẨM</h4>
               <div className="divide-y divide-surface-container">

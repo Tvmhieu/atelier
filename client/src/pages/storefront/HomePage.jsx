@@ -52,11 +52,11 @@ const HomePage = () => {
 
   return (
     <div className="space-y-16 lg:space-y-24 pb-20">
-      {/* 1. High-End Editorial Split Hero Section (Stitch & Vogue Cover inspired) */}
+      {/* 1. Khu vực Hero chia đôi phong cách tạp chí cao cấp (lấy cảm hứng từ Stitch & Vogue) */}
       <section className="relative w-full bg-[#0d0c0c] text-[#fbf8fc] overflow-hidden border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left 6 Columns: Editorial Typography & Atelier Manifesto */}
+            {/* 6 cột trái: Chữ biên tập & Tuyên ngôn Atelier */}
             <div className="lg:col-span-6 space-y-6 sm:space-y-8 z-10">
               <div className="inline-flex items-center gap-3">
                 <span className="h-px w-8 bg-secondary-fixed-dim"></span>
@@ -75,7 +75,7 @@ const HomePage = () => {
                 </p>
               </div>
 
-              {/* Editorial Material Specs Minimal Table */}
+              {/* Bảng thông số chất liệu tối giản */}
               <div className="grid grid-cols-3 gap-4 py-4 border-y border-white/10 text-white/80">
                 <div>
                   <span className="block text-[10px] font-label-caps uppercase text-white/40 tracking-wider">CHẤT LIỆU</span>
@@ -91,7 +91,7 @@ const HomePage = () => {
                 </div>
               </div>
 
-              {/* Call to Actions */}
+              {/* Các nút kêu gọi hành động */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
                   to={heroBanner.ctaLink || '/catalog'}
@@ -108,7 +108,7 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* Right 6 Columns: Architectural Portrait Image Frame */}
+            {/* 6 cột phải: Khung ảnh chân dung kiến trúc */}
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
               <div className="relative w-full max-w-lg aspect-[3/4] overflow-hidden bg-neutral-900 border border-white/10 shadow-2xl group">
                 <img
@@ -118,7 +118,7 @@ const HomePage = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                 
-                {/* Minimalist Lookbook Floating Pill */}
+                {/* Thẻ Lookbook nổi tối giản */}
                 <div className="absolute bottom-6 left-6 right-6 p-4 bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-between">
                   <div>
                     <span className="block text-[9px] font-label-caps uppercase text-white/50 tracking-widest">LOOKBOOK ARCHIVE</span>
@@ -137,7 +137,7 @@ const HomePage = () => {
           </div>
         </div>
 
-        {/* Material Story Marquee Bar under Hero */}
+        {/* Thanh thông điệp chất liệu dưới phần Hero */}
         <div className="border-t border-white/10 py-3 bg-black text-white/60 text-[10px] sm:text-[11px] font-label-caps tracking-[0.2em] uppercase overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
             <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>100% LỤA TƠ TẰM TỰ NHIÊN</span>
@@ -148,7 +148,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* 2. Asymmetric Bento Grid Categories (Busts the generic 4-equal cards trap) */}
+      {/* 2. Lưới danh mục Bento bất đối xứng */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-surface-container-high">
           <div>
@@ -168,9 +168,9 @@ const HomePage = () => {
           </Link>
         </div>
 
-        {/* Curated Bento Layout */}
+        {/* Bố cục Bento tinh chọn */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          {/* Card 1: Dominant Hero Category (Span 7 cols) */}
+          {/* Thẻ 1: Danh mục chủ đạo (chiếm 7 cột) */}
           <Link
             to="/catalog?category=ao-khoac-blazer"
             className="group relative md:col-span-7 h-[360px] sm:h-[440px] overflow-hidden bg-neutral-900 border border-surface-container block"
@@ -197,7 +197,7 @@ const HomePage = () => {
             </div>
           </Link>
 
-          {/* Right Column Bento (Span 5 cols with 2 stacked cards) */}
+          {/* Cột Bento bên phải (chiếm 5 cột với 2 thẻ xếp chồng) */}
           <div className="md:col-span-5 grid grid-cols-1 gap-5">
             {/* Card 2: Đầm Dạ Hội & Váy Lụa */}
             <Link
@@ -275,11 +275,11 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Asymmetric Editorial Lookbook Section (Strictly matching DESIGN.md) */}
+      {/* Khu vực Lookbook bất đối xứng (tuân thủ DESIGN.md) */}
       <section className="bg-surface-container-low py-20 border-y border-surface-container-high">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* 7-column staggered editorial image */}
+            {/* Cụm ảnh biên tập so le 7 cột */}
             <div className="lg:col-span-7 relative">
               <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden bg-surface shadow-xl rounded-2xl">
                 <img
@@ -297,7 +297,7 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* 5-column quiet editorial narrative */}
+            {/* Phần dẫn chuyện tối giản 5 cột */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
                 <span className="font-label-caps text-label-caps uppercase text-secondary tracking-[0.2em] block">
@@ -333,7 +333,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Best Sellers Section */}
+      {/* Khu vực sản phẩm bán chạy nhất */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-surface-container-high">
           <div>
@@ -360,7 +360,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* VIP Concierge Banner */}
+      {/* Banner dịch vụ đặc quyền VIP */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-primary text-on-primary p-8 sm:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-8 rounded-sm">
           <div className="space-y-3 max-w-xl">

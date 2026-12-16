@@ -12,7 +12,7 @@ const AdminReturns = () => {
   const [resolutionNote, setResolutionNote] = useState('');
   const [updating, setUpdating] = useState(false);
 
-  // Manual Admin/Staff Create Return Modal State
+  // Trạng thái hộp thoại tạo yêu cầu đổi trả thủ công bởi Admin/Nhân viên
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [eligibleOrders, setEligibleOrders] = useState([]);
   const [selectedOrderId, setSelectedOrderId] = useState('');
@@ -157,7 +157,7 @@ const AdminReturns = () => {
       setUpdating(false);
     }
 
-    // Demo fallback save
+    // Lưu dữ liệu dự phòng chế độ demo
     setReturns(
       returns.map((r) =>
         r._id === selectedReturn._id
@@ -268,7 +268,7 @@ const AdminReturns = () => {
         </table>
       </div>
 
-      {/* Create Manual Return Modal (Admin/Staff) */}
+      {/* Hộp thoại tạo yêu cầu đổi trả thủ công (Admin/Nhân viên) */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-xl w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container-high space-y-5 max-h-[90vh] overflow-y-auto">
@@ -418,7 +418,7 @@ const AdminReturns = () => {
         </div>
       )}
 
-      {/* Modal */}
+      {/* Hộp thoại xử lý đổi trả */}
       {selectedReturn && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-md w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container space-y-4">

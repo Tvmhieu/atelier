@@ -4,7 +4,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import CartDrawer from './components/common/CartDrawer';
 
-// Storefront Pages
+// Các trang cửa hàng
 import HomePage from './pages/storefront/HomePage';
 import CatalogPage from './pages/storefront/CatalogPage';
 import ProductDetailPage from './pages/storefront/ProductDetailPage';
@@ -49,7 +49,7 @@ const App = () => {
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-surface text-body-sm text-on-surface-variant">Đang tải...</div>}>
       <Routes>
-      {/* Storefront Layout Routes */}
+      {/* Định tuyến giao diện cửa hàng */}
       <Route element={<StorefrontLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/catalog" element={<CatalogPage />} />
@@ -65,7 +65,7 @@ const App = () => {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
-      {/* Admin Back-Office Routes */}
+      {/* Định tuyến trang quản trị */}
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminDashboard />} />
         <Route path="products" element={<AdminProducts />} />

@@ -2,13 +2,13 @@ const Category = require('../models/Category');
 const Product = require('../models/Product');
 
 // @desc    Lấy danh sách tất cả danh mục
-// @route   GET /api/categories
-// @access  Public
+// @route   GET /api/categories — Lấy danh sách danh mục
+// @access  Công khai
 const getCategories = async (req, res, next) => {
   try {
     const categories = await Category.find({ isActive: true }).sort({ order: 1, name: 1 });
 
-    // Count products per category
+    // Đếm số lượng sản phẩm theo từng danh mục
     const categoriesWithCount = await Promise.all(
       categories.map(async (cat) => {
         const productCount = await Product.countDocuments({ category: cat._id, isActive: true });
@@ -30,8 +30,8 @@ const getCategories = async (req, res, next) => {
 };
 
 // @desc    Lấy chi tiết danh mục theo slug
-// @route   GET /api/categories/:slug
-// @access  Public
+// @route   GET /api/categories/:slug — Lấy chi tiết danh mục theo slug
+// @access  Công khai
 const getCategoryBySlug = async (req, res, next) => {
   try {
     const category = await Category.findOne({ slug: req.params.slug });
@@ -54,8 +54,8 @@ const getCategoryBySlug = async (req, res, next) => {
 };
 
 // @desc    [Admin] Tạo danh mục mới
-// @route   POST /api/categories
-// @access  Private/Staff
+// @route   POST /api/categories — Tạo danh mục mới
+// @access  Nội bộ / Nhân viên
 const createCategory = async (req, res, next) => {
   try {
     const { name, slug, description, image, bannerImage, order, isActive } = req.body;
@@ -92,8 +92,8 @@ const createCategory = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật danh mục
-// @route   PUT /api/categories/:id
-// @access  Private/Staff
+// @route   PUT /api/categories/:id — Cập nhật danh mục
+// @access  Nội bộ / Nhân viên
 const updateCategory = async (req, res, next) => {
   try {
     let category = await Category.findById(req.params.id);
@@ -117,8 +117,8 @@ const updateCategory = async (req, res, next) => {
 };
 
 // @desc    [Admin] Xóa danh mục
-// @route   DELETE /api/categories/:id
-// @access  Private/Admin
+// @route   DELETE /api/categories/:id — Xóa danh mục
+// @access  Nội bộ / Quản trị
 const deleteCategory = async (req, res, next) => {
   try {
     const category = await Category.findById(req.params.id);
@@ -126,7 +126,7 @@ const deleteCategory = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Không tìm thấy danh mục.' });
     }
 
-    // Check if any product is assigned to this category
+    // Kiểm tra xem có sản phẩm nào đang thuộc danh mục này không
     const productsCount = await Product.countDocuments({ category: category._id });
     if (productsCount > 0) {
       return res.status(400).json({

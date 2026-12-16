@@ -11,8 +11,8 @@ const generateToken = (id) => {
 };
 
 // @desc    Đăng ký tài khoản khách hàng mới
-// @route   POST /api/auth/register
-// @access  Public
+// @route   POST /api/auth/register — Đăng ký tài khoản mới
+// @access  Công khai
 const register = async (req, res, next) => {
   try {
     const { name, email, password, phone } = req.body;
@@ -61,8 +61,8 @@ const register = async (req, res, next) => {
 };
 
 // @desc    Đăng nhập
-// @route   POST /api/auth/login
-// @access  Public
+// @route   POST /api/auth/login — Đăng nhập tài khoản
+// @access  Công khai
 const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -121,8 +121,8 @@ const login = async (req, res, next) => {
 };
 
 // @desc    Lấy thông tin tài khoản hiện tại
-// @route   GET /api/auth/me
-// @access  Private
+// @route   GET /api/auth/me — Lấy thông tin tài khoản hiện tại
+// @access  Riêng tư (Đã đăng nhập)
 const getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id)
@@ -139,8 +139,8 @@ const getMe = async (req, res, next) => {
 };
 
 // @desc    Cập nhật thông tin cá nhân
-// @route   PUT /api/auth/profile
-// @access  Private
+// @route   PUT /api/auth/profile — Cập nhật hồ sơ cá nhân
+// @access  Riêng tư (Đã đăng nhập)
 const updateProfile = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id);
@@ -173,8 +173,8 @@ const updateProfile = async (req, res, next) => {
 };
 
 // @desc    Đổi mật khẩu
-// @route   PUT /api/auth/change-password
-// @access  Private
+// @route   PUT /api/auth/change-password — Đổi mật khẩu
+// @access  Riêng tư (Đã đăng nhập)
 const changePassword = async (req, res, next) => {
   try {
     const { currentPassword, newPassword } = req.body;
@@ -214,8 +214,8 @@ const changePassword = async (req, res, next) => {
 };
 
 // @desc    Thêm địa chỉ giao hàng mới
-// @route   POST /api/auth/addresses
-// @access  Private
+// @route   POST /api/auth/addresses — Thêm địa chỉ giao hàng
+// @access  Riêng tư (Đã đăng nhập)
 const addAddress = async (req, res, next) => {
   try {
     const { fullName, phone, street, ward, district, city, isDefault } = req.body;
@@ -249,8 +249,8 @@ const addAddress = async (req, res, next) => {
 };
 
 // @desc    Xóa địa chỉ giao hàng
-// @route   DELETE /api/auth/addresses/:addressId
-// @access  Private
+// @route   DELETE /api/auth/addresses/:addressId — Xóa địa chỉ giao hàng
+// @access  Riêng tư (Đã đăng nhập)
 const deleteAddress = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id);
@@ -268,8 +268,8 @@ const deleteAddress = async (req, res, next) => {
 };
 
 // @desc    Yêu thích / bỏ yêu thích sản phẩm
-// @route   POST /api/auth/wishlist/:productId
-// @access  Private
+// @route   POST /api/auth/wishlist/:productId — Thêm/bỏ sản phẩm yêu thích
+// @access  Riêng tư (Đã đăng nhập)
 const toggleWishlist = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id);
@@ -300,8 +300,8 @@ const toggleWishlist = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy danh sách người dùng (khách hàng, nhân viên, admin)
-// @route   GET /api/auth/users
-// @access  Private/Admin
+// @route   GET /api/auth/users — Lấy danh sách người dùng (quản trị)
+// @access  Nội bộ / Quản trị
 const getAllUsers = async (req, res, next) => {
   try {
     const { role, search, page = 1, limit = 20 } = req.query;
@@ -337,8 +337,8 @@ const getAllUsers = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật vai trò hoặc trạng thái người dùng
-// @route   PUT /api/auth/users/:id/role
-// @access  Private/Admin
+// @route   PUT /api/auth/users/:id/role — Cập nhật vai trò người dùng
+// @access  Nội bộ / Quản trị
 const updateUserRole = async (req, res, next) => {
   try {
     const { role, isActive } = req.body;
@@ -374,8 +374,8 @@ const updateUserRole = async (req, res, next) => {
 };
 
 // @desc    Gửi mã OTP 6 số qua Email để khôi phục mật khẩu
-// @route   POST /api/auth/forgot-password
-// @access  Public
+// @route   POST /api/auth/forgot-password — Gửi OTP khôi phục mật khẩu
+// @access  Công khai
 const forgotPassword = async (req, res, next) => {
   try {
     const email = String(req.body?.email || '').toLowerCase().trim();
@@ -405,8 +405,8 @@ const forgotPassword = async (req, res, next) => {
 };
 
 // @desc    Xác thực OTP và đặt lại mật khẩu mới
-// @route   POST /api/auth/reset-password
-// @access  Public
+// @route   POST /api/auth/reset-password — Đặt lại mật khẩu bằng OTP
+// @access  Công khai
 const resetPassword = async (req, res, next) => {
   try {
     const email = String(req.body?.email || '').toLowerCase().trim();

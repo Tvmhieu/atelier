@@ -12,7 +12,7 @@ const AdminProducts = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
 
-  // Modal State
+  // Trạng thái hộp thoại
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [formData, setFormData] = useState({
@@ -71,7 +71,7 @@ const AdminProducts = () => {
     fetchProducts();
     fetchCategories();
 
-    // Check if opened with ?action=new
+    // Kiểm tra nếu mở với tham số ?action=new
     if (searchParams.get('action') === 'new') {
       openCreateModal();
     }
@@ -140,7 +140,7 @@ const AdminProducts = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Quý khách có chắc chắn muốn xóa sản phẩm này khỏi cơ sở dữ liệu?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi cơ sở dữ liệu?')) return;
     try {
       const res = await api.delete(`/products/${id}`);
       if (res.success) {
@@ -182,7 +182,7 @@ const AdminProducts = () => {
       console.warn('API error, saving product in demo state:', err.message);
     }
 
-    // Demo fallback save
+    // Lưu dữ liệu dự phòng chế độ demo
     if (editingProduct) {
       setProducts(products.map(p => p._id === editingProduct._id ? { ...p, ...payload } : p));
     } else {
@@ -244,7 +244,7 @@ const AdminProducts = () => {
         </button>
       </div>
 
-      {/* Filter bar */}
+      {/* Thanh lọc */}
       <div className="p-4 bg-surface-container-low rounded border border-surface-container flex flex-col sm:flex-row gap-4">
         <div className="flex-1 flex items-center bg-surface-container-lowest px-3 py-2 rounded">
           <span className="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
@@ -268,7 +268,7 @@ const AdminProducts = () => {
         </select>
       </div>
 
-      {/* Product Table */}
+      {/* Bảng sản phẩm */}
       <div className="bg-surface-container-lowest border border-surface-container rounded shadow-sm overflow-x-auto">
         <table className="w-full text-left border-collapse text-body-sm">
           <thead>
@@ -352,7 +352,7 @@ const AdminProducts = () => {
         </table>
       </div>
 
-      {/* Product Add/Edit Modal */}
+      {/* Hộp thoại thêm/sửa sản phẩm */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-4xl w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container space-y-6 max-h-[90vh] overflow-y-auto">
@@ -436,7 +436,7 @@ const AdminProducts = () => {
                 </div>
               </div>
 
-              {/* Variants Matrix */}
+              {/* Ma trận biến thể */}
               <div className="space-y-3 pt-3 border-t border-surface-container">
                 <div className="flex items-center justify-between">
                   <h3 className="font-label-caps text-[12px] uppercase text-secondary font-bold">

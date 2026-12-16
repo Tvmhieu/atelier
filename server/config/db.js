@@ -44,7 +44,7 @@ mongoose.connection.on('reconnected', () => {
 const checkDBStatus = () => {
   return {
     connected: isConnected && mongoose.connection.readyState === 1,
-    readyState: mongoose.connection.readyState, // 0 = disconnected, 1 = connected, 2 = connecting, 3 = disconnecting
+    readyState: mongoose.connection.readyState, // 0 = ngắt kết nối, 1 = đã kết nối, 2 = đang kết nối, 3 = đang ngắt kết nối
   };
 };
 

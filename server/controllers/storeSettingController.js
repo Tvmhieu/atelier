@@ -1,6 +1,6 @@
 const StoreSetting = require('../models/StoreSetting');
 
-// Default initial settings
+// Cấu hình mặc định ban đầu của cửa hàng
 const DEFAULT_STORE_SETTINGS = {
   storeName: 'ATELIER • Haute Couture Fashion',
   hotline: '1900 8888 - 0901 234 567',
@@ -36,8 +36,8 @@ const DEFAULT_STORE_SETTINGS = {
 };
 
 // @desc    Lấy thông tin liên hệ và danh sách cửa hàng
-// @route   GET /api/settings/store
-// @access  Public
+// @route   GET /api/settings/store — Lấy thông tin liên hệ và chi nhánh
+// @access  Công khai
 const getStoreSettings = async (req, res, next) => {
   try {
     let settings = await StoreSetting.findOne();
@@ -55,8 +55,8 @@ const getStoreSettings = async (req, res, next) => {
 };
 
 // @desc    Cập nhật thông tin liên hệ và danh sách cửa hàng
-// @route   PUT /api/settings/store
-// @access  Private (Admin)
+// @route   PUT /api/settings/store — Cập nhật thông tin cửa hàng
+// @access  Nội bộ (Quản trị)
 const updateStoreSettings = async (req, res, next) => {
   try {
     let settings = await StoreSetting.findOne();

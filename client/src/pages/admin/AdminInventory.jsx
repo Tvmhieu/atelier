@@ -70,7 +70,7 @@ const DEMO_LOGS = [
 
 const AdminInventory = () => {
   const [searchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState('matrix'); // 'matrix' | 'logs'
+  const [activeTab, setActiveTab] = useState('matrix'); // 'matrix' | 'logs' (ma trận tồn kho | nhật ký)
 
   const [matrix, setMatrix] = useState(DEMO_INVENTORY_ITEMS);
   const [logs, setLogs] = useState(DEMO_LOGS);
@@ -79,7 +79,7 @@ const AdminInventory = () => {
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [statusFilter, setStatusFilter] = useState('');
 
-  // Stock Adjustment Modal
+  // Hộp thoại điều chỉnh tồn kho
   const [isAdjustModalOpen, setIsAdjustModalOpen] = useState(false);
   const [selectedSKU, setSelectedSKU] = useState(null);
   const [adjustAction, setAdjustAction] = useState('import');
@@ -187,7 +187,7 @@ const AdminInventory = () => {
       setSubmitting(false);
     }
 
-    // Demo fallback adjustment
+    // Điều chỉnh dữ liệu dự phòng chế độ demo
     const delta = adjustAction === 'export' ? -Math.abs(Number(adjustQty)) : Math.abs(Number(adjustQty));
     const newStock = Math.max(0, (selectedSKU.stock || 0) + delta);
     const newAvail = Math.max(0, newStock - (selectedSKU.reservedStock || 0));
@@ -232,7 +232,7 @@ const AdminInventory = () => {
           </h1>
         </div>
 
-        {/* Tab switch */}
+        {/* Chuyển đổi tab */}
         <div className="flex bg-surface-container rounded p-1">
           <button
             onClick={() => setActiveTab('matrix')}
@@ -255,7 +255,7 @@ const AdminInventory = () => {
 
       {activeTab === 'matrix' ? (
         <>
-          {/* Summary Stats Cards */}
+          {/* Các thẻ thống kê tổng hợp */}
           {stats && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-surface-container-lowest p-4 rounded border border-surface-container">
@@ -277,7 +277,7 @@ const AdminInventory = () => {
             </div>
           )}
 
-          {/* Filter Bar */}
+          {/* Thanh lọc */}
           <div className="p-4 bg-surface-container-low rounded border border-surface-container flex flex-col sm:flex-row gap-4">
             <form onSubmit={(e) => { e.preventDefault(); fetchMatrix(); }} className="flex-1 flex items-center bg-surface-container-lowest px-3 py-2 rounded">
               <span className="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
@@ -330,7 +330,7 @@ const AdminInventory = () => {
             </div>
           </div>
 
-          {/* Table */}
+          {/* Bảng dữ liệu */}
           <div className="bg-surface-container-lowest border border-surface-container rounded shadow-sm overflow-x-auto">
             <table className="w-full text-left border-collapse text-body-sm">
               <thead>
@@ -427,7 +427,7 @@ const AdminInventory = () => {
           </div>
         </>
       ) : (
-        /* TAB 2: INVENTORY LOGS */
+        /* TAB 2: NHẬT KÝ TỒN KHO */
         <div className="bg-surface-container-lowest border border-surface-container rounded shadow-sm overflow-x-auto">
           <table className="w-full text-left border-collapse text-body-sm">
             <thead>
@@ -475,7 +475,7 @@ const AdminInventory = () => {
         </div>
       )}
 
-      {/* Quick Adjust Modal */}
+      {/* Hộp thoại điều chỉnh nhanh */}
       {isAdjustModalOpen && selectedSKU && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-md w-full p-6 rounded shadow-2xl border border-surface-container space-y-4">

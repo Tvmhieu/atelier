@@ -87,7 +87,7 @@ const AdminOrders = () => {
       }
     } catch (err) {
       console.warn('Update order status API error, updating demo state:', err.message);
-      // Demo fallback update
+      // Cập nhật dữ liệu dự phòng chế độ demo
       const updated = {
         ...selectedOrder,
         orderStatus: newStatus,
@@ -118,7 +118,7 @@ const AdminOrders = () => {
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
+      {/* Thanh lọc và tìm kiếm */}
       <div className="p-4 bg-surface-container-low rounded border border-surface-container space-y-3">
         <div className="flex flex-col sm:flex-row gap-3">
           <form
@@ -135,7 +135,7 @@ const AdminOrders = () => {
             />
           </form>
 
-          {/* Status buttons */}
+          {/* Các nút lọc trạng thái */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
             {['', 'pending', 'confirmed', 'packaging', 'shipping', 'completed', 'cancelled'].map((st) => (
               <button
@@ -154,7 +154,7 @@ const AdminOrders = () => {
         </div>
       </div>
 
-      {/* Orders Table */}
+      {/* Bảng đơn hàng */}
       <div className="bg-surface-container-lowest border border-surface-container rounded shadow-sm overflow-x-auto">
         <table className="w-full text-left border-collapse text-body-sm">
           <thead>
@@ -227,7 +227,7 @@ const AdminOrders = () => {
         </table>
       </div>
 
-      {/* Order Status Modal */}
+      {/* Hộp thoại trạng thái đơn hàng */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-2xl w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container space-y-6 max-h-[90vh] overflow-y-auto">
@@ -245,7 +245,7 @@ const AdminOrders = () => {
               </button>
             </div>
 
-            {/* Change Status Form */}
+            {/* Biểu mẫu đổi trạng thái */}
             <form onSubmit={handleUpdateStatus} className="p-4 bg-surface-container-low rounded border border-surface-container space-y-4 text-body-sm">
               <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">
                 CẬP NHẬT TIẾN TRÌNH ĐƠN &amp; TỒN KHO
@@ -322,7 +322,7 @@ const AdminOrders = () => {
               </div>
             </form>
 
-            {/* Customer & Items Information */}
+            {/* Thông tin khách hàng & sản phẩm */}
             <div className="grid grid-cols-2 gap-4 text-body-sm pb-4 border-b border-surface-container">
               <div>
                 <strong className="block text-secondary font-label-caps text-[11px] uppercase mb-1">KHÁCH HÀNG:</strong>
@@ -338,7 +338,7 @@ const AdminOrders = () => {
               </div>
             </div>
 
-            {/* Ordered Items */}
+            {/* Danh sách sản phẩm đã đặt */}
             <div className="space-y-3">
               <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">
                 DANH MỤC BIẾN THỂ TRONG ĐƠN

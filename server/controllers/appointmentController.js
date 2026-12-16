@@ -1,8 +1,8 @@
 const Appointment = require('../models/Appointment');
 
 // @desc    Tạo lịch hẹn may đo mới (Khách hàng từ website)
-// @route   POST /api/appointments
-// @access  Public
+// @route   POST /api/appointments — Tạo lịch hẹn may đo mới
+// @access  Công khai
 const createAppointment = async (req, res, next) => {
   try {
     const {
@@ -49,8 +49,8 @@ const createAppointment = async (req, res, next) => {
 };
 
 // @desc    Lấy danh sách lịch hẹn may đo
-// @route   GET /api/appointments
-// @access  Private (Staff / Admin)
+// @route   GET /api/appointments — Lấy danh sách lịch hẹn
+// @access  Nội bộ (Nhân viên / Quản trị)
 const getAppointments = async (req, res, next) => {
   try {
     const { status, search, storeBranch } = req.query;
@@ -95,8 +95,8 @@ const getAppointments = async (req, res, next) => {
 };
 
 // @desc    Cập nhật trạng thái và ghi chú lịch hẹn
-// @route   PUT /api/appointments/:id
-// @access  Private (Staff / Admin)
+// @route   PUT /api/appointments/:id — Cập nhật lịch hẹn
+// @access  Nội bộ (Nhân viên / Quản trị)
 const updateAppointment = async (req, res, next) => {
   try {
     const { status, staffNote, assignedStaff, storeBranch, preferredDate, preferredTime } = req.body;
@@ -130,8 +130,8 @@ const updateAppointment = async (req, res, next) => {
 };
 
 // @desc    Xóa lịch hẹn
-// @route   DELETE /api/appointments/:id
-// @access  Private (Admin)
+// @route   DELETE /api/appointments/:id — Xóa lịch hẹn
+// @access  Nội bộ (Quản trị)
 const deleteAppointment = async (req, res, next) => {
   try {
     const appointment = await Appointment.findByIdAndDelete(req.params.id);

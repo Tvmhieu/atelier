@@ -2,8 +2,8 @@ const Product = require('../models/Product');
 const Category = require('../models/Category');
 
 // @desc    Lấy danh sách sản phẩm với bộ lọc, tìm kiếm, sắp xếp và phân trang
-// @route   GET /api/products
-// @access  Public
+// @route   GET /api/products — Lấy danh sách sản phẩm
+// @access  Công khai
 const getProducts = async (req, res, next) => {
   try {
     const {
@@ -25,7 +25,7 @@ const getProducts = async (req, res, next) => {
 
     const query = { isActive: true };
 
-    // Search query
+    // Từ khóa tìm kiếm
     if (search) {
       query.$or = [
         { name: { $regex: search, $options: 'i' } },
@@ -35,7 +35,7 @@ const getProducts = async (req, res, next) => {
       ];
     }
 
-    // Category filter
+    // Lọc theo danh mục
     if (category) {
       const catObj = await Category.findOne({ slug: category });
       if (catObj) {
@@ -45,17 +45,17 @@ const getProducts = async (req, res, next) => {
       }
     }
 
-    // Collection filter
+    // Lọc theo bộ sưu tập
     if (collection) {
       query.collectionName = { $regex: collection, $options: 'i' };
     }
 
-    // Brand filter
+    // Lọc theo thương hiệu
     if (brand) {
       query.brand = { $regex: brand, $options: 'i' };
     }
 
-    // Gender filter (unisex items appear in both men and women, or strictly unisex)
+    // Lọc theo giới tính (đồ unisex hiển thị ở cả nam và nữ, hoặc lọc riêng unisex)
     if (gender && gender !== 'all') {
       if (gender === 'unisex') {
         query.gender = 'unisex';
@@ -64,19 +64,19 @@ const getProducts = async (req, res, next) => {
       }
     }
 
-    // Tag filter
+    // Lọc theo nhãn (tag)
     if (tag) {
       query.tags = tag;
     }
 
-    // Price range
+    // Khoảng giá
     if (minPrice || maxPrice) {
       query.price = {};
       if (minPrice) query.price.$gte = Number(minPrice);
       if (maxPrice) query.price.$lte = Number(maxPrice);
     }
 
-    // Variant Filters (Color & Size & Stock)
+    // Bộ lọc biến thể (Màu sắc, Kích cỡ & Tồn kho)
     if (color || size || availability) {
       const elemMatch = {};
       if (color) {
@@ -93,7 +93,7 @@ const getProducts = async (req, res, next) => {
       query.variants = { $elemMatch: elemMatch };
     }
 
-    // Sorting
+    // Sắp xếp kết quả
     let sortOption = { createdAt: -1 };
     switch (sort) {
       case 'price_asc':
@@ -125,7 +125,7 @@ const getProducts = async (req, res, next) => {
       .skip(skip)
       .limit(Number(limit));
 
-    // Get aggregated filter metadata (brands, categories)
+    // Lấy siêu dữ liệu bộ lọc tổng hợp (thương hiệu, danh mục)
     const distinctBrands = await Product.distinct('brand', { isActive: true });
 
     res.json({
@@ -143,8 +143,8 @@ const getProducts = async (req, res, next) => {
 };
 
 // @desc    Lấy chi tiết sản phẩm theo slug hoặc id
-// @route   GET /api/products/:slugOrId
-// @access  Public
+// @route   GET /api/products/:slugOrId — Lấy chi tiết sản phẩm
+// @access  Công khai
 const getProductBySlug = async (req, res, next) => {
   try {
     const { slugOrId } = req.params;
@@ -163,11 +163,11 @@ const getProductBySlug = async (req, res, next) => {
       });
     }
 
-    // Calculate total stock across variants
+    // Tính tổng tồn kho qua tất cả các biến thể
     const totalStock = product.variants.reduce((sum, v) => sum + (v.stock || 0), 0);
     const totalReserved = product.variants.reduce((sum, v) => sum + (v.reservedStock || 0), 0);
 
-    // Fetch related products in the same category
+    // Lấy các sản phẩm liên quan trong cùng danh mục
     const relatedProducts = await Product.find({
       category: product.category._id,
       _id: { $ne: product._id },
@@ -192,8 +192,8 @@ const getProductBySlug = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy toàn bộ sản phẩm (kể cả sản phẩm bị ẩn)
-// @route   GET /api/products/admin/all
-// @access  Private/Staff
+// @route   GET /api/products/admin/all — Lấy toàn bộ sản phẩm (quản trị)
+// @access  Nội bộ / Nhân viên
 const getAllProductsAdmin = async (req, res, next) => {
   try {
     const { search, category, status, page = 1, limit = 20 } = req.query;
@@ -238,8 +238,8 @@ const getAllProductsAdmin = async (req, res, next) => {
 };
 
 // @desc    [Admin] Tạo sản phẩm mới kèm các biến thể
-// @route   POST /api/products
-// @access  Private/Staff
+// @route   POST /api/products — Tạo sản phẩm mới
+// @access  Nội bộ / Nhân viên
 const createProduct = async (req, res, next) => {
   try {
     const {
@@ -312,8 +312,8 @@ const createProduct = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật sản phẩm
-// @route   PUT /api/products/:id
-// @access  Private/Staff
+// @route   PUT /api/products/:id — Cập nhật sản phẩm
+// @access  Nội bộ / Nhân viên
 const updateProduct = async (req, res, next) => {
   try {
     let product = await Product.findById(req.params.id);
@@ -324,7 +324,7 @@ const updateProduct = async (req, res, next) => {
       });
     }
 
-    // Check slug collision
+    // Kiểm tra trùng lặp slug
     if (req.body.slug && req.body.slug !== product.slug) {
       const slugExists = await Product.findOne({ slug: req.body.slug, _id: { $ne: product._id } });
       if (slugExists) {
@@ -351,8 +351,8 @@ const updateProduct = async (req, res, next) => {
 };
 
 // @desc    [Admin] Xóa sản phẩm hoặc ẩn sản phẩm
-// @route   DELETE /api/products/:id
-// @access  Private/Admin
+// @route   DELETE /api/products/:id — Xóa sản phẩm
+// @access  Nội bộ / Quản trị
 const deleteProduct = async (req, res, next) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -363,7 +363,7 @@ const deleteProduct = async (req, res, next) => {
       });
     }
 
-    // Permanent delete
+    // Xóa vĩnh viễn khỏi cơ sở dữ liệu
     await product.deleteOne();
 
     res.json({
@@ -376,8 +376,8 @@ const deleteProduct = async (req, res, next) => {
 };
 
 // @desc    [Admin] Bật/tắt trạng thái hiển thị của sản phẩm
-// @route   PATCH /api/products/:id/toggle-status
-// @access  Private/Staff
+// @route   PATCH /api/products/:id/toggle-status — Bật/tắt hiển thị sản phẩm
+// @access  Nội bộ / Nhân viên
 const toggleProductStatus = async (req, res, next) => {
   try {
     const product = await Product.findById(req.params.id);

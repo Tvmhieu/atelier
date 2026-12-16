@@ -5,7 +5,7 @@ const Cart = require('../models/Cart');
 const InventoryLog = require('../models/InventoryLog');
 const { deductOrderStock } = require('../utils/orderInventory');
 
-// Generate unique order number (e.g., #ORD-9821)
+// Tạo mã đơn hàng duy nhất (ví dụ: #ORD-9821)
 const generateOrderNumber = async () => {
   let unique = false;
   let orderNumber = '';
@@ -19,8 +19,8 @@ const generateOrderNumber = async () => {
 };
 
 // @desc    Tạo đơn hàng mới
-// @route   POST /api/orders
-// @access  Public (Optional Auth)
+// @route   POST /api/orders — Tạo đơn hàng mới
+// @access  Công khai (tùy chọn đăng nhập)
 const createOrder = async (req, res, next) => {
   try {
     const {
@@ -32,7 +32,7 @@ const createOrder = async (req, res, next) => {
       guestSessionId
     } = req.body;
 
-    // Validate customer info
+    // Kiểm tra thông tin khách hàng
     if (!customerInfo || !customerInfo.fullName || !customerInfo.email || !customerInfo.phone || !customerInfo.address) {
       return res.status(400).json({
         success: false,
@@ -47,7 +47,7 @@ const createOrder = async (req, res, next) => {
       });
     }
 
-    // Verify each item from DB to prevent price or stock tampering
+    // Kiểm tra từng sản phẩm từ CSDL để tránh gian lận giá hoặc tồn kho
     let calculatedSubtotal = 0;
     const verifiedItems = [];
     const stockAdjustments = [];
@@ -100,7 +100,7 @@ const createOrder = async (req, res, next) => {
       });
     }
 
-    // Verify and apply Coupon if provided
+    // Kiểm tra và áp dụng mã giảm giá nếu có
     let discountAmount = 0;
     let appliedCoupon = null;
 
@@ -130,13 +130,13 @@ const createOrder = async (req, res, next) => {
       }
     }
 
-    // Shipping fee rule: Free shipping for orders >= 2,000,000 VND, otherwise 35,000 VND
+    // Quy tắc phí vận chuyển: Miễn phí cho đơn >= 2.000.000 VNĐ, ngược lại 35.000 VNĐ
     const shippingFee = calculatedSubtotal >= 2000000 ? 0 : 35000;
     const totalAmount = Math.max(0, calculatedSubtotal - discountAmount + shippingFee);
 
     const orderNumber = await generateOrderNumber();
 
-    // Atomic hold stock for ordered variants before creating order (prevents race condition)
+    // Giữ chỗ tồn kho nguyên tử (atomic) cho các biến thể trước khi tạo đơn (tránh race condition)
     const heldItems = [];
     for (const adj of stockAdjustments) {
       const expectedReserved = adj.variant.reservedStock || 0;
@@ -156,7 +156,7 @@ const createOrder = async (req, res, next) => {
       );
 
       if (!updatedProd) {
-        // Rollback previously held variants in this order
+        // Hoàn tác các biến thể đã giữ chỗ trước đó trong đơn hàng này
         for (const held of heldItems) {
           await Product.findOneAndUpdate(
             { _id: held.productId, 'variants.sku': held.sku },
@@ -171,7 +171,7 @@ const createOrder = async (req, res, next) => {
       heldItems.push({ productId: adj.product._id, sku: adj.variant.sku, quantity: adj.quantity, previousStock: adj.variant.stock });
     }
 
-    // Create Order document
+    // Tạo bản ghi đơn hàng (Order)
     const order = await Order.create({
       orderNumber,
       user: req.user ? req.user._id : null,
@@ -194,7 +194,7 @@ const createOrder = async (req, res, next) => {
       notes: notes || ''
     });
 
-    // Record inventory hold logs
+    // Ghi log giữ chỗ tồn kho
     if (heldItems.length > 0) {
       await InventoryLog.insertMany(
         heldItems.map(h => ({
@@ -211,13 +211,13 @@ const createOrder = async (req, res, next) => {
       );
     }
 
-    // Increment coupon used count if applied
+    // Tăng số lần đã sử dụng của mã giảm giá nếu có áp dụng
     if (appliedCoupon) {
       appliedCoupon.usedCount += 1;
       await appliedCoupon.save();
     }
 
-    // Clear user or guest cart
+    // Xóa giỏ hàng của người dùng hoặc khách vãng lai
     const userId = req.user ? req.user._id : null;
     if (userId) {
       await Cart.findOneAndUpdate({ user: userId }, { items: [] });
@@ -236,8 +236,8 @@ const createOrder = async (req, res, next) => {
 };
 
 // @desc    Lấy danh sách đơn hàng của khách hàng đang đăng nhập
-// @route   GET /api/orders/my-orders
-// @access  Private
+// @route   GET /api/orders/my-orders — Lấy danh sách đơn hàng của tôi
+// @access  Riêng tư (Đã đăng nhập)
 const getMyOrders = async (req, res, next) => {
   try {
     const { page = 1, limit = 10, status } = req.query;
@@ -265,8 +265,8 @@ const getMyOrders = async (req, res, next) => {
 };
 
 // @desc    Lấy chi tiết đơn hàng theo orderNumber hoặc ID
-// @route   GET /api/orders/:idOrNumber
-// @access  Public (Optional Auth with safety check)
+// @route   GET /api/orders/:idOrNumber — Lấy chi tiết đơn hàng
+// @access  Công khai (tùy chọn đăng nhập kèm kiểm tra quyền)
 const getOrderDetail = async (req, res, next) => {
   try {
     const { idOrNumber } = req.params;
@@ -286,7 +286,7 @@ const getOrderDetail = async (req, res, next) => {
       });
     }
 
-    // Security check: If authenticated non-admin, verify order belongs to user
+    // Kiểm tra bảo mật: Nếu đã đăng nhập và không phải quản trị viên, xác minh đơn hàng thuộc về người dùng
     if (req.user && req.user.role === 'customer' && order.user) {
       if (order.user.toString() !== req.user._id.toString()) {
         return res.status(403).json({
@@ -306,8 +306,8 @@ const getOrderDetail = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy danh sách toàn bộ đơn hàng
-// @route   GET /api/orders/admin/all
-// @access  Private/Staff
+// @route   GET /api/orders/admin/all — Lấy toàn bộ đơn hàng (quản trị)
+// @access  Nội bộ / Nhân viên
 const getAllOrdersAdmin = async (req, res, next) => {
   try {
     const { search, status, paymentStatus, page = 1, limit = 20 } = req.query;
@@ -332,7 +332,7 @@ const getAllOrdersAdmin = async (req, res, next) => {
       .skip(skip)
       .limit(Number(limit));
 
-    // Summary counts for badges
+    // Đếm tổng hợp theo trạng thái cho các thẻ hiển thị
     const statusCounts = {
       all: total,
       pending: await Order.countDocuments({ orderStatus: 'pending' }),
@@ -356,8 +356,8 @@ const getAllOrdersAdmin = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật trạng thái đơn hàng và xử lý tồn kho
-// @route   PUT /api/orders/:id/status
-// @access  Private/Staff
+// @route   PUT /api/orders/:id/status — Cập nhật trạng thái đơn hàng
+// @access  Nội bộ / Nhân viên
 const updateOrderStatus = async (req, res, next) => {
   try {
     const { status, paymentStatus, note, carrierName, trackingNumber } = req.body;
@@ -370,14 +370,14 @@ const updateOrderStatus = async (req, res, next) => {
     const previousStatus = order.orderStatus;
 
     if (status && status !== previousStatus) {
-      // Handle Inventory Logic transitions
-      // If order moves to 'packaging'/'shipping'/'completed' from 'pending' or 'confirmed':
-      // Deduct from actual stock and release reservedStock
+      // Xử lý chuyển đổi logic tồn kho
+      // Nếu đơn chuyển sang 'packaging'/'shipping'/'completed' từ 'pending' hoặc 'confirmed':
+      // Trừ tồn kho thực tế và giải phóng reservedStock
       if (['packaging', 'shipping', 'completed'].includes(status) && ['pending', 'confirmed'].includes(previousStatus)) {
         await deductOrderStock(order, req.user ? req.user.name : 'Atelier Admin');
       }
 
-      // If order is cancelled, restore reservedStock or restore stock if already deducted
+      // Nếu đơn bị hủy, hoàn lại reservedStock hoặc hoàn lại tồn kho nếu đã trừ trước đó
       if (status === 'cancelled' && previousStatus !== 'cancelled') {
         for (const item of order.items) {
           const product = await Product.findById(item.product);
@@ -386,10 +386,10 @@ const updateOrderStatus = async (req, res, next) => {
             if (variant) {
               const prev = variant.stock;
               if (['pending', 'confirmed'].includes(previousStatus)) {
-                // Was only held
+                // Trước đó mới chỉ giữ chỗ
                 variant.reservedStock = Math.max(0, (variant.reservedStock || 0) - item.quantity);
               } else {
-                // Was already deducted, add back
+                // Trước đó đã trừ kho, cộng hoàn lại
                 variant.stock += item.quantity;
                 product.totalSold = Math.max(0, (product.totalSold || 0) - item.quantity);
               }
@@ -440,8 +440,8 @@ const updateOrderStatus = async (req, res, next) => {
 };
 
 // @desc    Khách hàng tự hủy đơn hàng (khi còn ở trạng thái pending)
-// @route   PUT /api/orders/:id/cancel
-// @access  Private
+// @route   PUT /api/orders/:id/cancel — Khách hàng tự hủy đơn hàng
+// @access  Riêng tư (Đã đăng nhập)
 const cancelMyOrder = async (req, res, next) => {
   try {
     const order = await Order.findById(req.params.id);
@@ -460,7 +460,7 @@ const cancelMyOrder = async (req, res, next) => {
       });
     }
 
-    // Release reserved stock
+    // Giải phóng tồn kho đã giữ chỗ
     for (const item of order.items) {
       const product = await Product.findById(item.product);
       if (product) {

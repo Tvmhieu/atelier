@@ -163,7 +163,7 @@ const AdminForecast = () => {
 
   return (
     <div className="space-y-8 pb-12">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block">
@@ -216,7 +216,7 @@ const AdminForecast = () => {
         </div>
       )}
 
-      {/* KPI Overview */}
+      {/* Tổng quan KPI */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-surface-container-lowest p-5 rounded border border-surface-container space-y-1">
           <span className="text-[11px] font-label-caps uppercase text-secondary font-bold">
@@ -267,7 +267,7 @@ const AdminForecast = () => {
         </div>
       </div>
 
-      {/* Main Chart + Model Accuracy */}
+      {/* Biểu đồ chính + Độ chính xác mô hình */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -346,7 +346,7 @@ const AdminForecast = () => {
           )}
         </div>
 
-        {/* SKU Detail & Accuracy Card */}
+        {/* Thẻ chi tiết SKU & độ chính xác */}
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
           <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
             Chi Tiết SKU &amp; Sai Số Mô Hình
@@ -415,7 +415,7 @@ const AdminForecast = () => {
         </div>
       </div>
 
-      {/* Replenishment Recommendations Table */}
+      {/* Bảng đề xuất nhập hàng */}
       <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -435,7 +435,7 @@ const AdminForecast = () => {
                 <th className="py-3 pr-4">SKU</th>
                 <th className="py-3 pr-4">Sản phẩm</th>
                 <th className="py-3 pr-4">Tồn khả dụng</th>
-                <th className="py-3 pr-4">Dự báo 30d</th>
+                <th className="py-3 pr-4">Dự báo 30 ngày</th>
                 <th className="py-3 pr-4">Điểm tái nhập</th>
                 <th className="py-3 pr-4">Đề xuất nhập</th>
                 <th className="py-3 pr-4">Ưu tiên</th>
@@ -519,7 +519,7 @@ const AdminForecast = () => {
         </div>
       </div>
 
-      {/* Purchase Orders + Forecast Run History */}
+      {/* Phiếu nhập hàng + Lịch sử chạy dự báo */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
           <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">

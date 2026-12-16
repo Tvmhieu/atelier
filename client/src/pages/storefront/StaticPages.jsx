@@ -41,7 +41,7 @@ export const ContactPage = () => {
   const [storeSettings, setStoreSettings] = useState(null);
   const [loadingSettings, setLoadingSettings] = useState(true);
 
-  // Appointment Form State
+  // Trạng thái biểu mẫu đặt lịch hẹn
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -100,7 +100,7 @@ export const ContactPage = () => {
       const data = await res.json();
       if (data.success) {
         setSuccessInfo(data.data);
-        // Reset form
+        // Đặt lại biểu mẫu
         setNotes('');
       } else {
         setErrorText(data.message || 'Đặt lịch hẹn không thành công. Vui lòng thử lại!');
@@ -129,7 +129,7 @@ export const ContactPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Store Locations Column (5 cols) */}
+        {/* Cột địa chỉ cửa hàng (5 cột) */}
         <div className="lg:col-span-5 bg-surface-container-lowest border border-surface-container rounded-xl p-6 space-y-6 shadow-sm">
           <div className="flex items-center gap-2 border-b border-surface-container pb-3">
             <span className="material-symbols-outlined text-secondary text-[22px]">store</span>
@@ -194,7 +194,7 @@ export const ContactPage = () => {
           )}
         </div>
 
-        {/* Tailoring Appointment Form Column (7 cols) */}
+        {/* Cột biểu mẫu đặt lịch hẹn may đo (7 cột) */}
         <div className="lg:col-span-7 bg-surface-container-lowest border border-surface-container rounded-xl p-6 shadow-sm space-y-6">
           <div className="border-b border-surface-container pb-3">
             <h2 className="font-headline-sm text-headline-sm uppercase text-secondary font-semibold flex items-center gap-2">

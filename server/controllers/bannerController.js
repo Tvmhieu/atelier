@@ -1,8 +1,8 @@
 const Banner = require('../models/Banner');
 
 // @desc    Lấy danh sách banner trang chủ
-// @route   GET /api/banners
-// @access  Public
+// @route   GET /api/banners — Lấy danh sách banner trang chủ
+// @access  Công khai
 const getBanners = async (req, res, next) => {
   try {
     const { position } = req.query;
@@ -22,8 +22,8 @@ const getBanners = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy tất cả banner
-// @route   GET /api/banners/admin/all
-// @access  Private/Staff
+// @route   GET /api/banners/admin/all — Lấy tất cả banner (quản trị)
+// @access  Nội bộ / Nhân viên
 const getAllBannersAdmin = async (req, res, next) => {
   try {
     const banners = await Banner.find().sort({ order: 1, createdAt: -1 });
@@ -37,8 +37,8 @@ const getAllBannersAdmin = async (req, res, next) => {
 };
 
 // @desc    [Admin] Tạo banner mới
-// @route   POST /api/banners
-// @access  Private/Staff
+// @route   POST /api/banners — Tạo banner mới
+// @access  Nội bộ / Nhân viên
 const createBanner = async (req, res, next) => {
   try {
     const { title, subtitle, badge, ctaText, ctaLink, imageUrl, position, order, isActive } = req.body;
@@ -70,8 +70,8 @@ const createBanner = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật banner
-// @route   PUT /api/banners/:id
-// @access  Private/Staff
+// @route   PUT /api/banners/:id — Cập nhật banner
+// @access  Nội bộ / Nhân viên
 const updateBanner = async (req, res, next) => {
   try {
     const banner = await Banner.findByIdAndUpdate(req.params.id, req.body, {
@@ -94,8 +94,8 @@ const updateBanner = async (req, res, next) => {
 };
 
 // @desc    [Admin] Xóa banner
-// @route   DELETE /api/banners/:id
-// @access  Private/Admin
+// @route   DELETE /api/banners/:id — Xóa banner
+// @access  Nội bộ / Quản trị
 const deleteBanner = async (req, res, next) => {
   try {
     const banner = await Banner.findById(req.params.id);

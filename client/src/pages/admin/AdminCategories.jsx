@@ -76,7 +76,7 @@ const AdminCategories = () => {
       console.warn('Category save API error, updating demo state:', err.message);
     }
 
-    // Demo fallback save
+    // Lưu dữ liệu dự phòng chế độ demo
     if (editingCategory) {
       setCategories(categories.map((c) => (c._id === editingCategory._id ? { ...c, name, slug, description, image } : c)));
     } else {
@@ -86,7 +86,7 @@ const AdminCategories = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Quý khách có chắc chắn muốn xóa danh mục này?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn xóa danh mục này?')) return;
     try {
       const res = await api.delete(`/categories/${id}`);
       if (res.success) {
@@ -153,7 +153,7 @@ const AdminCategories = () => {
         )}
       </div>
 
-      {/* Category Modal */}
+      {/* Hộp thoại Danh mục */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-md w-full p-6 rounded shadow-2xl border border-surface-container space-y-4">

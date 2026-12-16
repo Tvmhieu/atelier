@@ -1010,7 +1010,7 @@ const seedData = async () => {
 
     for (let daysAgo = 120; daysAgo >= 1; daysAgo--) {
       const orderDate = new Date(nowMs - daysAgo * dayMs);
-      const dayOfWeek = orderDate.getDay(); // 0 = CN, 6 = T7
+      const dayOfWeek = orderDate.getDay(); // 0 = Chủ nhật, 6 = Thứ 7
       const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
       const trendFactor = 1 + ((120 - daysAgo) / 120) * 0.25; // Tăng trưởng nhẹ gần đây
       const promoFactor = (daysAgo % 30 <= 3) ? 1.45 : 1.0; // Đợt sale đầu/cuối tháng

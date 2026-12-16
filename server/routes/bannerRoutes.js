@@ -11,7 +11,7 @@ const { protect, authorize } = require('../middleware/auth');
 
 router.get('/', getBanners);
 
-// Admin routes
+// Route quản trị
 router.get('/admin/all', protect, authorize('admin', 'staff'), getAllBannersAdmin);
 router.post('/', protect, authorize('admin', 'staff'), createBanner);
 router.put('/:id', protect, authorize('admin', 'staff'), updateBanner);

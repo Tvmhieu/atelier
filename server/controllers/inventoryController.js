@@ -3,8 +3,8 @@ const InventoryLog = require('../models/InventoryLog');
 const Order = require('../models/Order');
 
 // @desc    [Admin] Lấy ma trận tồn kho SKU tổng (kèm averageDailySales & 6 trạng thái nâng cao)
-// @route   GET /api/inventory/matrix
-// @access  Private/Staff
+// @route   GET /api/inventory/matrix — Lấy ma trận tồn kho SKU
+// @access  Nội bộ / Nhân viên
 const getInventoryMatrix = async (req, res, next) => {
   try {
     const { search, category, status, page = 1, limit = 20 } = req.query;
@@ -33,7 +33,7 @@ const getInventoryMatrix = async (req, res, next) => {
 
     const sold30dMap = new Map(salesAgg.map(s => [s._id, s.sold30d]));
 
-    // Flatten into SKU matrix
+    // Trải phẳng danh sách biến thể thành ma trận SKU
     let skuList = [];
     for (const product of products) {
       for (const variant of product.variants) {
@@ -80,7 +80,7 @@ const getInventoryMatrix = async (req, res, next) => {
       }
     }
 
-    // Filter by search or stockStatus
+    // Lọc theo từ khóa tìm kiếm hoặc trạng thái tồn kho
     if (search) {
       const s = search.toLowerCase();
       skuList = skuList.filter(item =>
@@ -98,7 +98,7 @@ const getInventoryMatrix = async (req, res, next) => {
     const startIndex = (Number(page) - 1) * Number(limit);
     const paginatedList = skuList.slice(startIndex, startIndex + Number(limit));
 
-    // Summary stats
+    // Thống kê tổng hợp tồn kho
     const totalSKUs = skuList.length;
     const lowStockCount = skuList.filter(i => i.stockStatus === 'low_stock' || i.stockStatus === 'critical').length;
     const outOfStockCount = skuList.filter(i => i.stockStatus === 'out_of_stock').length;
@@ -123,8 +123,8 @@ const getInventoryMatrix = async (req, res, next) => {
 };
 
 // @desc    [Admin] Điều chỉnh hoặc nhập xuất kho cho SKU
-// @route   POST /api/inventory/adjust
-// @access  Private/Staff
+// @route   POST /api/inventory/adjust — Điều chỉnh hoặc nhập/xuất kho
+// @access  Nội bộ / Nhân viên
 const adjustStock = async (req, res, next) => {
   try {
     const { sku, action = 'adjust', changeQty, newStock, note } = req.body;
@@ -153,7 +153,7 @@ const adjustStock = async (req, res, next) => {
 
     const actualChange = finalStock - previousStock;
 
-    // Log the transaction
+    // Ghi nhận lịch sử biến động tồn kho
     const log = await InventoryLog.create({
       sku,
       product: product._id,
@@ -179,8 +179,8 @@ const adjustStock = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy lịch sử biến động tồn kho
-// @route   GET /api/inventory/logs
-// @access  Private/Staff
+// @route   GET /api/inventory/logs — Lấy lịch sử biến động tồn kho
+// @access  Nội bộ / Nhân viên
 const getInventoryLogs = async (req, res, next) => {
   try {
     const { sku, action, page = 1, limit = 20 } = req.query;

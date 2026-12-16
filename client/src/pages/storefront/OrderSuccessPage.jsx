@@ -35,7 +35,7 @@ const OrderSuccessPage = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      {/* Success Badge */}
+      {/* Huy hiệu đặt hàng thành công */}
       <div className="text-center space-y-3">
         <div className="w-16 h-16 bg-secondary text-on-secondary rounded-full flex items-center justify-center mx-auto shadow-md">
           <span className="material-symbols-outlined text-[32px]">check</span>
@@ -51,7 +51,7 @@ const OrderSuccessPage = () => {
         </p>
       </div>
 
-      {/* Invoice Card */}
+      {/* Thẻ hóa đơn đơn hàng */}
       <div className="bg-surface-container-lowest border border-surface-container rounded p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-surface-container gap-4">
           <div>
@@ -73,7 +73,7 @@ const OrderSuccessPage = () => {
           </div>
         </div>
 
-        {/* Customer & Shipping Details */}
+        {/* Thông tin khách hàng & giao hàng */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-surface-container text-body-sm">
           <div>
             <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold mb-2">
@@ -108,7 +108,7 @@ const OrderSuccessPage = () => {
           </div>
         </div>
 
-        {/* 5-step Delivery Progress Stepper */}
+        {/* Thanh tiến trình giao hàng 5 bước */}
         {order?.orderStatus !== 'cancelled' && (
           <div className="pb-6 border-b border-surface-container space-y-3">
             <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">
@@ -156,7 +156,7 @@ const OrderSuccessPage = () => {
           </div>
         )}
 
-        {/* Items list */}
+        {/* Danh sách sản phẩm */}
         <div className="space-y-4">
           <h4 className="font-label-caps text-[11px] uppercase text-secondary font-bold">
             DANH SÁCH SẢN PHẨM MAY ĐO
@@ -185,7 +185,7 @@ const OrderSuccessPage = () => {
           </div>
         </div>
 
-        {/* Financial Summary */}
+        {/* Tổng kết chi phí */}
         <div className="pt-4 border-t border-surface-container space-y-2 text-body-sm max-w-xs ml-auto">
           <div className="flex justify-between text-on-surface-variant">
             <span>Tiền hàng:</span>
@@ -214,7 +214,7 @@ const OrderSuccessPage = () => {
         </div>
       </div>
 
-      {/* Actions */}
+      {/* Các nút thao tác */}
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Link to="/catalog" className="btn-atelier-primary px-8">
           Tiếp Tục Mua Sắm

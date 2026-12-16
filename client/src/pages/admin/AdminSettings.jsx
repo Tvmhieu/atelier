@@ -6,7 +6,7 @@ const AdminSettings = () => {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
-  // Store General Info
+  // Thông tin chung của cửa hàng
   const [storeName, setStoreName] = useState('ATELIER Haute Modern Fashion');
   const [hotline, setHotline] = useState('1900 8899');
   const [email, setEmail] = useState('concierge@atelier.vn');
@@ -15,7 +15,7 @@ const AdminSettings = () => {
   const [socialFacebook, setSocialFacebook] = useState('');
   const [socialInstagram, setSocialInstagram] = useState('');
 
-  // Store Branches
+  // Danh sách chi nhánh cửa hàng
   const [branches, setBranches] = useState([]);
   const [editingBranchIndex, setEditingBranchIndex] = useState(null);
   const [branchForm, setBranchForm] = useState({
@@ -30,7 +30,7 @@ const AdminSettings = () => {
   });
   const [isBranchModalOpen, setIsBranchModalOpen] = useState(false);
 
-  // Fetch Settings
+  // Tải cài đặt cửa hàng
   const fetchSettings = async () => {
     try {
       setLoading(true);
@@ -57,7 +57,7 @@ const AdminSettings = () => {
     fetchSettings();
   }, []);
 
-  // Save General Info
+  // Lưu thông tin chung
   const handleSaveGeneral = async (e) => {
     e.preventDefault();
     try {
@@ -89,7 +89,7 @@ const AdminSettings = () => {
     }
   };
 
-  // Branch Handlers
+  // Các hàm xử lý chi nhánh
   const handleOpenAddBranch = () => {
     setEditingBranchIndex(null);
     setBranchForm({
@@ -112,7 +112,7 @@ const AdminSettings = () => {
   };
 
   const handleDeleteBranch = (index) => {
-    if (!window.confirm('Quý khách có chắc muốn xóa chi nhánh cửa hàng này?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn xóa chi nhánh cửa hàng này?')) return;
     const updated = branches.filter((_, i) => i !== index);
     setBranches(updated);
   };
@@ -136,7 +136,7 @@ const AdminSettings = () => {
 
   return (
     <div className="p-8 space-y-8 max-w-7xl mx-auto">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-surface-container">
         <div>
           <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-1">
@@ -181,7 +181,7 @@ const AdminSettings = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: General Contact Details (5 cols) */}
+          {/* Cột trái: Thông tin liên hệ chung (5 cột) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-surface-container-lowest border border-surface-container rounded-xl p-6 shadow-sm space-y-4">
               <h2 className="font-headline-sm text-headline-sm uppercase text-secondary font-semibold flex items-center gap-2">
@@ -281,7 +281,7 @@ const AdminSettings = () => {
             </div>
           </div>
 
-          {/* Right Column: Store Branches Management (7 cols) */}
+          {/* Cột phải: Quản lý chi nhánh cửa hàng (7 cột) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-surface-container-lowest border border-surface-container rounded-xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-surface-container">
@@ -374,7 +374,7 @@ const AdminSettings = () => {
         </div>
       )}
 
-      {/* Modal Add/Edit Branch */}
+      {/* Hộp thoại thêm/sửa chi nhánh */}
       {isBranchModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
           <div className="bg-surface-container-lowest border border-surface-container rounded-xl w-full max-w-lg shadow-2xl p-6 space-y-4">

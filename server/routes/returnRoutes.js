@@ -12,7 +12,7 @@ const { protect, authorize } = require('../middleware/auth');
 router.post('/', protect, createReturn);
 router.get('/my-returns', protect, getMyReturns);
 
-// Admin routes
+// Route quản trị
 router.get('/admin/all', protect, authorize('admin', 'staff'), getAllReturnsAdmin);
 router.post('/admin', protect, authorize('admin', 'staff'), createReturnAdmin);
 router.put('/:id', protect, authorize('admin', 'staff'), updateReturnStatus);

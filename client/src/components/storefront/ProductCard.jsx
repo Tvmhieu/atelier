@@ -15,7 +15,7 @@ const ProductCard = ({ product }) => {
     ? product.variants[selectedVariantIndex]
     : null;
 
-  // Primary image and optional hover secondary image
+  // Ảnh chính và ảnh phụ hiển thị khi rê chuột
   const primaryImage = (product.images && product.images[0]?.url) || 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800';
   const secondaryImage = (product.images && product.images[1]?.url) || primaryImage;
 
@@ -42,7 +42,7 @@ const ProductCard = ({ product }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* 4:5 Fixed Aspect Ratio Image Container */}
+      {/* Khung ảnh tỷ lệ cố định 4:5 */}
       <Link
         to={`/product/${product.slug || product._id}`}
         className="relative block w-full aspect-[4/5] overflow-hidden bg-surface-container rounded-t-2xl"
@@ -54,7 +54,7 @@ const ProductCard = ({ product }) => {
           loading="lazy"
         />
 
-        {/* Badges placed top-left */}
+        {/* Nhãn trạng thái đặt ở góc trên bên trái */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
           {isOutOfStock ? (
             <span className="border border-on-surface/20 bg-surface-container-lowest/90 text-on-surface-variant px-2.5 py-0.5 rounded-full text-[10px] font-label-caps uppercase tracking-wider">
@@ -81,10 +81,10 @@ const ProductCard = ({ product }) => {
           )}
         </div>
 
-        {/* Quick Size Selector & Add to Cart on hover */}
+        {/* Chọn nhanh kích cỡ & thêm vào giỏ khi rê chuột */}
         {!isOutOfStock && product.variants && product.variants.length > 0 && (
           <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 space-y-1.5 translate-y-1 group-hover:translate-y-0">
-            {/* Quick Size Chips */}
+            {/* Các nút chọn nhanh kích cỡ */}
             <div className="flex items-center justify-center gap-1 bg-surface-container-lowest/95 backdrop-blur-md py-1.5 px-2.5 border border-surface-container rounded-xl shadow-sm">
               <span className="text-[9px] font-label-caps text-outline uppercase mr-1">SIZE:</span>
               {Array.from(new Set(product.variants.map((v) => v.size))).map((size) => {
@@ -111,7 +111,7 @@ const ProductCard = ({ product }) => {
               })}
             </div>
 
-            {/* Quick Add Button */}
+            {/* Nút thêm nhanh vào giỏ */}
             <button
               onClick={handleQuickAdd}
               disabled={isAdding}
@@ -128,15 +128,15 @@ const ProductCard = ({ product }) => {
         )}
       </Link>
 
-      {/* Metadata Container */}
+      {/* Khung thông tin sản phẩm */}
       <div className="p-4 flex flex-col flex-1 justify-between space-y-2">
         <div>
-          {/* Brand Name in label-caps with gold tone */}
+          {/* Tên thương hiệu kiểu chữ in hoa màu vàng đồng */}
           <span className="block font-label-caps text-[10px] text-secondary uppercase tracking-widest font-semibold">
             {product.brand || 'ATELIER COUTURE'}
           </span>
 
-          {/* Product Name */}
+          {/* Tên sản phẩm */}
           <Link
             to={`/product/${product.slug || product._id}`}
             className="block font-medium text-on-surface text-body-md hover:text-secondary transition-colors mt-0.5 line-clamp-1"
@@ -145,7 +145,7 @@ const ProductCard = ({ product }) => {
           </Link>
         </div>
 
-        {/* Color Swatches (Square 20px matching Stitch specification) */}
+        {/* Ô chọn màu (hình vuông 20px theo đặc tả Stitch) */}
         {product.variants && product.variants.length > 0 && (
           <div className="flex items-center gap-1.5 py-1">
             {product.variants.slice(0, 4).map((variant, index) => (
@@ -173,7 +173,7 @@ const ProductCard = ({ product }) => {
           </div>
         )}
 
-        {/* Pricing */}
+        {/* Giá bán */}
         <div className="flex items-baseline gap-2 pt-1 border-t border-surface-container">
           <span className="font-label-numeric font-bold text-on-surface text-[15px]">
             {formatCurrency(currentVariant ? currentVariant.price : product.price)}

@@ -17,7 +17,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Search states
+  // Trạng thái tìm kiếm
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
@@ -25,21 +25,21 @@ const Navbar = () => {
   const searchInputRef = useRef(null);
   const searchContainerRef = useRef(null);
 
-  // Mobile menu & user dropdown states
+  // Trạng thái menu di động & menu người dùng
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
-  // Announcement rotation
+  // Chỉ số xoay vòng thông báo
   const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
 
-  // Store Settings (dynamic hotline)
+  // Cài đặt cửa hàng (hotline động)
   const [storeSettings, setStoreSettings] = useState(null);
 
-  // Order Tracking Quick Modal
+  // Hộp thoại tra cứu nhanh đơn hàng
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
   const [trackingCode, setTrackingCode] = useState('');
 
-  // Auto rotate announcement messages every 4.5 seconds
+  // Tự động xoay vòng thông báo mỗi 4,5 giây
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentMessageIndex((prev) => (prev + 1) % ANNOUNCEMENT_MESSAGES.length);
@@ -47,7 +47,7 @@ const Navbar = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Fetch store settings for hotline
+  // Lấy thông tin cài đặt cửa hàng cho hotline
   useEffect(() => {
     api.get('/settings/store')
       .then((res) => {
@@ -58,7 +58,7 @@ const Navbar = () => {
       .catch(() => {});
   }, []);
 
-  // Close menus on route change
+  // Đóng các menu khi chuyển trang
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsUserMenuOpen(false);
@@ -66,14 +66,14 @@ const Navbar = () => {
     setSearchResults([]);
   }, [location.pathname, location.search]);
 
-  // Focus search input when opened
+  // Tự động focus vào ô tìm kiếm khi mở
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
       setTimeout(() => searchInputRef.current?.focus(), 100);
     }
   }, [isSearchOpen]);
 
-  // Click outside to close search dropdown
+  // Đóng danh sách gợi ý tìm kiếm khi nhấp ra ngoài
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target)) {
@@ -84,7 +84,7 @@ const Navbar = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Debounced instant live search
+  // Tìm kiếm trực tiếp có debounce
   useEffect(() => {
     const term = searchQuery.trim();
     if (term.length < 2) {
@@ -132,10 +132,10 @@ const Navbar = () => {
     }
   };
 
-  // Current query params for active tab checking
+  // Tham số truy vấn hiện tại để kiểm tra tab đang chọn
   const queryParams = new URLSearchParams(location.search);
 
-  // Nav items: Clean luxury typography without distracting cheap badge pills
+  // Các mục điều hướng: chữ tinh giản sang trọng, không dùng nhãn pill gây rối mắt
   const navItems = [
     {
       label: 'Tất Cả',
@@ -183,10 +183,10 @@ const Navbar = () => {
 
   return (
     <>
-      {/* 1. Refined High-End Editorial Top Announcement Bar */}
+      {/* 1. Thanh thông báo đầu trang phong cách biên tập cao cấp */}
       <div className="bg-[#121111] text-[#e5e2e1] text-[11px] font-medium tracking-[0.14em] uppercase py-2 px-4 sm:px-8 border-b border-white/5 select-none transition-colors">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          {/* Left: Quality ethos & VIP Concierge Hotline */}
+          {/* Bên trái: Tuyên ngôn chất lượng & Hotline VIP */}
           <div className="hidden lg:flex items-center gap-3 text-white/60">
             <span className="text-secondary-fixed-dim font-medium tracking-[0.16em]">
               THIẾT KẾ ĐỘC QUYỀN • CHẤT LIỆU CAO CẤP
@@ -202,7 +202,7 @@ const Navbar = () => {
             </a>
           </div>
 
-          {/* Center: Subtle, smooth auto-rotating editorial message */}
+          {/* Ở giữa: Thông điệp biên tập tự động chuyển mượt mà */}
           <div className="mx-auto lg:mx-0 text-center text-[10px] sm:text-[11px] text-white/80 overflow-hidden h-4 flex items-center justify-center">
             <span
               key={currentMessageIndex}
@@ -212,7 +212,7 @@ const Navbar = () => {
             </span>
           </div>
 
-          {/* Right: Quick Utilities - Tra Cứu Đơn Hàng & Liên Hệ */}
+          {/* Bên phải: Tiện ích nhanh - Tra cứu đơn hàng & Liên hệ */}
           <div className="hidden lg:flex items-center gap-4 text-white/60 text-[11px]">
             <button
               onClick={() => setIsTrackingModalOpen(true)}
@@ -230,10 +230,10 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* 2. Main Sticky Header */}
+      {/* 2. Header chính cố định khi cuộn */}
       <header className="sticky top-0 left-0 right-0 z-40 bg-white border-b border-surface-container shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Left: Mobile hamburger & Brand Logo */}
+          {/* Bên trái: Nút menu di động & Logo thương hiệu */}
           <div className="flex items-center gap-3 sm:gap-6 flex-shrink-0">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -246,7 +246,7 @@ const Navbar = () => {
               </span>
             </button>
 
-            {/* Atelier Brand Logo */}
+            {/* Logo thương hiệu Atelier */}
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
               <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm sm:text-base tracking-widest border border-[#C5A880]/40 shadow-sm transition-transform group-hover:scale-105">
                 A
@@ -262,7 +262,7 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* Center: Desktop Navigation Links with Hẹn May Đo */}
+          {/* Ở giữa: Liên kết điều hướng trên desktop kèm Hẹn May Đo */}
           <nav className="hidden lg:flex items-center gap-5 xl:gap-7 h-full overflow-x-auto py-2">
             {navItems.map((item) => (
               <Link
@@ -279,9 +279,9 @@ const Navbar = () => {
             ))}
           </nav>
 
-          {/* Right Utilities: Search, Admin, Account, Cart */}
+          {/* Tiện ích bên phải: Tìm kiếm, Quản trị, Tài khoản, Giỏ hàng */}
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-            {/* Inline Quick Search with Live Suggestions */}
+            {/* Tìm kiếm nhanh trực tiếp kèm gợi ý sản phẩm */}
             <div className="relative" ref={searchContainerRef}>
               {isSearchOpen ? (
                 <div className="relative">
@@ -315,7 +315,7 @@ const Navbar = () => {
                     )}
                   </form>
 
-                  {/* Live Search Instant Dropdown */}
+                  {/* Danh sách gợi ý tìm kiếm tức thì */}
                   {searchResults.length > 0 && (
                     <div className="absolute left-0 right-0 mt-2 bg-surface-container-lowest border border-surface-container rounded-lg shadow-2xl py-2 z-50 animate-slide-down">
                       <div className="px-3 py-1.5 text-[10px] font-label-caps uppercase text-outline tracking-wider border-b border-surface-container">
@@ -371,7 +371,7 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* Admin Switch Portal if admin/staff */}
+            {/* Nút chuyển vào cổng Quản trị nếu là admin/nhân viên */}
             {isAdmin && (
               <Link
                 to={user?.role === 'staff' ? '/admin/orders' : '/admin'}
@@ -385,7 +385,7 @@ const Navbar = () => {
               </Link>
             )}
 
-            {/* Account Dropdown */}
+            {/* Menu thả xuống tài khoản */}
             <div className="relative">
               {user ? (
                 <div>
@@ -457,7 +457,7 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* Shopping Cart Button */}
+            {/* Nút giỏ hàng */}
             <button
               onClick={openCart}
               className="relative p-2 text-on-surface hover:text-secondary hover:bg-surface-container rounded transition-colors"
@@ -474,10 +474,10 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* 3. Mobile Navigation Drawer */}
+        {/* 3. Ngăn kéo điều hướng trên di động */}
         {isMobileMenuOpen && (
           <div className="lg:hidden bg-surface-container-lowest border-b border-surface-container-high px-6 py-6 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl animate-slide-down">
-            {/* Quick search input in mobile menu */}
+            {/* Ô tìm kiếm nhanh trong menu di động */}
             <form onSubmit={handleSearchSubmit} className="mb-4 flex items-center bg-surface-container px-3 py-2 rounded">
               <span className="material-symbols-outlined text-[18px] text-outline mr-2">search</span>
               <input
@@ -557,7 +557,7 @@ const Navbar = () => {
         )}
       </header>
 
-      {/* 4. Quick Order Tracking Modal */}
+      {/* 4. Hộp thoại tra cứu nhanh đơn hàng */}
       {isTrackingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/70 backdrop-blur-sm animate-fade-in">
           <div className="bg-surface-container-lowest max-w-md w-full rounded-xl border border-surface-container p-6 shadow-2xl relative animate-slide-down">

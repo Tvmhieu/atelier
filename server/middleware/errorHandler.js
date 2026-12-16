@@ -2,12 +2,12 @@ const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  // Log error for developers
+  // Ghi log lỗi phục vụ gỡ lỗi cho lập trình viên
   if (process.env.NODE_ENV !== 'test') {
     console.error('⚠️ [API Error]:', err);
   }
 
-  // Mongoose Bad ObjectId
+  // Lỗi ObjectId không hợp lệ của Mongoose
   if (err.name === 'CastError') {
     const message = `Không tìm thấy tài nguyên với ID: ${err.value}`;
     return res.status(404).json({
@@ -16,7 +16,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Mongoose Duplicate Key (E11000)
+  // Lỗi trùng khóa duy nhất của Mongoose (E11000)
   if (err.code === 11000) {
     const field = Object.keys(err.keyValue || {})[0] || 'trường';
     const message = `Giá trị của ${field} đã tồn tại trong hệ thống. Vui lòng chọn giá trị khác.`;
@@ -26,7 +26,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Mongoose Validation Error
+  // Lỗi kiểm tra hợp lệ dữ liệu của Mongoose
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map(val => val.message);
     return res.status(400).json({
@@ -36,7 +36,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // JWT Errors
+  // Lỗi xác thực JWT
   if (err.name === 'JsonWebTokenError') {
     return res.status(401).json({
       success: false,
@@ -51,7 +51,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Default server error
+  // Lỗi máy chủ mặc định
   res.status(error.statusCode || 500).json({
     success: false,
     message: error.message || 'Lỗi hệ thống máy chủ nội bộ.',

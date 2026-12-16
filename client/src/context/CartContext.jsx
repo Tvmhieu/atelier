@@ -11,7 +11,7 @@ export const CartProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [coupon, setCoupon] = useState(null);
 
-  // Fetch cart on mount or auth change
+  // Tải giỏ hàng khi khởi tạo hoặc khi trạng thái đăng nhập thay đổi
   const fetchCart = async () => {
     try {
       setLoading(true);
@@ -113,7 +113,7 @@ export const CartProvider = ({ children }) => {
     setCoupon(null);
   };
 
-  // Pricing calculations
+  // Tính toán giá trị đơn hàng
   const subtotal = cart.subtotal || 0;
   const shippingFee = subtotal >= 2000000 || subtotal === 0 ? 0 : 35000;
   const discountAmount = coupon ? coupon.discountAmount || 0 : 0;

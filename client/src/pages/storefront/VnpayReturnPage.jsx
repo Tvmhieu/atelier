@@ -6,7 +6,7 @@ import { formatCurrency } from '../../utils/formatters';
 const VnpayReturnPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [status, setStatus] = useState('verifying'); // 'verifying' | 'success' | 'failed'
+  const [status, setStatus] = useState('verifying'); // 'verifying' (đang xác thực) | 'success' (thành công) | 'failed' (thất bại)
   const [message, setMessage] = useState('Đang xác thực giao dịch từ cổng thanh toán VNPay...');
   const [order, setOrder] = useState(null);
   const [transactionNo, setTransactionNo] = useState('');

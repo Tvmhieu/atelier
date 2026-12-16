@@ -17,7 +17,7 @@ const AdminDashboard = () => {
   const [topProducts, setTopProducts] = useState(DEMO_PRODUCTS.slice(0, 4));
   const [loading, setLoading] = useState(false);
 
-  // Filter for SKU matrix on dashboard
+  // Bộ lọc cho ma trận SKU trên trang tổng quan
   const [skuFilterStatus, setSkuFilterStatus] = useState('all');
   const [skuSearch, setSkuSearch] = useState('');
 
@@ -58,7 +58,7 @@ const AdminDashboard = () => {
     fetchDashboardData();
   }, []);
 
-  // Filter SKU list locally if search query is typed
+  // Lọc danh sách SKU cục bộ khi người dùng nhập từ khóa tìm kiếm
   const filteredSKUs = skuList.filter((item) => {
     if (skuFilterStatus === 'low_stock' && item.stockStatus !== 'low_stock') return false;
     if (skuFilterStatus === 'out_of_stock' && item.stockStatus !== 'out_of_stock') return false;
@@ -76,7 +76,7 @@ const AdminDashboard = () => {
 
   return (
     <div className="flex flex-col w-full pb-16 space-y-8">
-      {/* Top Command & Perspective Banner matching Stitch code.html lines 6-29 */}
+      {/* Biểu ngữ điều hành trên cùng theo Stitch code.html dòng 6-29 */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -117,9 +117,9 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* KPI Metrics Cards (4 Metrics) matching Stitch code.html lines 31-134 */}
+      {/* Các thẻ chỉ số KPI (4 chỉ số) theo Stitch code.html dòng 31-134 */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        {/* Metric 1: Doanh Thu */}
+        {/* Chỉ số 1: Doanh Thu */}
         <div className="bg-surface-container-lowest p-6 rounded shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow border border-surface-container">
           <div className="flex items-start justify-between mb-4">
             <div>
@@ -151,7 +151,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Metric 2: Đơn Hàng Cần Xử Lý */}
+        {/* Chỉ số 2: Đơn Hàng Cần Xử Lý */}
         <div className="bg-surface-container-lowest p-6 rounded shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow border border-surface-container">
           <div className="flex items-start justify-between mb-2">
             <div>
@@ -188,7 +188,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Metric 3: Tình Trạng Tồn Kho */}
+        {/* Chỉ số 3: Tình Trạng Tồn Kho */}
         <div className="bg-surface-container-lowest p-6 rounded shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow border border-surface-container">
           <div className="flex items-start justify-between mb-2">
             <div>
@@ -225,7 +225,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Metric 4: Tỷ Lệ Đổi Trả */}
+        {/* Chỉ số 4: Tỷ Lệ Đổi Trả */}
         <div className="bg-surface-container-lowest p-6 rounded shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow border border-surface-container">
           <div className="flex items-start justify-between mb-2">
             <div>
@@ -252,9 +252,9 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Tồn Kho & Phân Loại Hàng Section */}
+      {/* Khu vực Tồn Kho & Phân Loại Hàng */}
       <div className="bg-surface-container-lowest rounded shadow-sm p-6 lg:p-8 space-y-6 border border-surface-container">
-        {/* Module Header */}
+        {/* Tiêu đề mô-đun */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2">
           <div>
             <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">
@@ -284,7 +284,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Filter Bar & Search Engine */}
+        {/* Thanh lọc & công cụ tìm kiếm */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 bg-surface-container-low rounded">
           <div className="md:col-span-5 flex items-center bg-surface-container-lowest px-3 py-2 rounded">
             <span className="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
@@ -356,7 +356,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Deep Data Table for SKU Variations */}
+        {/* Bảng dữ liệu chi tiết các biến thể SKU */}
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -485,7 +485,7 @@ const AdminDashboard = () => {
           </table>
         </div>
 
-        {/* Table Footer / Pagination */}
+        {/* Chân bảng / Phân trang */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-body-sm font-body-sm text-on-surface-variant border-t border-surface-container">
           <div>
             Hiển thị <span className="font-semibold text-on-surface">1 - {filteredSKUs.length}</span> trong tổng số{' '}
@@ -500,9 +500,9 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Lower Split Section: Order Processing Queue & Revenue Analysis matching Stitch lines 421-638 */}
+      {/* Phần chia đôi bên dưới: Hàng đợi xử lý đơn & Phân tích doanh thu theo Stitch dòng 421-638 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Recent Orders Queue (7 cols) */}
+        {/* Hàng đợi đơn hàng gần đây (7 cột) */}
         <div className="lg:col-span-7 bg-surface-container-lowest p-6 lg:p-8 rounded shadow-sm flex flex-col justify-between space-y-6 border border-surface-container">
           <div>
             <div className="flex items-center justify-between pb-3">
@@ -577,7 +577,7 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          {/* Carrier Pickup Notice */}
+          {/* Thông báo lịch lấy hàng của đơn vị vận chuyển */}
           <div className="bg-surface-container-low p-4 rounded flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-surface-container">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-secondary text-[24px]">local_shipping</span>
@@ -600,7 +600,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Category Revenue Mix & Top 5 Best Sellers (5 cols) */}
+        {/* Cơ cấu doanh thu theo danh mục & Top 5 bán chạy (5 cột) */}
         <div className="lg:col-span-5 bg-surface-container-lowest p-6 lg:p-8 rounded shadow-sm flex flex-col justify-between space-y-6 border border-surface-container">
           <div>
             <div className="pb-4">
@@ -612,7 +612,7 @@ const AdminDashboard = () => {
               </h3>
             </div>
 
-            {/* Revenue Breakdown Visual Bar */}
+            {/* Thanh trực quan tỷ trọng doanh thu */}
             <div className="space-y-3 mb-6">
               <div className="flex h-3 w-full rounded-full overflow-hidden bg-surface-container">
                 <div className="bg-primary" style={{ width: '42%' }} title="Áo Blazer: 42%"></div>
@@ -644,7 +644,7 @@ const AdminDashboard = () => {
               </div>
             </div>
 
-            {/* Top 5 Best Sellers List */}
+            {/* Danh sách Top 5 sản phẩm bán chạy */}
             <div>
               <span className="font-label-caps text-[11px] uppercase text-on-surface-variant tracking-wider block mb-3 font-semibold">
                 Top 5 Sản Phẩm Bán Chạy Trong Tuần

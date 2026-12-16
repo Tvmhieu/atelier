@@ -22,13 +22,13 @@ const ProductDetailPage = () => {
   const [actionMessage, setActionMessage] = useState(null);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
 
-  // Reviews state
+  // Trạng thái đánh giá
   const [reviews, setReviews] = useState([]);
   const [newRating, setNewRating] = useState(5);
   const [newComment, setNewComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
 
-  // Active accordion tab
+  // Tab chi tiết đang mở
   const [activeTab, setActiveTab] = useState('details');
 
   useEffect(() => {
@@ -45,7 +45,7 @@ const ProductDetailPage = () => {
             setSelectedVariant(firstAvailable);
           }
         } else {
-          // Fallback demo product
+          // Dữ liệu sản phẩm demo dự phòng
           const found = DEMO_PRODUCTS.find(p => p.slug === slugOrId || p._id === slugOrId) || DEMO_PRODUCTS[0];
           setProduct(found);
           setRelatedProducts(DEMO_PRODUCTS.filter(p => p.slug !== found.slug).slice(0, 4));
@@ -54,7 +54,7 @@ const ProductDetailPage = () => {
           }
         }
       } catch (err) {
-        // Fallback demo product
+        // Dùng sản phẩm mẫu dự phòng khi mất kết nối API
         const found = DEMO_PRODUCTS.find(p => p.slug === slugOrId || p._id === slugOrId) || DEMO_PRODUCTS[0];
         setProduct(found);
         setRelatedProducts(DEMO_PRODUCTS.filter(p => p.slug !== found.slug).slice(0, 4));
@@ -70,7 +70,7 @@ const ProductDetailPage = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [slugOrId]);
 
-  // Fetch reviews
+  // Tải danh sách đánh giá
   useEffect(() => {
     if (product?._id) {
       api.get(`/reviews/product/${product._id}`)
@@ -164,7 +164,7 @@ const ProductDetailPage = () => {
     ? product.images
     : [{ url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800' }];
 
-  // Distinct colors and sizes from variants
+  // Lọc danh sách màu sắc và kích cỡ từ các biến thể
   const distinctColors = Array.from(new Set(product.variants.map(v => v.colorName)))
     .map(name => product.variants.find(v => v.colorName === name));
 
@@ -173,7 +173,7 @@ const ProductDetailPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
-      {/* Toast Notice */}
+      {/* Thông báo nổi */}
       {actionMessage && (
         <div
           className={`fixed top-24 right-6 z-50 px-5 py-3 rounded shadow-xl font-label-caps text-body-sm uppercase flex items-center gap-2 animate-slide-down ${
@@ -189,7 +189,7 @@ const ProductDetailPage = () => {
         </div>
       )}
 
-      {/* Luxury Breadcrumbs */}
+      {/* Đường dẫn điều hướng */}
       <nav className="flex items-center gap-2 text-[11px] font-label-caps uppercase tracking-widest text-on-surface-variant">
         <Link to="/" className="hover:text-on-surface">Trang Chủ</Link>
         <span>/</span>
@@ -206,11 +206,11 @@ const ProductDetailPage = () => {
         <span className="text-secondary font-semibold truncate max-w-[200px]">{product.name}</span>
       </nav>
 
-      {/* Main Product Showcase Grid (7 cols Gallery + 5 cols Meta) */}
+      {/* Lưới hiển thị sản phẩm chính (7 cột ảnh + 5 cột thông tin) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left: Product Images Gallery (7 cols) */}
+        {/* Trái: Thư viện ảnh sản phẩm (7 cột) */}
         <div className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-4">
-          {/* Thumbnails list */}
+          {/* Danh sách ảnh thu nhỏ */}
           <div className="flex md:flex-col gap-3 overflow-x-auto md:w-24 flex-shrink-0">
             {images.map((img, idx) => (
               <button
@@ -228,7 +228,7 @@ const ProductDetailPage = () => {
             ))}
           </div>
 
-          {/* Large Main Image */}
+          {/* Ảnh chính kích thước lớn */}
           <div className="flex-1 aspect-[4/5] overflow-hidden bg-surface-container border border-surface-container relative group">
             <img
               src={images[selectedImageIndex]?.url || images[0].url}
@@ -238,7 +238,7 @@ const ProductDetailPage = () => {
           </div>
         </div>
 
-        {/* Right: Product Actions & Config (5 cols) */}
+        {/* Phải: Tùy chọn & Thao tác sản phẩm (5 cột) */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2 border-b border-surface-container-high pb-4">
             <span className="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-widest">
@@ -248,7 +248,7 @@ const ProductDetailPage = () => {
               {product.name}
             </h1>
 
-            {/* Ratings and Reviews summary */}
+            {/* Tóm tắt điểm đánh giá & nhận xét */}
             <div className="flex items-center gap-3 pt-1 text-body-sm">
               <div className="flex items-center text-secondary">
                 {[...Array(5)].map((_, i) => (
@@ -264,7 +264,7 @@ const ProductDetailPage = () => {
               </a>
             </div>
 
-            {/* Pricing */}
+            {/* Giá bán */}
             <div className="flex items-baseline gap-3 pt-3">
               <span className="font-headline-lg text-headline-lg font-bold text-on-surface">
                 {formatCurrency(selectedVariant ? selectedVariant.price : product.price)}
@@ -277,14 +277,14 @@ const ProductDetailPage = () => {
             </div>
           </div>
 
-          {/* Short Description */}
+          {/* Mô tả ngắn */}
           {product.shortDescription && (
             <p className="text-body-md text-on-surface-variant leading-relaxed">
               {product.shortDescription}
             </p>
           )}
 
-          {/* Color Selection (20px square swatches) */}
+          {/* Chọn phối màu (ô vuông) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-label-caps text-[11px] uppercase tracking-wider text-on-surface font-semibold">
@@ -313,7 +313,7 @@ const ProductDetailPage = () => {
             </div>
           </div>
 
-          {/* Size Selection */}
+          {/* Chọn kích cỡ */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-label-caps text-[11px] uppercase tracking-wider text-on-surface font-semibold">
@@ -353,7 +353,7 @@ const ProductDetailPage = () => {
             </div>
           </div>
 
-          {/* Live Inventory Status Alert matching Stitch backend logic */}
+          {/* Trạng thái tồn kho thực tế khớp với logic backend Stitch */}
           <div className="p-3 bg-surface-container-low rounded border border-surface-container text-body-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span
@@ -380,7 +380,7 @@ const ProductDetailPage = () => {
             </span>
           </div>
 
-          {/* Quantity Stepper & Action Buttons */}
+          {/* Bộ chọn số lượng & Nút thao tác */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center gap-4">
               <div className="flex items-center border border-surface-container-high rounded bg-surface-container-lowest">
@@ -425,7 +425,7 @@ const ProductDetailPage = () => {
             </button>
           </div>
 
-          {/* Value Propositions */}
+          {/* Cam kết giá trị dịch vụ */}
           <div className="grid grid-cols-3 gap-2 pt-4 border-t border-surface-container text-center text-body-sm text-on-surface-variant">
             <div className="p-2 bg-surface-container-low rounded">
               <span className="material-symbols-outlined text-secondary block mb-1">local_shipping</span>
@@ -443,7 +443,7 @@ const ProductDetailPage = () => {
         </div>
       </div>
 
-      {/* Accordion Tabs for Garment Details */}
+      {/* Các tab thông tin chi tiết trang phục */}
       <section className="bg-surface-container-lowest p-6 sm:p-8 border border-surface-container rounded space-y-6">
         <div className="flex border-b border-surface-container overflow-x-auto gap-8">
           <button
@@ -509,7 +509,7 @@ const ProductDetailPage = () => {
         )}
       </section>
 
-      {/* Customer Reviews Section */}
+      {/* Khu vực đánh giá của khách hàng */}
       <section id="reviews" className="bg-surface-container-lowest p-6 sm:p-8 border border-surface-container rounded space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-surface-container">
           <div>
@@ -522,7 +522,7 @@ const ProductDetailPage = () => {
           </div>
         </div>
 
-        {/* Reviews List */}
+        {/* Danh sách đánh giá */}
         <div className="space-y-6 divide-y divide-surface-container">
           {reviews.length === 0 ? (
             <p className="text-body-sm text-on-surface-variant py-4">Chưa có đánh giá nào cho thiết kế này. Hãy là người đầu tiên chia sẻ cảm nhận!</p>
@@ -557,7 +557,7 @@ const ProductDetailPage = () => {
           )}
         </div>
 
-        {/* Submit Review Form */}
+        {/* Biểu mẫu gửi đánh giá */}
         <form onSubmit={handleReviewSubmit} className="pt-6 border-t border-surface-container space-y-4">
           <h4 className="font-headline-sm text-body-lg font-semibold text-on-surface">
             Gửi Đánh Giá Của Bạn
@@ -597,7 +597,7 @@ const ProductDetailPage = () => {
         </form>
       </section>
 
-      {/* Related Products Carousel */}
+      {/* Sản phẩm liên quan */}
       {relatedProducts.length > 0 && (
         <section className="space-y-6">
           <div className="pb-3 border-b border-surface-container">
@@ -616,7 +616,7 @@ const ProductDetailPage = () => {
         </section>
       )}
 
-      {/* Size Guide Modal */}
+      {/* Cửa sổ hướng dẫn chọn size */}
       {isSizeGuideOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-lg w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container-high space-y-4">

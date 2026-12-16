@@ -1,8 +1,8 @@
 const Coupon = require('../models/Coupon');
 
 // @desc    Kiểm tra tính hợp lệ của mã giảm giá khi thanh toán
-// @route   POST /api/coupons/validate
-// @access  Public
+// @route   POST /api/coupons/validate — Kiểm tra mã giảm giá
+// @access  Công khai
 const validateCoupon = async (req, res, next) => {
   try {
     const { code, subtotal = 0 } = req.body;
@@ -79,8 +79,8 @@ const validateCoupon = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy danh sách toàn bộ mã giảm giá
-// @route   GET /api/coupons
-// @access  Public / Private
+// @route   GET /api/coupons — Lấy danh sách mã giảm giá
+// @access  Công khai / Nội bộ
 const getCoupons = async (req, res, next) => {
   try {
     const isAdmin = req.user && ['admin', 'staff'].includes(req.user.role);
@@ -99,8 +99,8 @@ const getCoupons = async (req, res, next) => {
 };
 
 // @desc    [Admin] Tạo mã giảm giá mới
-// @route   POST /api/coupons
-// @access  Private/Staff
+// @route   POST /api/coupons — Tạo mã giảm giá mới
+// @access  Nội bộ / Nhân viên
 const createCoupon = async (req, res, next) => {
   try {
     const {
@@ -152,8 +152,8 @@ const createCoupon = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật voucher
-// @route   PUT /api/coupons/:id
-// @access  Private/Staff
+// @route   PUT /api/coupons/:id — Cập nhật mã giảm giá
+// @access  Nội bộ / Nhân viên
 const updateCoupon = async (req, res, next) => {
   try {
     const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, {
@@ -176,8 +176,8 @@ const updateCoupon = async (req, res, next) => {
 };
 
 // @desc    [Admin] Xóa voucher
-// @route   DELETE /api/coupons/:id
-// @access  Private/Admin
+// @route   DELETE /api/coupons/:id — Xóa mã giảm giá
+// @access  Nội bộ / Quản trị
 const deleteCoupon = async (req, res, next) => {
   try {
     const coupon = await Coupon.findById(req.params.id);

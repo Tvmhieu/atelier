@@ -6,7 +6,7 @@ import { DEMO_DASHBOARD_STATS } from '../../utils/demoData';
 const AdminReports = () => {
   const [stats, setStats] = useState(DEMO_DASHBOARD_STATS);
   const [loading, setLoading] = useState(false);
-  const [period, setPeriod] = useState('month'); // 'week' | 'month' | 'quarter' | 'year'
+  const [period, setPeriod] = useState('month'); // 'week' | 'month' | 'quarter' | 'year' (tuần | tháng | quý | năm)
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -62,7 +62,7 @@ const AdminReports = () => {
         </div>
       </div>
 
-      {/* KPI Cards */}
+      {/* Các thẻ chỉ số KPI */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-2">
           <span className="text-[11px] font-label-caps uppercase text-secondary block font-bold">
@@ -113,9 +113,9 @@ const AdminReports = () => {
         </div>
       </div>
 
-      {/* Visual Analysis Section */}
+      {/* Khu vực phân tích trực quan */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Revenue by Category */}
+        {/* Doanh thu theo danh mục */}
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
           <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
             Cơ Cấu Doanh Thu Theo Ngành Hàng
@@ -140,7 +140,7 @@ const AdminReports = () => {
           </div>
         </div>
 
-        {/* Slow Moving Capital Tied Up */}
+        {/* Vốn đọng do hàng tồn kho chậm luân chuyển */}
         <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
           <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
             SKU Tồn Kho Lâu Ngày Gây Đọng Vốn
@@ -164,7 +164,7 @@ const AdminReports = () => {
         </div>
       </div>
 
-      {/* Profit by SKU Table */}
+      {/* Bảng lợi nhuận theo từng SKU */}
       <div className="bg-surface-container-lowest p-6 rounded border border-surface-container space-y-4">
         <h3 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
           Top SKU Có Lợi Nhuận Gộp Cao Nhất

@@ -4,8 +4,8 @@ const InventoryLog = require('../models/InventoryLog');
 const { generatePoNumber } = require('../utils/poHelper');
 
 // @desc    [Admin] Lấy danh sách phiếu nhập hàng
-// @route   GET /api/purchase-orders
-// @access  Private/Staff
+// @route   GET /api/purchase-orders — Lấy danh sách phiếu nhập hàng
+// @access  Nội bộ / Nhân viên
 const getPurchaseOrders = async (req, res, next) => {
   try {
     const { status } = req.query;
@@ -18,8 +18,8 @@ const getPurchaseOrders = async (req, res, next) => {
 };
 
 // @desc    [Admin] Tạo phiếu nhập hàng thủ công
-// @route   POST /api/purchase-orders
-// @access  Private/Staff
+// @route   POST /api/purchase-orders — Tạo phiếu nhập hàng thủ công
+// @access  Nội bộ / Nhân viên
 const createPurchaseOrder = async (req, res, next) => {
   try {
     const { supplierName, supplierContact, items, expectedDeliveryDate, note } = req.body;
@@ -75,8 +75,8 @@ const createPurchaseOrder = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật trạng thái phiếu nhập (khi 'received' sẽ tự động cộng tồn kho)
-// @route   PATCH /api/purchase-orders/:id/status
-// @access  Private/Staff
+// @route   PATCH /api/purchase-orders/:id/status — Cập nhật trạng thái phiếu nhập
+// @access  Nội bộ / Nhân viên
 const updatePurchaseOrderStatus = async (req, res, next) => {
   try {
     const { status } = req.body;

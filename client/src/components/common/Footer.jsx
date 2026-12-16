@@ -31,9 +31,9 @@ const Footer = () => {
   return (
     <footer className="bg-primary text-on-primary border-t border-surface-container-high/20 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Brand & Manifesto Grid */}
+        {/* Lưới thương hiệu & tuyên ngôn */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-surface-container-high/15">
-          {/* Brand Manifesto (4 cols) */}
+          {/* Tuyên ngôn thương hiệu (4 cột) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <span className="font-headline-md text-headline-md tracking-[0.2em] font-semibold text-on-primary uppercase">
@@ -45,7 +45,7 @@ const Footer = () => {
             </div>
             <p className="text-body-sm text-outline-variant leading-relaxed pr-4">
               {storeSettings?.footerNote ||
-                'Sinh ra từ sự giao thoa giữa nghệ thuật cắt may may đo đỉnh cao và phong cách Haute Modern tinh giản. Mỗi thiết kế của Atelier là một bản hòa tấu của cấu trúc phom dáng kiến trúc và chất liệu lụa, dạ thượng hạng.'}
+                'Sinh ra từ sự giao thoa giữa nghệ thuật may đo đỉnh cao và phong cách Haute Modern tinh giản. Mỗi thiết kế của Atelier là một bản hòa tấu của cấu trúc phom dáng kiến trúc và chất liệu lụa, dạ thượng hạng.'}
             </p>
             <div className="pt-2 text-[12px] font-label-caps tracking-widest text-secondary uppercase">
               • PARIS • MILAN • SÀI GÒN • HÀ NỘI
@@ -58,7 +58,7 @@ const Footer = () => {
             )}
           </div>
 
-          {/* Quick Collections (2 cols) */}
+          {/* Bộ sưu tập nhanh (2 cột) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="font-label-caps text-label-caps uppercase tracking-widest text-secondary font-bold">
               BỘ SƯU TẬP
@@ -92,7 +92,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Cửa Hàng & Chi Nhánh (3 cols) */}
+          {/* Cửa Hàng & Chi Nhánh (3 cột) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-label-caps text-label-caps uppercase tracking-widest text-secondary font-bold">
               HỆ THỐNG CỬA HÀNG
@@ -125,7 +125,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Concierge & Newsletter (3 cols) */}
+          {/* Tư vấn & bản tin (3 cột) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-label-caps text-label-caps uppercase tracking-widest text-secondary font-bold">
               ATELIER CONCIERGE
@@ -159,7 +159,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Sub-footer */}
+        {/* Phần chân trang phụ dưới cùng */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px] text-outline-variant">
           <div>
             © {new Date().getFullYear()} ATELIER HAUTE MODERN COUTURE. Tất cả quyền được bảo lưu.

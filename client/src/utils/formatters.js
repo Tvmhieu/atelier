@@ -1,10 +1,10 @@
-// Currency formatter for Vietnamese Dong
+// Định dạng tiền tệ Việt Nam Đồng
 export const formatCurrency = (amount) => {
   if (amount === null || amount === undefined || isNaN(amount)) return '0₫';
   return Number(amount).toLocaleString('vi-VN') + '₫';
 };
 
-// Date formatter
+// Định dạng ngày giờ
 export const formatDate = (dateString, includeTime = true) => {
   if (!dateString) return '';
   const date = new Date(dateString);
@@ -24,7 +24,7 @@ export const formatDate = (dateString, includeTime = true) => {
   return `${hours}:${minutes} ${day}/${month}/${year}`;
 };
 
-// Order status mapping with Stitch styles
+// Ánh xạ trạng thái đơn hàng theo phong cách Stitch
 export const getOrderStatusInfo = (status) => {
   switch (status) {
     case 'pending':
@@ -72,7 +72,7 @@ export const getOrderStatusInfo = (status) => {
   }
 };
 
-// Payment status info
+// Thông tin trạng thái thanh toán
 export const getPaymentStatusInfo = (status) => {
   switch (status) {
     case 'paid':
@@ -85,7 +85,7 @@ export const getPaymentStatusInfo = (status) => {
   }
 };
 
-// Payment method display
+// Hiển thị phương thức thanh toán
 export const getPaymentMethodLabel = (method) => {
   switch (method) {
     case 'vnpay':

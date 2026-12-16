@@ -5,7 +5,7 @@ const morgan = require('morgan');
 const { connectDB, checkDBStatus } = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
 
-// Route imports
+// Nhập các module route
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
@@ -25,19 +25,19 @@ const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
 
-// Middleware
+// Middleware cấu hình chung
 const allowedOrigins = process.env.CLIENT_URL
   ? process.env.CLIENT_URL.split(',').map(u => u.trim())
   : ['http://localhost:5173', 'http://localhost:3000', 'http://127.0.0.1:5173'];
 
 app.use(cors({
   origin: (origin, callback) => {
-    // allow requests with no origin (like mobile apps, curl, postman)
+    // Cho phép yêu cầu không có origin (như ứng dụng di động, curl, postman)
     if (!origin) return callback(null, true);
     if (allowedOrigins.indexOf(origin) !== -1 || allowedOrigins.includes('*')) {
       return callback(null, true);
     }
-    // Allow any localhost port in non-production for dev flexibility
+    // Cho phép mọi cổng localhost ở môi trường không phải production để linh hoạt khi phát triển
     if (process.env.NODE_ENV !== 'production' &&
       (/^http:\/\/localhost:\d+$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin))) {
       return callback(null, true);
@@ -54,7 +54,7 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
-// Health check endpoint
+// Endpoint kiểm tra trạng thái hệ thống
 app.get('/api/health', (req, res) => {
   const dbStatus = checkDBStatus();
   res.json({
@@ -69,7 +69,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// API Routes
+// Định tuyến API
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -87,7 +87,7 @@ app.use('/api/forecast', forecastRoutes);
 app.use('/api/purchase-orders', purchaseOrderRoutes);
 app.use('/api/payments', paymentRoutes);
 
-// 404 handler for unknown API routes
+// Xử lý 404 cho các route API không tồn tại
 app.use('/api/*', (req, res) => {
   res.status(404).json({
     success: false,
@@ -95,12 +95,12 @@ app.use('/api/*', (req, res) => {
   });
 });
 
-// Centralized error handling
+// Xử lý lỗi tập trung
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB
+// Kết nối tới MongoDB
 connectDB();
 
 const server = app.listen(PORT, '0.0.0.0', () => {
@@ -111,7 +111,7 @@ const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`======================================================\n`);
 });
 
-// Handle unhandled rejections
+// Xử lý các Promise bị từ chối chưa được bắt
 process.on('unhandledRejection', (err) => {
   console.error(`Unhandled Rejection: ${err.message}`);
 });

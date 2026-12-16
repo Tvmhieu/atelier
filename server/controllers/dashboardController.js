@@ -22,8 +22,8 @@ function getPeriodStartDate(period) {
 }
 
 // @desc    [Admin] Lấy dữ liệu tổng quan cho trang Dashboard & Báo cáo lợi nhuận
-// @route   GET /api/dashboard/stats
-// @access  Private/Staff
+// @route   GET /api/dashboard/stats — Lấy dữ liệu thống kê tổng quan
+// @access  Nội bộ / Nhân viên
 const getDashboardStats = async (req, res, next) => {
   try {
     const { period = 'month', category } = req.query;
@@ -116,7 +116,7 @@ const getDashboardStats = async (req, res, next) => {
     const grossProfit = totalRevenue - totalCostOfGoods;
     const profitMargin = totalRevenue > 0 ? Number(((grossProfit / totalRevenue) * 100).toFixed(1)) : 0;
 
-    // Order counts by status
+    // Đếm số lượng đơn hàng theo từng trạng thái
     const [pendingOrdersCount, packagingOrdersCount, shippingOrdersCount, completedOrdersCount, cancelledOrdersCount, totalOrders] =
       await Promise.all([
         Order.countDocuments({ ...orderMatch, orderStatus: 'pending' }),
@@ -132,7 +132,7 @@ const getDashboardStats = async (req, res, next) => {
     const averageOrderValue = orders.length > 0 ? Math.round(totalRevenue / orders.length) : 0;
     const cancelRate = totalOrders > 0 ? ((cancelledOrdersCount / totalOrders) * 100).toFixed(1) : '0.0';
 
-    // Inventory metrics
+    // Chỉ số tồn kho
     let totalStock = 0;
     let totalInventoryValue = 0;
     let lowStockCount = 0;
@@ -167,13 +167,13 @@ const getDashboardStats = async (req, res, next) => {
       ? Number((totalCostOfGoods / totalInventoryValue).toFixed(2))
       : 0;
 
-    // Customer & Returns
+    // Khách hàng & Yêu cầu đổi trả
     const totalCustomers = await User.countDocuments({ role: 'customer' });
     const returnMatch = fromDate ? { createdAt: { $gte: fromDate } } : {};
     const totalReturns = await Return.countDocuments(returnMatch);
     const returnRate = validOrdersCount > 0 ? ((totalReturns / validOrdersCount) * 100).toFixed(1) : '0.0';
 
-    // Recent orders & Top products
+    // Đơn hàng gần đây & Sản phẩm bán chạy nhất
     const recentOrders = await Order.find()
       .sort({ createdAt: -1 })
       .limit(5)
@@ -197,7 +197,7 @@ const getDashboardStats = async (req, res, next) => {
         color: palette[idx % palette.length]
       }));
 
-    // SKU Profit breakdown
+    // Phân tích lợi nhuận theo từng SKU
     const skuProfits = Array.from(skuSalesMap.values()).map(s => ({
       ...s,
       margin: s.revenue > 0 ? Number(((s.grossProfit / s.revenue) * 100).toFixed(1)) : 0

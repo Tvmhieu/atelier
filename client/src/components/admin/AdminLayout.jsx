@@ -9,7 +9,7 @@ const AdminLayout = () => {
   const [searchGlobal, setSearchGlobal] = useState('');
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
 
-  // Define all menu items with role permission (admin only vs all staff)
+  // Khai báo toàn bộ mục menu kèm quyền truy cập theo vai trò (chỉ admin vs toàn bộ nhân viên)
   const allNavItems = [
     { name: 'Dashboard', path: '/admin', icon: 'dashboard', end: true, adminOnly: true },
     { name: 'Quản lý Banner', path: '/admin/banners', icon: 'ad_units', adminOnly: true },
@@ -26,12 +26,12 @@ const AdminLayout = () => {
     { name: 'Báo cáo & Thống kê', path: '/admin/reports', icon: 'monitoring', adminOnly: true },
   ];
 
-  // If user is staff, completely hide admin-only items
+  // Nếu người dùng là nhân viên, ẩn hoàn toàn các mục chỉ dành cho admin
   const navItems = user?.role === 'staff'
     ? allNavItems.filter((item) => !item.adminOnly)
     : allNavItems;
 
-  // Route protection guard: If staff tries to access locked routes, redirect immediately to orders
+  // Bảo vệ route: nếu nhân viên cố truy cập route bị khóa, chuyển hướng ngay về trang đơn hàng
   const isStaff = user?.role === 'staff';
   const lockedPathsForStaff = ['/admin', '/admin/reports', '/admin/settings', '/admin/coupons', '/admin/banners'];
   const isCurrentPathLocked = isStaff && (
@@ -54,9 +54,9 @@ const AdminLayout = () => {
 
   return (
     <div className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex">
-      {/* Fixed Left Sidebar matching Stitch code.html lines 4-5 */}
+      {/* Thanh bên trái cố định theo bố cục Stitch code.html dòng 4-5 */}
       <aside className="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col py-6 overflow-y-auto border-r border-surface-container-high/30">
-        {/* Brand logo & role pill */}
+        {/* Logo thương hiệu & nhãn vai trò */}
         <div className="px-6 mb-8 flex items-center justify-between">
           <Link className="flex items-center gap-2.5" to={isStaff ? "/admin/orders" : "/admin"}>
             <div className="h-8 w-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm tracking-widest border border-[#C5A880]/40 shadow-sm">
@@ -73,7 +73,7 @@ const AdminLayout = () => {
           </span>
         </div>
 
-        {/* Navigation list */}
+        {/* Danh sách điều hướng */}
         <nav className="flex-1 px-3 space-y-1">
           {navItems.map((item) => {
             const isActive = item.end
@@ -97,7 +97,7 @@ const AdminLayout = () => {
           })}
         </nav>
 
-        {/* Bottom storefront switch */}
+        {/* Nút chuyển về giao diện cửa hàng ở đáy */}
         <div className="px-4 pt-4 mt-auto border-t border-surface-container">
           <Link
             className="flex items-center gap-2 px-3 py-2 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm rounded hover:bg-surface-container transition-colors"
@@ -109,11 +109,11 @@ const AdminLayout = () => {
         </div>
       </aside>
 
-      {/* Main Container offset by 72 (w-72) */}
+      {/* Khung nội dung chính thụt lề 72 (w-72) */}
       <div className="pl-72 w-full flex-1 flex flex-col min-h-screen">
-        {/* Fixed Top Header matching Stitch code.html lines 4 */}
+        {/* Header cố định trên cùng theo Stitch code.html dòng 4 */}
         <header className="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8 border-b border-surface-container">
-          {/* Search box */}
+          {/* Ô tìm kiếm */}
           <div className="flex items-center gap-4">
             <form onSubmit={handleGlobalSearch} className="flex items-center bg-surface-container-low px-3 py-1.5 rounded w-72">
               <span className="material-symbols-outlined text-outline text-[18px] mr-2">search</span>
@@ -127,7 +127,7 @@ const AdminLayout = () => {
             </form>
           </div>
 
-          {/* Right utilities & Admin profile */}
+          {/* Tiện ích bên phải & hồ sơ quản trị */}
           <div className="flex items-center gap-space-md">
             <button className="text-on-surface-variant hover:text-on-surface p-1 relative" type="button" title="Thông báo hệ thống">
               <span className="material-symbols-outlined">notifications</span>
@@ -137,7 +137,7 @@ const AdminLayout = () => {
               <span className="material-symbols-outlined">help</span>
             </button>
 
-            {/* Profile trigger */}
+            {/* Nút mở menu hồ sơ */}
             <div className="relative">
               <button
                 type="button"
@@ -189,7 +189,7 @@ const AdminLayout = () => {
           </div>
         </header>
 
-        {/* Main Content Area matching Stitch */}
+        {/* Vùng nội dung chính theo Stitch */}
         <main className="relative pt-16 w-full min-h-screen px-8 py-8 bg-surface flex-1">
           <Outlet />
         </main>

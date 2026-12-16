@@ -1,7 +1,7 @@
 const Cart = require('../models/Cart');
 const Product = require('../models/Product');
 
-// Helper to find or create cart for user or guest
+// Hàm hỗ trợ tìm hoặc tạo giỏ hàng cho người dùng hoặc khách vãng lai
 const getOrCreateCart = async (userId, guestSessionId) => {
   let cart;
   if (userId) {
@@ -19,8 +19,8 @@ const getOrCreateCart = async (userId, guestSessionId) => {
 };
 
 // @desc    Lấy giỏ hàng hiện tại
-// @route   GET /api/cart
-// @access  Public (Optional Auth)
+// @route   GET /api/cart — Lấy giỏ hàng hiện tại
+// @access  Công khai (tùy chọn đăng nhập)
 const getCart = async (req, res, next) => {
   try {
     const userId = req.user ? req.user._id : null;
@@ -46,7 +46,7 @@ const getCart = async (req, res, next) => {
       });
     }
 
-    // Refresh stock and current prices from products
+    // Cập nhật lại tồn kho và giá hiện tại từ sản phẩm
     let subtotal = 0;
     let totalItems = 0;
     const validItems = [];
@@ -89,8 +89,8 @@ const getCart = async (req, res, next) => {
 };
 
 // @desc    Thêm sản phẩm vào giỏ hàng
-// @route   POST /api/cart/add
-// @access  Public (Optional Auth)
+// @route   POST /api/cart/add — Thêm sản phẩm vào giỏ hàng
+// @access  Công khai (tùy chọn đăng nhập)
 const addToCart = async (req, res, next) => {
   try {
     const { productId, sku, colorName, size, quantity = 1 } = req.body;
@@ -136,7 +136,7 @@ const addToCart = async (req, res, next) => {
       });
     }
 
-    // Check if variant already exists in cart
+    // Kiểm tra biến thể đã có trong giỏ hàng chưa
     const existingIndex = cart.items.findIndex(item => item.sku === sku);
     if (existingIndex > -1) {
       const newQty = cart.items[existingIndex].quantity + Number(quantity);
@@ -178,8 +178,8 @@ const addToCart = async (req, res, next) => {
 };
 
 // @desc    Cập nhật số lượng sản phẩm trong giỏ hàng
-// @route   PUT /api/cart/update
-// @access  Public (Optional Auth)
+// @route   PUT /api/cart/update — Cập nhật số lượng sản phẩm trong giỏ
+// @access  Công khai (tùy chọn đăng nhập)
 const updateCartItem = async (req, res, next) => {
   try {
     const { sku, quantity } = req.body;
@@ -203,7 +203,7 @@ const updateCartItem = async (req, res, next) => {
     if (quantity <= 0) {
       cart.items.splice(itemIndex, 1);
     } else {
-      // Check stock
+      // Kiểm tra tồn kho
       const product = await Product.findById(cart.items[itemIndex].product);
       if (product) {
         const variant = product.variants.find(v => v.sku === sku);
@@ -233,8 +233,8 @@ const updateCartItem = async (req, res, next) => {
 };
 
 // @desc    Xóa sản phẩm khỏi giỏ hàng
-// @route   DELETE /api/cart/item/:sku
-// @access  Public (Optional Auth)
+// @route   DELETE /api/cart/item/:sku — Xóa sản phẩm khỏi giỏ hàng
+// @access  Công khai (tùy chọn đăng nhập)
 const removeCartItem = async (req, res, next) => {
   try {
     const { sku } = req.params;
@@ -260,8 +260,8 @@ const removeCartItem = async (req, res, next) => {
 };
 
 // @desc    Xóa toàn bộ giỏ hàng
-// @route   DELETE /api/cart/clear
-// @access  Public (Optional Auth)
+// @route   DELETE /api/cart/clear — Xóa toàn bộ giỏ hàng
+// @access  Công khai (tùy chọn đăng nhập)
 const clearCart = async (req, res, next) => {
   try {
     const userId = req.user ? req.user._id : null;

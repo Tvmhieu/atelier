@@ -25,7 +25,7 @@ const CheckoutPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
 
-  // Autofill user info if logged in
+  // Tự động điền thông tin người dùng nếu đã đăng nhập
   useEffect(() => {
     if (user) {
       const defaultAddr = user.addresses?.find(a => a.isDefault) || user.addresses?.[0];
@@ -60,7 +60,7 @@ const CheckoutPage = () => {
     e.preventDefault();
     setErrorMessage(null);
 
-    // Validation
+    // Kiểm tra dữ liệu hợp lệ
     if (!formData.fullName.trim() || !formData.phone.trim() || !formData.street.trim() || !formData.district.trim()) {
       setErrorMessage('Vui lòng điền đầy đủ họ tên, số điện thoại và địa chỉ giao hàng.');
       return;
@@ -99,7 +99,7 @@ const CheckoutPage = () => {
       const res = await api.post('/orders', orderPayload);
 
       if (res.success && res.order) {
-        // Clear cart in state
+        // Xóa giỏ hàng sau khi đặt đơn
         await clearCart();
 
         // Nếu chọn VNPay -> tạo URL thanh toán VNPay Sandbox và chuyển hướng sang cổng thanh toán
@@ -111,7 +111,7 @@ const CheckoutPage = () => {
           }
         }
 
-        // Navigate to Order Success confirmation page
+        // Chuyển hướng sang trang xác nhận đặt hàng thành công
         navigate(`/order-success/${res.order.orderNumber.replace('#', '')}`, {
           state: { order: res.order }
         });
@@ -142,9 +142,9 @@ const CheckoutPage = () => {
       )}
 
       <form onSubmit={handleSubmitOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left: Shipping Details & Payment Option (7 cols) */}
+        {/* Trái: Thông tin giao hàng & Phương thức thanh toán (7 cột) */}
         <div className="lg:col-span-7 space-y-8">
-          {/* Section 1: Customer Information */}
+          {/* Phần 1: Thông tin khách hàng */}
           <div className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-surface-container">
               <h2 className="font-headline-sm text-headline-sm uppercase font-semibold text-on-surface">
@@ -282,14 +282,14 @@ const CheckoutPage = () => {
             </div>
           </div>
 
-          {/* Section 2: Payment Method Selection */}
+          {/* Phần 2: Chọn phương thức thanh toán */}
           <div className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-4">
             <h2 className="font-headline-sm text-headline-sm uppercase font-semibold text-on-surface pb-3 border-b border-surface-container">
               2. Phương Thức Thanh Toán
             </h2>
 
             <div className="space-y-3">
-              {/* COD Option */}
+              {/* Tùy chọn COD */}
               <label
                 className={`flex items-start gap-3 p-4 rounded border cursor-pointer transition-colors ${
                   paymentMethod === 'cod'
@@ -318,7 +318,7 @@ const CheckoutPage = () => {
                 </div>
               </label>
 
-              {/* VNPay QR Option */}
+              {/* Tùy chọn VNPay QR */}
               <label
                 className={`flex items-start gap-3 p-4 rounded border cursor-pointer transition-colors ${
                   paymentMethod === 'vnpay'
@@ -347,7 +347,7 @@ const CheckoutPage = () => {
                 </div>
               </label>
 
-              {/* Bank Transfer Option */}
+              {/* Tùy chọn chuyển khoản ngân hàng */}
               <label
                 className={`flex items-start gap-3 p-4 rounded border cursor-pointer transition-colors ${
                   paymentMethod === 'bank_transfer'
@@ -379,7 +379,7 @@ const CheckoutPage = () => {
           </div>
         </div>
 
-        {/* Right: Order Summary Preview (5 cols) */}
+        {/* Phải: Tóm tắt đơn hàng (5 cột) */}
         <div className="lg:col-span-5 bg-surface-container-lowest border border-surface-container rounded p-6 space-y-6 sticky top-28">
           <h2 className="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-widest pb-3 border-b border-surface-container">
             ĐƠN HÀNG CỦA QUÝ KHÁCH ({cart.totalItems})

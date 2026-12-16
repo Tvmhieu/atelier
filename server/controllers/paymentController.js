@@ -23,7 +23,7 @@ async function finalizePrepaidOrder(order, notePrefix, actorName) {
 }
 
 function formatVnpDate(date) {
-  // GMT+7 (Vietnam timezone) YYYYMMDDHHmmss
+  // Múi giờ GMT+7 (Việt Nam), định dạng YYYYMMDDHHmmss
   const vnTime = new Date(date.getTime() + 7 * 60 * 60 * 1000);
   const pad = (n) => String(n).padStart(2, '0');
   return (
@@ -58,8 +58,8 @@ function signVnpayData(signData, secretKey) {
 }
 
 // @desc    Tạo URL thanh toán VNPay Sandbox cho đơn hàng
-// @route   POST /api/payments/vnpay/create
-// @access  Public (Optional Auth)
+// @route   POST /api/payments/vnpay/create — Tạo URL thanh toán VNPay
+// @access  Công khai (tùy chọn đăng nhập)
 const createVnpayPaymentUrl = async (req, res, next) => {
   try {
     const { orderId, orderNumber } = req.body;
@@ -134,8 +134,8 @@ const createVnpayPaymentUrl = async (req, res, next) => {
 };
 
 // @desc    Xác thực chữ ký khi VNPay redirect về vnp_ReturnUrl & cập nhật đơn hàng
-// @route   GET /api/payments/vnpay/verify
-// @access  Public
+// @route   GET /api/payments/vnpay/verify — Xác thực kết quả trả về từ VNPay
+// @access  Công khai
 const verifyVnpayReturn = async (req, res, next) => {
   try {
     const secretKey = process.env.VNP_HASH_SECRET;
@@ -208,8 +208,8 @@ const verifyVnpayReturn = async (req, res, next) => {
 };
 
 // @desc    IPN Webhook cho VNPay khi chạy trên domain public
-// @route   GET /api/payments/vnpay/ipn
-// @access  Public
+// @route   GET /api/payments/vnpay/ipn — Webhook IPN của VNPay
+// @access  Công khai
 const vnpayIpn = async (req, res) => {
   try {
     const secretKey = process.env.VNP_HASH_SECRET;

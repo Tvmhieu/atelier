@@ -1,5 +1,5 @@
-// Demo fallback data matching Google Stitch export
-// Used seamlessly when MongoDB is not yet connected so the user can experience the full demo immediately!
+// Dữ liệu demo dự phòng khớp với bản xuất Google Stitch
+// Tự động sử dụng khi chưa kết nối MongoDB để người dùng trải nghiệm đầy đủ bản demo ngay lập tức!
 
 export const DEMO_CATEGORIES = [
   {
@@ -593,7 +593,7 @@ export const DEMO_PRODUCTS = [
   }
 ];
 
-// Helper to filter demo products locally when backend is offline
+// Hàm hỗ trợ lọc sản phẩm demo cục bộ khi backend ngoại tuyến
 export const filterDemoProducts = (allProducts, searchParams) => {
   const categoryParam = searchParams.get('category') || '';
   const searchParam = searchParams.get('search') || '';
@@ -608,7 +608,7 @@ export const filterDemoProducts = (allProducts, searchParams) => {
 
   let list = [...allProducts];
 
-  // 1. Category
+  // 1. Danh mục
   if (categoryParam) {
     list = list.filter((p) => {
       const pCatSlug = p.category?.slug || '';
@@ -617,7 +617,7 @@ export const filterDemoProducts = (allProducts, searchParams) => {
     });
   }
 
-  // 2. Gender (Unisex items match both Men and Women, or strictly Unisex)
+  // 2. Giới tính (Sản phẩm Unisex khớp cả Nam và Nữ, hoặc chỉ Unisex)
   if (genderParam && genderParam !== 'all') {
     if (genderParam === 'unisex') {
       list = list.filter((p) => p.gender === 'unisex');
@@ -626,13 +626,13 @@ export const filterDemoProducts = (allProducts, searchParams) => {
     }
   }
 
-  // 3. Collection
+  // 3. Bộ sưu tập
   if (collectionParam) {
     const q = collectionParam.toLowerCase();
     list = list.filter((p) => p.collectionName?.toLowerCase().includes(q));
   }
 
-  // 4. Search text
+  // 4. Từ khóa tìm kiếm
   if (searchParam) {
     const q = searchParam.toLowerCase().trim();
     list = list.filter((p) =>
@@ -643,18 +643,18 @@ export const filterDemoProducts = (allProducts, searchParams) => {
     );
   }
 
-  // 5. Color
+  // 5. Màu sắc
   if (colorParam) {
     const q = colorParam.toLowerCase();
     list = list.filter((p) => p.variants?.some((v) => v.colorName?.toLowerCase().includes(q)));
   }
 
-  // 6. Size
+  // 6. Kích cỡ
   if (sizeParam) {
     list = list.filter((p) => p.variants?.some((v) => v.size?.toLowerCase() === sizeParam.toLowerCase()));
   }
 
-  // 7. Price
+  // 7. Khoảng giá
   if (minPriceParam) {
     list = list.filter((p) => p.price >= Number(minPriceParam));
   }
@@ -662,12 +662,12 @@ export const filterDemoProducts = (allProducts, searchParams) => {
     list = list.filter((p) => p.price <= Number(maxPriceParam));
   }
 
-  // 8. Availability
+  // 8. Tình trạng tồn kho
   if (availabilityParam === 'in_stock') {
     list = list.filter((p) => p.variants?.some((v) => v.stock > 0));
   }
 
-  // 9. Sorting
+  // 9. Sắp xếp
   if (sortParam === 'price_asc') {
     list.sort((a, b) => a.price - b.price);
   } else if (sortParam === 'price_desc') {
@@ -973,7 +973,7 @@ export const DEMO_ORDERS = [
   }
 ];
 
-// Flat Inventory Matrix generated directly from DEMO_PRODUCTS
+// Ma trận tồn kho phẳng được tạo trực tiếp từ DEMO_PRODUCTS
 export const DEMO_INVENTORY_ITEMS = DEMO_PRODUCTS.flatMap((p) =>
   p.variants.map((v) => {
     const availableStock = Math.max(0, (v.stock || 0) - (v.reservedStock || 0));
@@ -1003,7 +1003,7 @@ export const DEMO_INVENTORY_ITEMS = DEMO_PRODUCTS.flatMap((p) =>
   })
 );
 
-// Demo Customers matching orders
+// Khách hàng demo khớp với đơn hàng
 export const DEMO_CUSTOMERS = [
   {
     _id: 'usr_c1',
@@ -1103,7 +1103,7 @@ export const DEMO_CUSTOMERS = [
   }
 ];
 
-// Demo Coupons
+// Mã giảm giá demo
 export const DEMO_COUPONS = [
   {
     _id: 'cp_1',
@@ -1172,7 +1172,7 @@ export const DEMO_COUPONS = [
   }
 ];
 
-// Demo Return Requests
+// Yêu cầu đổi trả demo
 export const DEMO_RETURNS = [
   {
     _id: 'ret_1',
@@ -1212,7 +1212,7 @@ export const DEMO_RETURNS = [
   }
 ];
 
-// Demo Banners matching storefront
+// Banner demo khớp với cửa hàng
 export const DEMO_BANNERS = [
   {
     _id: 'ban_1',
@@ -1252,11 +1252,11 @@ export const DEMO_BANNERS = [
   }
 ];
 
-// Connected Dashboard Statistics that perfectly match the above datasets
+// Số liệu thống kê Dashboard đồng bộ hoàn toàn với các tập dữ liệu trên
 export const DEMO_DASHBOARD_STATS = {
   totalRevenue: 1845200000,
   todayRevenue: 32250000,
-  pendingOrders: 2, // #ORD-9821, #ORD-9820
+  pendingOrders: 2, // Mã đơn chờ: #ORD-9821, #ORD-9820
   orderBreakdown: {
     total: 142,
     completed: 136,

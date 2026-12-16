@@ -105,7 +105,7 @@ const AdminAppointments = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Quý khách có chắc muốn xóa lịch hẹn này?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn xóa lịch hẹn này?')) return;
     try {
       const data = await api.delete(`/appointments/${id}`);
       if (data.success) {
@@ -118,7 +118,7 @@ const AdminAppointments = () => {
 
   return (
     <div className="p-8 space-y-6 max-w-7xl mx-auto">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-surface-container">
         <div>
           <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-1">
@@ -142,7 +142,7 @@ const AdminAppointments = () => {
         </div>
       </div>
 
-      {/* Filter Tabs */}
+      {/* Các tab lọc trạng thái */}
       <div className="flex flex-wrap items-center gap-2">
         {[
           { key: 'all', label: 'Tất cả lịch hẹn' },
@@ -166,7 +166,7 @@ const AdminAppointments = () => {
         ))}
       </div>
 
-      {/* Overdue Alert Banner */}
+      {/* Biểu ngữ cảnh báo quá hẹn */}
       {overdueCount > 0 && (
         <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 shadow-sm">
           <span className="material-symbols-outlined text-[22px] text-rose-600">warning</span>
@@ -177,7 +177,7 @@ const AdminAppointments = () => {
         </div>
       )}
 
-      {/* List / Table */}
+      {/* Danh sách / Bảng */}
       <div className="bg-surface-container-lowest border border-surface-container rounded-lg overflow-hidden shadow-sm">
         {loading ? (
           <div className="py-20 text-center text-outline">
@@ -294,7 +294,7 @@ const AdminAppointments = () => {
         )}
       </div>
 
-      {/* Modal Detail & Process */}
+      {/* Hộp thoại chi tiết & xử lý */}
       {isModalOpen && selectedAppointment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
           <div className="bg-surface-container-lowest border border-surface-container rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-6">
@@ -315,7 +315,7 @@ const AdminAppointments = () => {
               </button>
             </div>
 
-            {/* Customer Info Box */}
+            {/* Khung thông tin khách hàng */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-surface-container-low p-4 rounded-lg">
               <div>
                 <p className="text-[11px] font-label-caps uppercase text-outline">Khách hàng</p>
@@ -330,12 +330,15 @@ const AdminAppointments = () => {
                 </p>
                 <p className="text-body-sm text-on-surface-variant">Cửa hàng: {selectedAppointment.storeBranch}</p>
                 <p className="text-body-sm text-secondary font-medium">
-                  Hẹn lúc: {selectedAppointment.preferredTime} - {selectedAppointment.preferredDate}
+                  Hẹn lúc: {selectedAppointment.preferredTime} •{' '}
+                  {typeof selectedAppointment.preferredDate === 'string'
+                    ? selectedAppointment.preferredDate.slice(0, 10)
+                    : new Date(selectedAppointment.preferredDate).toLocaleDateString('vi-VN')}
                 </p>
               </div>
             </div>
 
-            {/* Customer Notes */}
+            {/* Ghi chú của khách hàng */}
             {selectedAppointment.notes && (
               <div className="bg-surface-container-low/60 p-4 rounded-lg border border-surface-container">
                 <p className="text-[11px] font-label-caps uppercase text-outline mb-1">Ghi chú từ khách hàng:</p>
@@ -343,7 +346,7 @@ const AdminAppointments = () => {
               </div>
             )}
 
-            {/* Update Form */}
+            {/* Biểu mẫu cập nhật */}
             <form onSubmit={handleUpdate} className="space-y-4 pt-2">
               <h3 className="font-headline-sm text-headline-sm uppercase text-secondary font-semibold">
                 Cập Nhật Tiến Độ & Xử Lý

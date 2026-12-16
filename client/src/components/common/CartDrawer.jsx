@@ -25,7 +25,7 @@ const CartDrawer = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Dimmed Backdrop */}
+      {/* Lớp nền mờ */}
       <div
         className="absolute inset-0 bg-primary/60 backdrop-blur-sm transition-opacity"
         onClick={closeCart}
@@ -33,7 +33,7 @@ const CartDrawer = () => {
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-md bg-surface-container-lowest shadow-2xl flex flex-col">
-          {/* Drawer Header */}
+          {/* Tiêu đề ngăn kéo giỏ hàng */}
           <div className="p-6 border-b border-surface-container-high flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="font-headline-sm text-headline-sm font-semibold uppercase text-on-surface tracking-wider">
@@ -52,7 +52,7 @@ const CartDrawer = () => {
             </button>
           </div>
 
-          {/* Free Shipping Progress Indicator */}
+          {/* Thanh tiến trình miễn phí vận chuyển */}
           <div className="px-6 py-3 bg-surface-container-low border-b border-surface-container text-body-sm">
             {remainingForFreeShipping > 0 ? (
               <p className="text-[13px] text-on-surface mb-1.5">
@@ -72,7 +72,7 @@ const CartDrawer = () => {
             </div>
           </div>
 
-          {/* Items List */}
+          {/* Danh sách sản phẩm */}
           <div className="flex-1 overflow-y-auto p-6 divide-y divide-surface-container">
             {cart.items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
@@ -98,7 +98,7 @@ const CartDrawer = () => {
             ) : (
               cart.items.map((item) => (
                 <div key={item.sku} className="py-4 flex gap-4">
-                  {/* Item Image */}
+                  {/* Ảnh sản phẩm */}
                   <img
                     src={
                       (item.product && item.product.images && item.product.images[0]?.url) ||
@@ -108,7 +108,7 @@ const CartDrawer = () => {
                     className="w-20 h-24 object-cover rounded bg-surface-container flex-shrink-0"
                   />
 
-                  {/* Item Details */}
+                  {/* Chi tiết sản phẩm */}
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div>
                       <div className="flex items-start justify-between gap-2">
@@ -137,7 +137,7 @@ const CartDrawer = () => {
                       </div>
                     </div>
 
-                    {/* Price and Quantity Stepper */}
+                    {/* Giá và nút tăng giảm số lượng */}
                     <div className="flex items-center justify-between mt-2 pt-1">
                       <div className="flex items-center border border-surface-container-high rounded overflow-hidden">
                         <button
@@ -167,7 +167,7 @@ const CartDrawer = () => {
             )}
           </div>
 
-          {/* Drawer Footer with Subtotal and CTAs */}
+          {/* Chân ngăn kéo kèm tạm tính và nút thao tác */}
           {cart.items.length > 0 && (
             <div className="p-6 bg-surface-container-low border-t border-surface-container space-y-4">
               <div className="flex items-baseline justify-between">

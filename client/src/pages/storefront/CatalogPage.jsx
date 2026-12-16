@@ -8,7 +8,7 @@ import { DEMO_PRODUCTS, DEMO_CATEGORIES, filterDemoProducts } from '../../utils/
 const CatalogPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Filter States initialized from URL params
+  // Khởi tạo trạng thái bộ lọc từ tham số URL
   const categoryParam = searchParams.get('category') || '';
   const collectionParam = searchParams.get('collection') || '';
   const searchParam = searchParams.get('search') || '';
@@ -28,7 +28,7 @@ const CatalogPage = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  // Load Categories once
+  // Tải danh sách danh mục một lần
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -45,7 +45,7 @@ const CatalogPage = () => {
     fetchCategories();
   }, []);
 
-  // Fetch Products whenever search params change
+  // Tải danh sách sản phẩm mỗi khi tham số tìm kiếm thay đổi
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -78,7 +78,7 @@ const CatalogPage = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [searchParams]);
 
-  // Update a single filter in URL
+  // Cập nhật một tiêu chí lọc vào URL
   const updateFilter = (key, value) => {
     const newParams = new URLSearchParams(searchParams);
     if (value && value !== 'all') {
@@ -86,11 +86,11 @@ const CatalogPage = () => {
     } else {
       newParams.delete(key);
     }
-    newParams.set('page', '1'); // Reset to page 1 on filter change
+    newParams.set('page', '1'); // Đặt lại về trang 1 khi thay đổi bộ lọc
     setSearchParams(newParams);
   };
 
-  // Update min/max price range together in URL
+  // Cập nhật đồng thời khoảng giá tối thiểu/tối đa vào URL
   const updatePriceFilter = (min, max) => {
     const newParams = new URLSearchParams(searchParams);
     if (min) newParams.set('minPrice', String(min));
@@ -116,12 +116,12 @@ const CatalogPage = () => {
     { label: 'Trên 7.000.000₫', min: '7000000', max: '' },
   ];
 
-  // Clear all filters
+  // Xóa toàn bộ bộ lọc
   const clearAllFilters = () => {
     setSearchParams(new URLSearchParams());
   };
 
-  // Active filter count
+  // Danh sách bộ lọc đang áp dụng
   const activeFilters = [
     categoryParam && { label: `Danh mục: ${categories.find(c => c.slug === categoryParam)?.name || categoryParam}`, key: 'category' },
     collectionParam && { label: `BST: ${collectionParam}`, key: 'collection' },
@@ -136,7 +136,7 @@ const CatalogPage = () => {
     sizeParam && { label: `Size: ${sizeParam}`, key: 'size' },
     availabilityParam && { label: `Tình trạng: ${availabilityParam === 'in_stock' ? 'Còn hàng' : availabilityParam}`, key: 'availability' },
     (minPriceParam || maxPriceParam) && {
-      label: `Giá: ${minPriceParam ? formatCurrency(minPriceParam) : '0'} - ${maxPriceParam ? formatCurrency(maxPriceParam) : 'Max'}`,
+      label: `Giá: ${minPriceParam ? formatCurrency(minPriceParam) : '0₫'} - ${maxPriceParam ? formatCurrency(maxPriceParam) : 'Trở lên'}`,
       key: 'price'
     }
   ].filter(Boolean);
@@ -151,7 +151,7 @@ const CatalogPage = () => {
 
   const sizesList = ['XS', 'S', 'M', 'L', 'XL', 'FreeSize'];
 
-  // Dynamic Page Title
+  // Tiêu đề trang động
   const getPageTitle = () => {
     if (categoryParam) {
       return categories.find(c => c.slug === categoryParam)?.name || 'Bộ Sưu Tập May Đo';
@@ -176,7 +176,7 @@ const CatalogPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      {/* Header & Luxury Breadcrumbs */}
+      {/* Tiêu đề & Đường dẫn điều hướng */}
       <div className="mb-8 space-y-2">
         <div className="flex items-center gap-2 text-[11px] font-label-caps uppercase tracking-widest text-secondary">
           <span>ATELIER ARCHIVE</span>
@@ -191,9 +191,9 @@ const CatalogPage = () => {
         </p>
       </div>
 
-      {/* Main Layout Grid: Sidebar (3 cols) + Product List (9 cols) */}
+      {/* Bố cục chính: Thanh lọc bên trái (3 cột) + Danh sách sản phẩm (9 cột) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Desktop Filter Sidebar */}
+        {/* Thanh bộ lọc trên máy tính */}
         <aside className="hidden lg:block lg:col-span-3 bg-surface-container-lowest p-4 border border-surface-container space-y-3 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
           <div className="flex items-center justify-between pb-2 border-b border-surface-container">
             <span className="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-wider">
@@ -240,7 +240,7 @@ const CatalogPage = () => {
             </div>
           </div>
 
-          {/* Category Filter */}
+          {/* Bộ lọc danh mục */}
           <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Danh Mục Sản Phẩm
@@ -272,7 +272,7 @@ const CatalogPage = () => {
             </div>
           </div>
 
-          {/* Color Swatch Filter (Square 20px) */}
+          {/* Bộ lọc màu sắc (ô vuông 20px) */}
           <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Sắc Độ & Tông Màu
@@ -295,7 +295,7 @@ const CatalogPage = () => {
             </div>
           </div>
 
-          {/* Size Filter */}
+          {/* Bộ lọc kích cỡ */}
           <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Kích Cỡ (Size)
@@ -318,7 +318,7 @@ const CatalogPage = () => {
             </div>
           </div>
 
-          {/* Availability Filter */}
+          {/* Bộ lọc tình trạng còn hàng */}
           <div className="space-y-1.5 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Tình Trạng Kho Hàng
@@ -347,7 +347,7 @@ const CatalogPage = () => {
             </div>
           </div>
 
-          {/* Price Range Filter */}
+          {/* Bộ lọc khoảng giá */}
           <div className="space-y-2 pt-2.5 border-t border-surface-container">
             <h4 className="font-label-caps text-[11px] uppercase text-on-surface font-semibold tracking-wider">
               Khoảng Giá (VNĐ)
@@ -409,15 +409,15 @@ const CatalogPage = () => {
           </div>
         </aside>
 
-        {/* Mobile Filter Drawer Modal */}
+        {/* Ngăn kéo bộ lọc trên thiết bị di động */}
         {isMobileFilterOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex">
-            {/* Backdrop */}
+            {/* Lớp nền mờ */}
             <div
               className="fixed inset-0 bg-primary/50 backdrop-blur-sm"
               onClick={() => setIsMobileFilterOpen(false)}
             />
-            {/* Drawer Panel */}
+            {/* Bảng điều khiển bộ lọc */}
             <div className="relative ml-auto w-full max-w-xs bg-surface-container-lowest h-full overflow-y-auto p-6 shadow-2xl flex flex-col justify-between z-10 space-y-6">
               <div className="space-y-6">
                 <div className="flex items-center justify-between pb-3 border-b border-surface-container">
@@ -433,7 +433,7 @@ const CatalogPage = () => {
                   </button>
                 </div>
 
-                {/* Gender on Mobile */}
+                {/* Giới tính trên di động */}
                 <div className="space-y-2">
                   <span className="font-label-caps text-xs uppercase text-secondary font-bold">
                     Giới tính
@@ -464,7 +464,7 @@ const CatalogPage = () => {
                   </div>
                 </div>
 
-                {/* Categories on Mobile */}
+                {/* Danh mục trên di động */}
                 <div className="space-y-2">
                   <span className="font-label-caps text-xs uppercase text-secondary font-bold">
                     Danh mục
@@ -498,7 +498,7 @@ const CatalogPage = () => {
                   </div>
                 </div>
 
-                {/* Colors on Mobile */}
+                {/* Màu sắc trên di động */}
                 <div className="space-y-2">
                   <span className="font-label-caps text-xs uppercase text-secondary font-bold">
                     Màu sắc
@@ -521,7 +521,7 @@ const CatalogPage = () => {
                   </div>
                 </div>
 
-                {/* Sizes on Mobile */}
+                {/* Kích cỡ trên di động */}
                 <div className="space-y-2">
                   <span className="font-label-caps text-xs uppercase text-secondary font-bold">
                     Kích cỡ
@@ -544,7 +544,7 @@ const CatalogPage = () => {
                   </div>
                 </div>
 
-                {/* Price Range on Mobile */}
+                {/* Khoảng giá trên di động */}
                 <div className="space-y-2">
                   <span className="font-label-caps text-xs uppercase text-secondary font-bold">
                     Khoảng giá
@@ -572,7 +572,7 @@ const CatalogPage = () => {
                 </div>
               </div>
 
-              {/* Action buttons */}
+              {/* Các nút thao tác */}
               <div className="pt-4 border-t border-surface-container space-y-2">
                 <button
                   type="button"
@@ -598,9 +598,9 @@ const CatalogPage = () => {
           </div>
         )}
 
-        {/* Product Catalog Main Content (9 cols) */}
+        {/* Nội dung chính danh mục sản phẩm (9 cột) */}
         <main className="lg:col-span-9 space-y-6">
-          {/* Top Control Bar: Active filters & Sorting dropdown */}
+          {/* Thanh điều khiển trên cùng: Bộ lọc đang dùng & Sắp xếp */}
           <div className="bg-surface-container-lowest p-4 border border-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <button
@@ -636,7 +636,7 @@ const CatalogPage = () => {
             </div>
           </div>
 
-          {/* Active Filter Pills */}
+          {/* Thẻ hiển thị bộ lọc đang chọn */}
           {activeFilters.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="text-[11px] font-label-caps text-on-surface-variant uppercase mr-1">
@@ -669,7 +669,7 @@ const CatalogPage = () => {
             </div>
           )}
 
-          {/* Product Grid */}
+          {/* Lưới sản phẩm */}
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 py-12">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -706,7 +706,7 @@ const CatalogPage = () => {
             </div>
           )}
 
-          {/* Pagination */}
+          {/* Phân trang */}
           {totalPages > 1 && (
             <div className="flex items-center justify-center gap-2 pt-8">
               <button

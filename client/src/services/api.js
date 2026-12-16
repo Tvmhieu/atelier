@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-// Get or generate persistent guest session ID
+// Lấy hoặc tạo ID phiên khách vãng lai cố định
 const getGuestSessionId = () => {
   let sessionId = localStorage.getItem('atelier_guest_id');
   if (!sessionId) {
@@ -18,7 +18,7 @@ const api = axios.create({
   timeout: 15000,
 });
 
-// Request interceptor: attach token & guest session id
+// Bộ chặn yêu cầu: đính kèm token và ID phiên khách
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('atelier_token');
@@ -31,12 +31,12 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor: handle expired tokens
+// Bộ chặn phản hồi: xử lý token hết hạn
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // Clear expired token if 401 occurred on protected route
+      // Xóa token hết hạn nếu gặp lỗi 401 ở tuyến đường được bảo vệ
       if (localStorage.getItem('atelier_token') && !error.config.url.includes('/auth/login')) {
         localStorage.removeItem('atelier_token');
         localStorage.removeItem('atelier_user');

@@ -2,8 +2,8 @@ const Review = require('../models/Review');
 const Product = require('../models/Product');
 
 // @desc    Lấy danh sách đánh giá của sản phẩm
-// @route   GET /api/reviews/product/:productId
-// @access  Public
+// @route   GET /api/reviews/product/:productId — Lấy đánh giá theo sản phẩm
+// @access  Công khai
 const getProductReviews = async (req, res, next) => {
   try {
     const { productId } = req.params;
@@ -31,8 +31,8 @@ const getProductReviews = async (req, res, next) => {
 };
 
 // @desc    Viết đánh giá cho sản phẩm
-// @route   POST /api/reviews
-// @access  Private
+// @route   POST /api/reviews — Gửi đánh giá sản phẩm
+// @access  Riêng tư (Đã đăng nhập)
 const createReview = async (req, res, next) => {
   try {
     const { productId, rating, comment, images } = req.body;
@@ -59,7 +59,7 @@ const createReview = async (req, res, next) => {
       isApproved: true
     });
 
-    // Recalculate product rating
+    // Tính lại điểm đánh giá trung bình của sản phẩm
     const allReviews = await Review.find({ product: productId, isApproved: true });
     const avgRating = allReviews.reduce((sum, r) => sum + r.rating, 0) / (allReviews.length || 1);
 
@@ -78,8 +78,8 @@ const createReview = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy tất cả đánh giá để kiểm duyệt
-// @route   GET /api/reviews/admin/all
-// @access  Private/Staff
+// @route   GET /api/reviews/admin/all — Lấy tất cả đánh giá để kiểm duyệt
+// @access  Nội bộ / Nhân viên
 const getAllReviewsAdmin = async (req, res, next) => {
   try {
     const { page = 1, limit = 20, isApproved } = req.query;
@@ -109,8 +109,8 @@ const getAllReviewsAdmin = async (req, res, next) => {
 };
 
 // @desc    [Admin] Trả lời đánh giá hoặc đổi trạng thái duyệt
-// @route   PUT /api/reviews/:id
-// @access  Private/Staff
+// @route   PUT /api/reviews/:id — Trả lời hoặc duyệt đánh giá
+// @access  Nội bộ / Nhân viên
 const updateReview = async (req, res, next) => {
   try {
     const { isApproved, replyText } = req.body;

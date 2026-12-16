@@ -60,8 +60,8 @@ async function buildIncomingStockMap() {
 }
 
 // @desc    [Admin] Chạy mô hình AI dự báo nhu cầu cho toàn bộ SKU
-// @route   POST /api/forecast/run
-// @access  Private/Staff
+// @route   POST /api/forecast/run — Chạy mô hình AI dự báo nhu cầu
+// @access  Nội bộ / Nhân viên
 const runForecast = async (req, res, next) => {
   try {
     const horizonDays = [7, 30, 90].includes(Number(req.body?.horizonDays))
@@ -222,8 +222,8 @@ const runForecast = async (req, res, next) => {
 };
 
 // @desc    [Admin] Tổng quan AI Demand Forecast
-// @route   GET /api/forecast/overview
-// @access  Private/Staff
+// @route   GET /api/forecast/overview — Tổng quan dự báo nhu cầu AI
+// @access  Nội bộ / Nhân viên
 const getForecastOverview = async (req, res, next) => {
   try {
     const horizonDays = Number(req.query.horizon || 30);
@@ -262,8 +262,8 @@ const getForecastOverview = async (req, res, next) => {
 };
 
 // @desc    [Admin] Chi tiết lịch sử bán & đường dự báo theo 1 SKU
-// @route   GET /api/forecast/sku/:sku
-// @access  Private/Staff
+// @route   GET /api/forecast/sku/:sku — Chi tiết lịch sử bán và dự báo theo SKU
+// @access  Nội bộ / Nhân viên
 const getSkuForecast = async (req, res, next) => {
   try {
     const sku = String(req.params.sku).toUpperCase();
@@ -321,8 +321,8 @@ const getSkuForecast = async (req, res, next) => {
 };
 
 // @desc    [Admin] Danh sách đề xuất nhập hàng
-// @route   GET /api/forecast/recommendations
-// @access  Private/Staff
+// @route   GET /api/forecast/recommendations — Danh sách đề xuất nhập hàng
+// @access  Nội bộ / Nhân viên
 const getRecommendations = async (req, res, next) => {
   try {
     const { status } = req.query;
@@ -342,8 +342,8 @@ const getRecommendations = async (req, res, next) => {
 };
 
 // @desc    [Admin] Duyệt / từ chối / điều chỉnh số lượng đề xuất nhập hàng
-// @route   PATCH /api/forecast/recommendations/:id
-// @access  Private/Staff
+// @route   PATCH /api/forecast/recommendations/:id — Duyệt hoặc từ chối đề xuất nhập hàng
+// @access  Nội bộ / Nhân viên
 const updateRecommendationStatus = async (req, res, next) => {
   try {
     const { status, approvedQuantity, supplierName, expectedDays } = req.body;
@@ -408,8 +408,8 @@ const updateRecommendationStatus = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lịch sử độ chính xác các lần chạy AI
-// @route   GET /api/forecast/accuracy
-// @access  Private/Staff
+// @route   GET /api/forecast/accuracy — Lịch sử độ chính xác các lần chạy AI
+// @access  Nội bộ / Nhân viên
 const getForecastAccuracy = async (req, res, next) => {
   try {
     const runs = await ForecastRun.find().sort({ createdAt: -1 }).limit(15).lean();
@@ -420,8 +420,8 @@ const getForecastAccuracy = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cảnh báo SKU có nguy cơ hết hàng
-// @route   GET /api/forecast/alerts
-// @access  Private/Staff
+// @route   GET /api/forecast/alerts — Cảnh báo SKU có nguy cơ hết hàng
+// @access  Nội bộ / Nhân viên
 const getForecastAlerts = async (req, res, next) => {
   try {
     const alerts = await ReplenishmentRecommendation.find({

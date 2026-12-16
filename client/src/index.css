@@ -17,7 +17,7 @@
     overscroll-behavior: none;
   }
 
-  /* Custom subtle scrollbar */
+  /* Thanh cuộn tùy chỉnh tinh tế */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -51,7 +51,7 @@
   vertical-align: middle;
 }
 
-/* Clean Modern Typography Styles */
+/* Kiểu chữ hiện đại, tinh gọn */
 .font-editorial-serif {
   font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
 }
@@ -60,7 +60,7 @@
   font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
 }
 
-/* Subtle image hover zoom */
+/* Hiệu ứng phóng to nhẹ khi di chuột vào ảnh */
 .editorial-card-zoom {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -68,7 +68,7 @@
   transform: scale(1.03);
 }
 
-/* Luxury button styling */
+/* Kiểu nút bấm sang trọng */
 .btn-atelier-primary {
   background-color: #1C1917;
   color: #ffffff;
@@ -120,7 +120,7 @@
   transform: scale(0.98);
 }
 
-/* Toast animation */
+/* Hiệu ứng chuyển động cho thông báo */
 @keyframes slideDown {
   from {
     opacity: 0;

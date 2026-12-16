@@ -95,7 +95,7 @@ const AdminBanners = () => {
       console.warn('Banner save API error, updating demo state:', err.message);
     }
 
-    // Demo fallback save
+    // Lưu dữ liệu dự phòng chế độ demo
     if (editingBanner) {
       setBanners(banners.map((b) => (b._id === editingBanner._id ? { ...b, ...formData } : b)));
     } else {
@@ -105,7 +105,7 @@ const AdminBanners = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Quý khách có chắc chắn muốn xóa banner này?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn xóa banner này?')) return;
     try {
       const res = await api.delete(`/banners/${id}`);
       if (res.success) {
@@ -177,7 +177,7 @@ const AdminBanners = () => {
         )}
       </div>
 
-      {/* Banner Modal */}
+      {/* Hộp thoại Banner */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-lg w-full p-6 sm:p-8 rounded shadow-2xl border border-surface-container space-y-4 max-h-[90vh] overflow-y-auto">

@@ -9,7 +9,7 @@ const AdminCustomers = () => {
   const [roleFilter, setRoleFilter] = useState('');
   const [search, setSearch] = useState('');
 
-  // Role Edit Modal
+  // Hộp thoại chỉnh sửa vai trò
   const [selectedUser, setSelectedUser] = useState(null);
   const [newRole, setNewRole] = useState('customer');
   const [isActive, setIsActive] = useState(true);
@@ -86,7 +86,7 @@ const AdminCustomers = () => {
       setUpdating(false);
     }
 
-    // Demo fallback save
+    // Lưu dữ liệu dự phòng chế độ demo
     setUsers(users.map((u) => (u._id === selectedUser._id ? { ...u, role: newRole, isActive } : u)));
     setSelectedUser(null);
     alert('Cập nhật quyền và trạng thái người dùng thành công!');
@@ -105,7 +105,7 @@ const AdminCustomers = () => {
         </div>
       </div>
 
-      {/* Filter and Search */}
+      {/* Bộ lọc và tìm kiếm */}
       <div className="p-4 bg-surface-container-low rounded border border-surface-container flex flex-col sm:flex-row gap-4">
         <form onSubmit={(e) => { e.preventDefault(); fetchUsers(); }} className="flex-1 flex items-center bg-surface-container-lowest px-3 py-2 rounded">
           <span className="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
@@ -133,7 +133,7 @@ const AdminCustomers = () => {
         </div>
       </div>
 
-      {/* Table */}
+      {/* Bảng dữ liệu */}
       <div className="bg-surface-container-lowest border border-surface-container rounded shadow-sm overflow-x-auto">
         <table className="w-full text-left border-collapse text-body-sm">
           <thead>
@@ -199,7 +199,7 @@ const AdminCustomers = () => {
         </table>
       </div>
 
-      {/* Role Change Modal */}
+      {/* Hộp thoại đổi vai trò */}
       {selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm">
           <div className="bg-surface-container-lowest max-w-md w-full p-6 rounded shadow-2xl border border-surface-container space-y-4">

@@ -2,8 +2,8 @@ const Return = require('../models/Return');
 const Order = require('../models/Order');
 
 // @desc    Khách hàng tạo yêu cầu đổi trả
-// @route   POST /api/returns
-// @access  Private
+// @route   POST /api/returns — Tạo yêu cầu đổi trả
+// @access  Riêng tư (Đã đăng nhập)
 const createReturn = async (req, res, next) => {
   try {
     const { orderId, items } = req.body;
@@ -55,8 +55,8 @@ const createReturn = async (req, res, next) => {
 };
 
 // @desc    Lấy danh sách đổi trả của khách hàng
-// @route   GET /api/returns/my-returns
-// @access  Private
+// @route   GET /api/returns/my-returns — Lấy danh sách đổi trả của tôi
+// @access  Riêng tư (Đã đăng nhập)
 const getMyReturns = async (req, res, next) => {
   try {
     const returns = await Return.find({ user: req.user._id })
@@ -73,8 +73,8 @@ const getMyReturns = async (req, res, next) => {
 };
 
 // @desc    [Admin] Lấy toàn bộ yêu cầu đổi trả
-// @route   GET /api/returns/admin/all
-// @access  Private/Staff
+// @route   GET /api/returns/admin/all — Lấy toàn bộ yêu cầu đổi trả (quản trị)
+// @access  Nội bộ / Nhân viên
 const getAllReturnsAdmin = async (req, res, next) => {
   try {
     const { status, page = 1, limit = 20 } = req.query;
@@ -103,8 +103,8 @@ const getAllReturnsAdmin = async (req, res, next) => {
 };
 
 // @desc    [Admin] Cập nhật trạng thái đổi trả
-// @route   PUT /api/returns/:id
-// @access  Private/Staff
+// @route   PUT /api/returns/:id — Cập nhật trạng thái đổi trả
+// @access  Nội bộ / Nhân viên
 const updateReturnStatus = async (req, res, next) => {
   try {
     const { status, refundAmount, resolutionNote } = req.body;
@@ -131,8 +131,8 @@ const updateReturnStatus = async (req, res, next) => {
 };
 
 // @desc    [Admin/Staff] Tạo yêu cầu đổi trả thủ công (không qua khách hàng)
-// @route   POST /api/returns/admin
-// @access  Private/Staff
+// @route   POST /api/returns/admin — Tạo yêu cầu đổi trả thủ công
+// @access  Nội bộ / Nhân viên
 const createReturnAdmin = async (req, res, next) => {
   try {
     const { orderId, orderNumber, items, status = 'pending', refundAmount = 0, resolutionNote = '' } = req.body;

@@ -27,7 +27,7 @@ router.post('/addresses', protect, addAddress);
 router.delete('/addresses/:addressId', protect, deleteAddress);
 router.post('/wishlist/:productId', protect, toggleWishlist);
 
-// Admin routes
+// Route quản trị
 router.get('/users', protect, authorize('admin', 'staff'), getAllUsers);
 router.put('/users/:id/role', protect, authorize('admin'), updateUserRole);
 

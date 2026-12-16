@@ -65,7 +65,7 @@ const CartPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left: Cart Items Table (8 cols) */}
+        {/* Trái: Bảng sản phẩm trong giỏ hàng (8 cột) */}
         <div className="lg:col-span-8 bg-surface-container-lowest border border-surface-container rounded p-6 space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-surface-container">
             <span className="font-label-caps text-[11px] uppercase tracking-wider text-on-surface font-semibold">
@@ -109,7 +109,7 @@ const CartPage = () => {
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
-                  {/* Quantity Stepper */}
+                  {/* Bộ tăng giảm số lượng */}
                   <div className="flex items-center border border-surface-container-high rounded bg-surface-container-lowest">
                     <button
                       type="button"
@@ -130,14 +130,14 @@ const CartPage = () => {
                     </button>
                   </div>
 
-                  {/* Subtotal */}
+                  {/* Thành tiền */}
                   <div className="text-right">
                     <span className="font-label-numeric font-bold text-body-md text-on-surface">
                       {formatCurrency(item.unitPrice * item.quantity)}
                     </span>
                   </div>
 
-                  {/* Remove action */}
+                  {/* Nút xóa sản phẩm */}
                   <button
                     onClick={() => removeFromCart(item.sku)}
                     className="text-outline hover:text-error transition-colors p-1"
@@ -158,9 +158,9 @@ const CartPage = () => {
           </div>
         </div>
 
-        {/* Right: Coupon & Order Summary (4 cols) */}
+        {/* Phải: Mã giảm giá & Tóm tắt đơn hàng (4 cột) */}
         <div className="lg:col-span-4 space-y-6">
-          {/* Coupon Code Box */}
+          {/* Ô nhập mã giảm giá */}
           <div className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-3">
             <h3 className="font-label-caps text-[11px] uppercase tracking-wider text-on-surface font-semibold">
               Mã Giảm Giá / Voucher Ưu Đãi
@@ -207,7 +207,7 @@ const CartPage = () => {
             </div>
           </div>
 
-          {/* Order Summary Box */}
+          {/* Khung tóm tắt đơn hàng */}
           <div className="bg-surface-container-lowest border border-surface-container rounded p-6 space-y-4">
             <h3 className="font-label-caps text-[11px] uppercase tracking-wider text-secondary font-bold">
               TỔNG TIỀN ĐƠN HÀNG

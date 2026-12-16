@@ -13,7 +13,7 @@ const AuthPage = () => {
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
   const [isForgotMode, setIsForgotMode] = useState(false);
-  const [forgotStep, setForgotStep] = useState('email'); // 'email' | 'otp'
+  const [forgotStep, setForgotStep] = useState('email'); // 'email' (nhập email) | 'otp' (nhập mã OTP)
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
 
@@ -53,13 +53,13 @@ const AuthPage = () => {
     }
   };
 
-  // Form states
+  // Trạng thái biểu mẫu
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
 
-  // If already logged in, redirect
+  // Nếu đã đăng nhập, chuyển hướng ngay
   if (user) {
     if (user.role === 'admin' || user.role === 'staff') {
       navigate('/admin');
@@ -107,7 +107,7 @@ const AuthPage = () => {
     }
   };
 
-  // Quick fill demo credentials
+  // Điền nhanh thông tin tài khoản demo
   const fillCredentials = (demoEmail, demoPassword) => {
     setEmail(demoEmail);
     setPassword(demoPassword);
@@ -136,7 +136,7 @@ const AuthPage = () => {
   return (
     <div className="max-w-md mx-auto px-4 py-16">
       <div className="bg-surface-container-lowest border border-surface-container rounded-sm p-6 sm:p-8 shadow-sm space-y-6">
-        {/* Brand Header */}
+        {/* Phần đầu thương hiệu */}
         <div className="text-center space-y-2">
           <span className="font-label-caps text-label-caps uppercase text-secondary tracking-[0.25em] font-semibold">
             ATELIER PRIVATE ACCESS
@@ -151,7 +151,7 @@ const AuthPage = () => {
           </p>
         </div>
 
-        {/* Tab switcher */}
+        {/* Thanh chuyển đổi tab */}
         <div className="flex border-b border-surface-container">
           <button
             type="button"
@@ -191,7 +191,7 @@ const AuthPage = () => {
           </div>
         )}
 
-        {/* Forgot Password Flow */}
+        {/* Luồng quên mật khẩu */}
         {isForgotMode ? (
           forgotStep === 'email' ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
@@ -321,7 +321,7 @@ const AuthPage = () => {
             </button>
           </form>
         ) : (
-          /* Register Form */
+          /* Biểu mẫu đăng ký */
           <form onSubmit={handleRegisterSubmit} className="space-y-4">
             <div>
               <label className="block text-[12px] font-label-caps uppercase text-on-surface-variant mb-1">
@@ -389,7 +389,7 @@ const AuthPage = () => {
           </form>
         )}
 
-        {/* Demo Credentials Quick Switcher */}
+        {/* Chuyển nhanh tài khoản demo */}
         <div className="pt-4 border-t border-surface-container space-y-3">
           <div className="flex items-center gap-2 justify-center">
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
@@ -418,7 +418,7 @@ const AuthPage = () => {
           </div>
 
           <p className="text-[10px] text-center text-outline font-label-caps">
-            Hoặc nhập thông tin bất kỳ vào biểu mẫu ở trên và bấm "Đăng nhập ngay".
+            Hoặc nhập tài khoản thành viên của bạn vào biểu mẫu ở trên và bấm &ldquo;ĐĂNG NHẬP VÀO ATELIER&rdquo;.
           </p>
         </div>
       </div>

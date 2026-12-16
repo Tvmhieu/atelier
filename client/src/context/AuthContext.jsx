@@ -8,7 +8,7 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('atelier_token') || null);
   const [loading, setLoading] = useState(true);
 
-  // Initialize user from token or API
+  // Khởi tạo thông tin người dùng từ token hoặc API
   useEffect(() => {
     const initAuth = async () => {
       const storedToken = localStorage.getItem('atelier_token');
@@ -62,7 +62,7 @@ export const AuthProvider = ({ children }) => {
       }
     } catch (err) {
       console.warn('Backend login unavailable or DB unconfigured, activating demo access:', err.message);
-      // Demo Fallback Login
+      // Đăng nhập dự phòng chế độ demo
       let demoUser;
       if (email === 'admin@atelier.vn' || email?.includes('admin')) {
         demoUser = {
