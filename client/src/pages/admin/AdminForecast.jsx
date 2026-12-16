@@ -27,6 +27,24 @@ const PRIORITY_LABEL = {
   low: 'Thấp'
 };
 
+// Nhãn thuật ngữ kèm hộp giải thích khi di chuột (Tooltip)
+const TermTooltip = ({ label, tip, align = 'left' }) => (
+  <span className="relative inline-flex items-center gap-1 group cursor-help">
+    <span className="border-b border-dotted border-current/50">{label}</span>
+    <span className="material-symbols-outlined text-[13px] opacity-60 group-hover:opacity-100 transition-opacity">
+      help
+    </span>
+    <span
+      role="tooltip"
+      className={`pointer-events-none invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute bottom-full mb-2 z-50 w-64 p-2.5 rounded bg-on-surface text-surface text-[11px] leading-relaxed font-normal normal-case tracking-normal shadow-xl text-left ${
+        align === 'right' ? 'right-0' : 'left-0'
+      }`}
+    >
+      {tip}
+    </span>
+  </span>
+);
+
 const AdminForecast = () => {
   const [horizon, setHorizon] = useState(30);
   const [overview, setOverview] = useState(null);
@@ -173,7 +191,22 @@ const AdminForecast = () => {
             AI Dự Báo Nhu Cầu &amp; Đề Xuất Nhập Hàng
           </h1>
           <p className="text-body-sm text-on-surface-variant mt-1">
-            Kết hợp Exponential Smoothing &amp; Random Forest theo từng SKU, tự động tính điểm tái nhập (ROP) và tồn kho an toàn.
+            Kết hợp Exponential Smoothing &amp; Random Forest theo từng{' '}
+            <TermTooltip
+              label="SKU"
+              tip="Mã định danh riêng cho từng biến thể sản phẩm (theo màu sắc và kích cỡ, ví dụ: áo khoác đen size M)."
+            />
+            , tự động tính{' '}
+            <TermTooltip
+              label="điểm tái nhập (ROP)"
+              tip="Reorder Point: Ngưỡng tồn kho báo động. Khi hàng hiện có + hàng đang về chạm mức này, hệ thống sẽ đề xuất nhập thêm."
+            />{' '}
+            và{' '}
+            <TermTooltip
+              label="tồn kho an toàn"
+              tip="Safety Stock: Lượng hàng dự phòng tối thiểu để tránh đứt hàng khi nhu cầu tăng đột biến hoặc nhà cung cấp giao trễ."
+            />
+            .
           </p>
         </div>
 
@@ -276,7 +309,12 @@ const AdminForecast = () => {
                 Biểu Đồ Doanh Số Thực Tế &amp; Dự Báo AI
               </h2>
               <p className="text-[12px] text-on-surface-variant">
-                30 ngày bán thực tế gần nhất và đường dự báo {horizon} ngày tới kèm khoảng tin cậy 80%.
+                30 ngày bán thực tế gần nhất và đường dự báo {horizon} ngày tới kèm{' '}
+                <TermTooltip
+                  label="khoảng tin cậy 80%"
+                  tip="Vùng dao động hợp lý của nhu cầu (xác suất ~80% lượng bán thực tế sẽ nằm trong dải màu mờ này)."
+                />
+                .
               </p>
             </div>
             <select
@@ -367,38 +405,87 @@ const AdminForecast = () => {
                   <strong className="text-lg">{skuDetail.predictedQuantity} sp</strong>
                 </div>
                 <div className="p-3 border border-surface-container rounded">
-                  <span className="text-[11px] text-on-surface-variant block">Tồn khả dụng</span>
+                  <span className="text-[11px] text-on-surface-variant block">
+                    <TermTooltip
+                      label="Tồn khả dụng"
+                      tip="Số lượng hàng thực sự còn để bán ngay = Tồn kho vật lý trừ đi số lượng đang giữ chỗ cho các đơn hàng chờ."
+                      align="right"
+                    />
+                  </span>
                   <strong className="text-lg">{skuDetail.variant?.availableStock ?? 0} sp</strong>
                 </div>
                 <div className="p-3 border border-surface-container rounded">
-                  <span className="text-[11px] text-on-surface-variant block">Điểm tái nhập (ROP)</span>
+                  <span className="text-[11px] text-on-surface-variant block">
+                    <TermTooltip
+                      label="Điểm tái nhập (ROP)"
+                      tip="Ngưỡng tồn kho cảnh báo: khi (Tồn khả dụng + Hàng đang về) giảm xuống dưới mức này, cần nhập thêm hàng."
+                    />
+                  </span>
                   <strong className="text-lg">{skuDetail.reorderPoint} sp</strong>
                 </div>
                 <div className="p-3 border border-surface-container rounded">
-                  <span className="text-[11px] text-on-surface-variant block">Đề xuất nhập</span>
+                  <span className="text-[11px] text-on-surface-variant block">
+                    <TermTooltip
+                      label="Đề xuất nhập"
+                      tip="Số lượng AI gợi ý nhập thêm để đủ đáp ứng nhu cầu dự báo trong kỳ cộng với tồn kho an toàn."
+                      align="right"
+                    />
+                  </span>
                   <strong className="text-lg text-secondary">{skuDetail.recommendedQuantity} sp</strong>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-surface-container space-y-1.5 text-[13px]">
                 <div className="flex justify-between">
-                  <span className="text-on-surface-variant">Mô hình tối ưu:</span>
+                  <span className="text-on-surface-variant">
+                    <TermTooltip
+                      label="Mô hình tối ưu:"
+                      tip="Thuật toán được chọn tự động cho SKU này vì cho sai số thấp nhất khi kiểm thử (Exponential Smoothing hoặc Random Forest)."
+                    />
+                  </span>
                   <span className="font-semibold uppercase">{skuDetail.model}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-on-surface-variant">Độ tin cậy:</span>
+                  <span className="text-on-surface-variant">
+                    <TermTooltip
+                      label="Độ tin cậy:"
+                      tip="Mức độ chắc chắn của dự báo (0–100%), càng cao nghĩa là dữ liệu bán hàng càng ổn định và sai số càng thấp."
+                    />
+                  </span>
                   <span className="font-semibold">{Math.round((skuDetail.confidence || 0) * 100)}%</span>
                 </div>
                 {skuDetail.metrics && (
                   <>
                     <div className="flex justify-between">
-                      <span className="text-on-surface-variant">MAE / RMSE:</span>
+                      <span className="text-on-surface-variant">
+                        <TermTooltip
+                          label="MAE"
+                          tip="Sai số tuyệt đối trung bình (sản phẩm/ngày): trung bình mỗi ngày AI dự báo lệch bao nhiêu sản phẩm. Càng nhỏ càng tốt."
+                        />{' '}
+                        /{' '}
+                        <TermTooltip
+                          label="RMSE"
+                          tip="Căn bậc hai sai số bình phương trung bình: tương tự MAE nhưng phạt nặng các ngày lệch lớn bất thường. Càng nhỏ càng tốt."
+                        />
+                        :
+                      </span>
                       <span className="font-semibold">
                         {skuDetail.metrics.mae} / {skuDetail.metrics.rmse}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-on-surface-variant">MAPE / WAPE:</span>
+                      <span className="text-on-surface-variant">
+                        <TermTooltip
+                          label="MAPE"
+                          tip="Tỷ lệ % sai số trung bình trên các ngày có bán được hàng. Càng nhỏ càng chính xác."
+                        />{' '}
+                        /{' '}
+                        <TermTooltip
+                          label="WAPE"
+                          tip="Tổng sai số tuyệt đối chia cho tổng lượng bán thực tế (%). Hạn chế bị phồng số khi có những ngày bán ít. Càng nhỏ càng tốt."
+                        />
+                        :
+                      </span>
                       <span className="font-semibold">
                         {skuDetail.metrics.mape}% / {skuDetail.metrics.wape}%
                       </span>
@@ -580,10 +667,32 @@ const AdminForecast = () => {
                 </div>
                 <div className="text-right text-[12px]">
                   <div className="font-semibold">
-                    MAE: {run.mae} | RMSE: {run.rmse}
+                    <TermTooltip
+                      label="MAE"
+                      tip="Sai số tuyệt đối trung bình (sản phẩm/ngày). Càng nhỏ càng chính xác."
+                      align="right"
+                    />
+                    : {run.mae} |{' '}
+                    <TermTooltip
+                      label="RMSE"
+                      tip="Sai số nhấn mạnh các ngày lệch lớn bất thường. Càng nhỏ càng ổn định."
+                      align="right"
+                    />
+                    : {run.rmse}
                   </div>
                   <div className="text-on-surface-variant">
-                    MAPE: {run.mape}% | WAPE: {run.wape}%
+                    <TermTooltip
+                      label="MAPE"
+                      tip="Tỷ lệ % sai số trung bình trên các ngày có bán hàng."
+                      align="right"
+                    />
+                    : {run.mape}% |{' '}
+                    <TermTooltip
+                      label="WAPE"
+                      tip="Tổng sai số chia tổng lượng bán thực tế (%). Càng nhỏ càng tốt."
+                      align="right"
+                    />
+                    : {run.wape}%
                   </div>
                 </div>
               </div>
