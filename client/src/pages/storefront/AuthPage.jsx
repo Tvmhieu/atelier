@@ -107,32 +107,6 @@ const AuthPage = () => {
     }
   };
 
-  // Điền nhanh thông tin tài khoản demo
-  const fillCredentials = (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setIsLoginTab(true);
-  };
-
-  const quickLoginAs = async (demoEmail, demoPassword) => {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await login(demoEmail, demoPassword);
-      if (res.success) {
-        if (res.user.role === 'admin' || res.user.role === 'staff') {
-          navigate('/admin');
-        } else {
-          navigate('/account');
-        }
-      }
-    } catch (err) {
-      setError(err.message || 'Đăng nhập không thành công.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="max-w-md mx-auto px-4 py-16">
       <div className="bg-surface-container-lowest border border-surface-container rounded-sm p-6 sm:p-8 shadow-sm space-y-6">
@@ -388,39 +362,6 @@ const AuthPage = () => {
             </button>
           </form>
         )}
-
-        {/* Chuyển nhanh tài khoản demo */}
-        <div className="pt-4 border-t border-surface-container space-y-3">
-          <div className="flex items-center gap-2 justify-center">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-            <span className="font-label-caps text-[10px] text-secondary uppercase tracking-widest font-bold">
-              Đăng Nhập Thử Nghiệm Nhanh (1-Click)
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 text-[11px] font-label-caps">
-            <button
-              type="button"
-              onClick={() => quickLoginAs('admin@atelier.vn', 'admin123456')}
-              className="p-2.5 bg-primary text-on-primary hover:bg-secondary rounded text-center transition-colors shadow-sm flex flex-col items-center justify-center gap-0.5"
-            >
-              <span className="font-bold">👑 Admin Back-Office</span>
-              <span className="text-[9px] opacity-80">Quản trị toàn hệ thống</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => quickLoginAs('linh.tran@gmail.com', 'customer123456')}
-              className="p-2.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface text-center transition-colors border border-surface-container-high flex flex-col items-center justify-center gap-0.5"
-            >
-              <span className="font-bold">🛍️ Khách Hàng VIP</span>
-              <span className="text-[9px] text-on-surface-variant">Xem hồ sơ & đơn hàng</span>
-            </button>
-          </div>
-
-          <p className="text-[10px] text-center text-outline font-label-caps">
-            Hoặc nhập tài khoản thành viên của bạn vào biểu mẫu ở trên và bấm &ldquo;ĐĂNG NHẬP VÀO ATELIER&rdquo;.
-          </p>
-        </div>
       </div>
     </div>
   );
